@@ -1,0 +1,154 @@
+<?php
+/**
+ * Поддержка темы, меню, размеры картинок, подключение ассетов, meta description.
+ *
+ * @package gamedevua
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Версия темы из заголовка style.css.
+ */
+function gamedevua_version(): string {
+	return (string) wp_get_theme( get_template() )->get( 'Version' );
+}
+
+function gamedevua_setup(): void {
+	load_theme_textdomain( 'gamedevua', get_template_directory() . '/languages' );
+
+	add_theme_support( 'title-tag' );
+	add_theme_support( 'automatic-feed-links' );
+	add_theme_support( 'post-thumbnails' );
+	add_theme_support(
+		'html5',
+		array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' )
+	);
+	add_theme_support( 'responsive-embeds' );
+
+	add_image_size( 'gamedevua-hero', 1600, 900, true );
+	add_image_size( 'gamedevua-card', 800, 450, true );
+
+	register_nav_menus(
+		array(
+			'primary'       => __( 'Шапка', 'gamedevua' ),
+			'footer'        => __( 'Подвал', 'gamedevua' ),
+			'home_sections' => __( 'Секции главной', 'gamedevua' ),
+		)
+	);
+}
+add_action( 'after_setup_theme', 'gamedevua_setup' );
+
+function gamedevua_content_width(): void {
+	$GLOBALS['content_width'] = 720;
+}
+add_action( 'after_setup_theme', 'gamedevua_content_width', 0 );
+
+function gamedevua_assets(): void {
+	$ver = gamedevua_version();
+	wp_enqueue_style( 'gamedevua-main', get_template_directory_uri() . '/assets/css/main.css', array(), $ver );
+	wp_enqueue_script(
+		'gamedevua-site',
+		get_template_directory_uri() . '/assets/js/site.js',
+		array(),
+		$ver,
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
+		wp_enqueue_script( 'comment-reply' );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'gamedevua_assets' );
+
+/**
+ * Класс .js ставится до отрисовки, чтобы мобильное меню не мигало раскрытым,
+ * пока грузится отложенный site.js.
+ */
+function gamedevua_js_class(): void {
+	wp_print_inline_script_tag( "document.documentElement.classList.add('js');" );
+}
+add_action( 'wp_head', 'gamedevua_js_class', 0 );
+
+/**
+ * Активен ли SEO-плагин, который сам печатает meta description.
+ */
+function gamedevua_has_seo_plugin(): bool {
+	$constants = array( 'WPSEO_VERSION', 'RANK_MATH_VERSION', 'AIOSEO_VERSION', 'SEOPRESS_VERSION', 'THE_SEO_FRAMEWORK_VERSION' );
+	foreach ( $constants as $constant ) {
+		if ( defined( $constant ) ) {
+			return true;
+		}
+	}
+	return (bool) apply_filters( 'gamedevua_has_seo_plugin', false );
+}
+
+function gamedevua_meta_description(): void {
+	if ( gamedevua_has_seo_plugin() ) {
+		return;
+	}
+	$text = '';
+	if ( is_singular() ) {
+		$post = get_queried_object();
+		if ( $post instanceof WP_Post ) {
+			$text = has_excerpt( $post ) ? $post->post_excerpt : wp_trim_words( wp_strip_all_tags( strip_shortcodes( $post->post_content ) ), 30, '…' );
+		}
+	} elseif ( is_category() || is_tag() || is_tax() ) {
+		$text = term_description();
+	}
+	if ( '' === trim( wp_strip_all_tags( (string) $text ) ) ) {
+		$text = get_bloginfo( 'description' );
+	}
+	$text = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( (string) $text ) ) );
+	if ( '' === $text ) {
+		return;
+	}
+	printf( '<meta name="description" content="%s">' . "\n", esc_attr( $text ) );
+}
+add_action( 'wp_head', 'gamedevua_meta_description', 1 );
+
+/**
+ * Язык публичной части — русский, независимо от локали админки.
+ */
+function gamedevua_language_attributes( string $output ): string {
+	$lang = (string) apply_filters( 'gamedevua_html_lang', 'ru-RU' );
+	if ( str_contains( $output, 'lang=' ) ) {
+		return (string) preg_replace( '/lang="[^"]*"/', 'lang="' . esc_attr( $lang ) . '"', $output );
+	}
+	return trim( $output . ' lang="' . esc_attr( $lang ) . '"' );
+}
+add_filter( 'language_attributes', 'gamedevua_language_attributes' );
+
+/**
+ * Заголовок вкладки для поиска и 404 на языке сайта.
+ */
+function gamedevua_document_title_parts( array $parts ): array {
+	if ( is_search() ) {
+		/* translators: %s: поисковый запрос. */
+		$parts['title'] = sprintf( __( 'Поиск: %s', 'gamedevua' ), get_search_query( false ) );
+	} elseif ( is_404() ) {
+		$parts['title'] = __( 'Страница не найдена', 'gamedevua' );
+	} elseif ( is_date() ) {
+		$parts['title'] = gamedevua_archive_title();
+	}
+	if ( isset( $parts['page'] ) && is_paged() ) {
+		/* translators: %d: номер страницы. */
+		$parts['page'] = sprintf( __( 'Страница %d', 'gamedevua' ), max( 2, (int) get_query_var( 'paged' ) ) );
+	}
+	return $parts;
+}
+add_filter( 'document_title_parts', 'gamedevua_document_title_parts' );
+
+function gamedevua_excerpt_length(): int {
+	return 26;
+}
+add_filter( 'excerpt_length', 'gamedevua_excerpt_length' );
+
+function gamedevua_excerpt_more(): string {
+	return '…';
+}
+add_filter( 'excerpt_more', 'gamedevua_excerpt_more' );
