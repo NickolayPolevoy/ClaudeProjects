@@ -32,12 +32,13 @@ description: Сборка нового несложного сайта на Word
    можно смотреть как образец **кода** (customizer, external_frame, template-tags, пустые состояния),
    но не переносить CSS, палитру, сетку и тексты.
 3. **`sites/<сайт>/site.json`** — паспорт (пример: `sites/gamedevua/site.json`): local_path, domain, theme,
-   title, language, tagline, palette, menus, icon.
+   title, language, tagline, palette, menus, images (провайдер и стиль картинок — по скиллу `wp-site-images`;
+   стиль предложить в карте темы вместе с визуальным направлением), icon (только для pixel).
 4. **Тема** в `sites/<сайт>/theme/`, затем junction:
    `New-Item -ItemType Junction -Path E:\LocalWP_SitesTemp\<сайт>\app\public\wp-content\themes\<slug> -Target E:\ClaudeRepo\firstSitesClaude\sites\<сайт>\theme`.
    `php -l` по всем PHP-файлам (php.exe из `app\.envrc`). `screenshot.png` 1200x900 из готового дизайна.
 5. **Контент** — по скиллу `wp-site-content` (режим «стартовое наполнение»): рубрики, авторы, записи
-   (от 3 в каждой рубрике на главной), страницы, картинки, иконка, меню, check_content, import.
+   (от 3 в каждой рубрике на главной), страницы, меню, check_content, import; картинки и иконка — `wp-site-images`.
 6. **Активация**: `theme activate <slug>`; стартовые Hello world / Sample Page — в корзину (не `--force`).
 7. **Проверка** (brief.md → «Готово, когда всё ниже правда»): браузер — главная, запись, страница, рубрика,
    автор, поиск с результатом и без, 404; ширина 375 и 1280; Tab/skip-link, меню и поиск, Escape; консоль.

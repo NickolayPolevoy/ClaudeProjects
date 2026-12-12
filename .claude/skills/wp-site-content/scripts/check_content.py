@@ -12,8 +12,8 @@ from pathlib import Path
 
 from PIL import Image
 
-REQUIRED = {"post": ["title", "slug", "category", "date", "excerpt", "alt", "motif"],
-            "page": ["title", "slug", "excerpt", "alt", "motif"]}
+REQUIRED = {"post": ["title", "slug", "category", "date", "excerpt", "alt"],
+            "page": ["title", "slug", "excerpt", "alt"]}
 STOP = re.compile(r"lorem|ipsum|здесь будет текст|placeholder|TODO", re.I)
 
 
@@ -35,9 +35,11 @@ def main():
     texts, images = site / "texts", site / "images"
     errors, warns = [], []
 
-    lang = "ru"
+    lang, provider = "ru", "svg"
     if (site / "site.json").exists():
-        lang = json.loads((site / "site.json").read_text(encoding="utf-8")).get("language", "ru")
+        manifest = json.loads((site / "site.json").read_text(encoding="utf-8"))
+        lang = manifest.get("language", "ru")
+        provider = manifest.get("images", {}).get("provider", "svg")
 
     cats = set(re.findall(r"^slug: (.+)$", (texts / "_categories.txt").read_text(encoding="utf-8"), re.M)) \
         if (texts / "_categories.txt").exists() else set()
@@ -61,10 +63,15 @@ def main():
         if slug in slugs:
             errors.append(f"{f.name}: slug повторяет {slugs[slug]}")
         slugs[slug] = f.name
-        motif = meta.get("motif")
-        if motif in motifs:
-            errors.append(f"{f.name}: мотив картинки повторяет {motifs[motif]}")
-        motifs[motif] = f.name
+        if provider == "pixel":
+            motif = meta.get("motif")
+            if not motif:
+                errors.append(f"{f.name}: нет поля motif (провайдер pixel)")
+            elif motif in motifs:
+                errors.append(f"{f.name}: мотив картинки повторяет {motifs[motif]}")
+            motifs[motif] = f.name
+        elif provider == "svg" and not (images / "src" / f"{slug}.svg").exists():
+            warns.append(f"{f.name}: нет исходника images/src/{slug}.svg")
 
         if kind == "post":
             cat = meta.get("category", "")
@@ -115,7 +122,7 @@ def main():
         if per_cat.get(cat, 0) and per_cat[cat] < 3:
             warns.append(f"рубрика {cat}: {per_cat[cat]} записи, на главной нужно от 3")
     if (site / "site.json").exists() and not (images / "_site-icon.png").exists():
-        warns.append("нет images/_site-icon.png (make_icon.py)")
+        warns.append("нет images/_site-icon.png (скилл wp-site-images)")
 
     for w in warns:
         print("ВНИМАНИЕ:", w)

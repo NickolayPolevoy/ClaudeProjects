@@ -1,6 +1,7 @@
 """Иконка сайта 512x512 PNG из пиксельного рисунка 16x16, описанного в site.json → "icon".
+Для стиля pixel. В остальных стилях иконка рисуется как images/src/_site-icon.svg и рендерится render_svg.py.
 
-Запуск: python make_icon.py <sites/<сайт>>
+Запуск: python make_icon_pixel.py <sites/<сайт>>
 Пишет images/_site-icon.png. Формат в site.json:
   "icon": {
     "background": "#15171C",          фон (квадрат со скруглёнными углами)
