@@ -1,0 +1,30 @@
+# IDE: общие файлы проекта IDEA храним, личные — нет (.idea/.gitignore покрывает workspace.xml)
+.idea/shelf/
+.idea/httpRequests/
+*.iws
+out/
+
+# Секреты и локальные настройки (пароли приложений WordPress, токены хостинга)
+.env
+.env.*
+*.secret
+secrets/
+.claude/settings.local.json
+
+# Выгрузки базы и бэкапы: в них хэши паролей и почты пользователей
+*.sql
+*.sql.gz
+*.wpress
+backups/
+**/export/*.xml
+
+# Если по ошибке скопируются из Local
+wp-config.php
+local-xdebuginfo.php
+
+# Мусор ОС и Python
+Thumbs.db
+Desktop.ini
+.DS_Store
+__pycache__/
+*.pyc

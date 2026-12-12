@@ -1,0 +1,74 @@
+[
+  {
+    "login": "olena-hrytsenko",
+    "display_name": "Олена Гриценко",
+    "first_name": "Олена",
+    "last_name": "Гриценко",
+    "description": "Пишет о бизнес-стороне разработки игр: бюджеты, издатели, выход на рынок.",
+    "categories": ["industriya"]
+  },
+  {
+    "login": "mark-levchuk",
+    "display_name": "Марк Левчук",
+    "first_name": "Марк",
+    "last_name": "Левчук",
+    "description": "Разбирает локализацию и работу небольших студий с международной аудиторией.",
+    "categories": ["industriya", "karera"]
+  },
+  {
+    "login": "taras-melnyk",
+    "display_name": "Тарас Мельник",
+    "first_name": "Тарас",
+    "last_name": "Мельник",
+    "description": "Программист, пишет о производстве: планирование, пайплайны и инструменты.",
+    "categories": ["razrabotka"]
+  },
+  {
+    "login": "iryna-bondar",
+    "display_name": "Ирина Бондар",
+    "first_name": "Ирина",
+    "last_name": "Бондар",
+    "description": "Пишет о технической стороне мобильных игр и о контроле версий в командах.",
+    "categories": ["razrabotka"]
+  },
+  {
+    "login": "dmytro-savchuk",
+    "display_name": "Дмитрий Савчук",
+    "first_name": "Дмитрий",
+    "last_name": "Савчук",
+    "description": "Геймдизайнер, пишет о плейтестах, онбординге и первых минутах игры.",
+    "categories": ["geimdizain"]
+  },
+  {
+    "login": "kateryna-lysenko",
+    "display_name": "Катерина Лысенко",
+    "first_name": "Катерина",
+    "last_name": "Лысенко",
+    "description": "Пишет об игровой экономике, балансе и работе с таблицами.",
+    "categories": ["geimdizain"]
+  },
+  {
+    "login": "anna-zarytska",
+    "display_name": "Анна Зарицкая",
+    "first_name": "Анна",
+    "last_name": "Зарицкая",
+    "description": "Пишет о визуальном стиле, пиксель-арте и портфолио художников.",
+    "categories": ["art-i-zvuk"]
+  },
+  {
+    "login": "yurii-ostapchuk",
+    "display_name": "Юрий Остапчук",
+    "first_name": "Юрий",
+    "last_name": "Остапчук",
+    "description": "Пишет о звуке в играх: эффекты, музыка, микширование для небольших команд.",
+    "categories": ["art-i-zvuk"]
+  },
+  {
+    "login": "sofiia-tkachenko",
+    "display_name": "София Ткаченко",
+    "first_name": "София",
+    "last_name": "Ткаченко",
+    "description": "Пишет о карьере в индустрии: первые шаги, тестовые задания, рост внутри команды.",
+    "categories": ["karera"]
+  }
+]

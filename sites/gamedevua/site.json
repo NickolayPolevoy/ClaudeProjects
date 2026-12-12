@@ -1,0 +1,55 @@
+{
+  "site": "gamedevua",
+  "local_path": "E:\\LocalWP_SitesTemp\\gamedevua",
+  "domain": "gamedev.ua",
+  "theme": "gamedevua",
+  "title": "gamedev.ua",
+  "language": "ru",
+  "tagline": "Медиа об украинской разработке игр",
+  "home": "feed",
+  "palette": {
+    "ink": "#15171C",
+    "paper": "#F3EFE6",
+    "signal": "#1E7F5C",
+    "signal_light": "#78CDA0",
+    "amber": "#D98E2B",
+    "amber_light": "#F6C46E"
+  },
+  "menus": {
+    "primary": {
+      "name": "Шапка",
+      "items": ["cat:industriya", "cat:razrabotka", "cat:geimdizain", "cat:art-i-zvuk", "cat:karera", "page:o-proekte"]
+    },
+    "footer": {
+      "name": "Подвал",
+      "items": ["page:o-proekte", "page:avtoram", "page:kontakty"]
+    },
+    "home_sections": {
+      "name": "Секции главной",
+      "items": ["cat:industriya", "cat:razrabotka", "cat:geimdizain", "page:avtoram", "page:o-proekte", "cat:art-i-zvuk", "cat:karera"]
+    }
+  },
+  "icon": {
+    "background": "#15171C",
+    "radius": 96,
+    "colors": { "#": "#F3EFE6", "g": "#1E7F5C", "a": "#D98E2B", "b": "#78CDA0" },
+    "pattern": [
+      "................",
+      "................",
+      "................",
+      "................",
+      "...##########...",
+      "..############..",
+      ".####g####a####.",
+      ".###ggg##a#b###.",
+      ".####g####b####.",
+      ".##############.",
+      ".######..######.",
+      ".#####....#####.",
+      "..###......###..",
+      "................",
+      "................",
+      "................"
+    ]
+  }
+}

@@ -1,0 +1,333 @@
+<?php
+/**
+ * Импорт контента сайта из sites/<сайт>/ в базу WordPress. Идемпотентно: всё ищется по slug/login.
+ *
+ * Запуск (через wpx.ps1):
+ *   wpx.ps1 -Site <сайт> eval-file <путь>/import.php <путь к sites/<сайт>> --user=1
+ *
+ * Что делает:
+ *  - рубрики из texts/_categories.txt (создать или обновить имя/описание);
+ *  - авторов из texts/_authors.json (пользователи с ролью author);
+ *  - записи и страницы из texts/NN-*.txt; дата в будущем → статус «Запланировано» (future);
+ *  - миниатюру из images/<slug>.jpg, если её ещё нет;
+ *  - у существующих материалов сверяет только автора (тексты не переписывает);
+ *  - меню из site.json и назначение на области; описание сайта; иконку сайта из images/_site-icon.png.
+ */
+
+require_once ABSPATH . 'wp-admin/includes/media.php';
+require_once ABSPATH . 'wp-admin/includes/file.php';
+require_once ABSPATH . 'wp-admin/includes/image.php';
+
+$site_dir   = rtrim( str_replace( '\\', '/', $args[0] ?? '' ), '/' );
+$texts_dir  = $site_dir . '/texts';
+$images_dir = $site_dir . '/images';
+if ( ! is_dir( $texts_dir ) ) {
+	WP_CLI::error( "Нет папки $texts_dir" );
+}
+$manifest = is_readable( $site_dir . '/site.json' ) ? json_decode( file_get_contents( $site_dir . '/site.json' ), true ) : array();
+
+function gdi_parse( $file ) {
+	$raw = str_replace( "\r\n", "\n", file_get_contents( $file ) );
+	[ $head, $body ] = explode( "\n---\n", $raw, 2 );
+	$meta = array();
+	foreach ( explode( "\n", $head ) as $line ) {
+		if ( str_contains( $line, ': ' ) ) {
+			[ $k, $v ] = explode( ': ', $line, 2 );
+			$meta[ trim( $k ) ] = trim( $v );
+		}
+	}
+	$meta['body'] = trim( $body );
+	return $meta;
+}
+
+function gdi_blocks( $body ) {
+	$out   = array();
+	$first = true;
+	foreach ( preg_split( "/\n\s*\n/", $body ) as $chunk ) {
+		$chunk = trim( $chunk );
+		if ( '' === $chunk ) {
+			continue;
+		}
+		$lines = explode( "\n", $chunk );
+		if ( str_starts_with( $chunk, '### ' ) ) {
+			$out[] = "<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">" . esc_html( substr( $chunk, 4 ) ) . "</h3>\n<!-- /wp:heading -->";
+			continue;
+		}
+		if ( str_starts_with( $chunk, '## ' ) ) {
+			$out[] = "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">" . esc_html( substr( $chunk, 3 ) ) . "</h2>\n<!-- /wp:heading -->";
+			continue;
+		}
+		if ( str_starts_with( $chunk, '> ' ) ) {
+			$text  = esc_html( implode( ' ', array_map( fn( $l ) => ltrim( substr( $l, 1 ) ), $lines ) ) );
+			$out[] = "<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>" . $text . "</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->";
+			continue;
+		}
+		$is_ul = ! array_filter( $lines, fn( $l ) => ! str_starts_with( $l, '- ' ) );
+		$is_ol = ! array_filter( $lines, fn( $l ) => ! preg_match( '/^\d+\. /', $l ) );
+		if ( $is_ul || $is_ol ) {
+			$items = '';
+			foreach ( $lines as $l ) {
+				$text   = $is_ul ? substr( $l, 2 ) : preg_replace( '/^\d+\. /', '', $l );
+				$items .= "<!-- wp:list-item -->\n<li>" . esc_html( $text ) . "</li>\n<!-- /wp:list-item -->\n";
+			}
+			$out[] = $is_ul
+				? "<!-- wp:list -->\n<ul class=\"wp-block-list\">" . $items . "</ul>\n<!-- /wp:list -->"
+				: "<!-- wp:list {\"ordered\":true} -->\n<ol class=\"wp-block-list\">" . $items . "</ol>\n<!-- /wp:list -->";
+			continue;
+		}
+		$text = esc_html( implode( ' ', $lines ) );
+		if ( $first ) {
+			$out[] = "<!-- wp:paragraph {\"className\":\"lead\"} -->\n<p class=\"lead\">" . $text . "</p>\n<!-- /wp:paragraph -->";
+			$first = false;
+		} else {
+			$out[] = "<!-- wp:paragraph -->\n<p>" . $text . "</p>\n<!-- /wp:paragraph -->";
+		}
+	}
+	return implode( "\n\n", $out );
+}
+
+function gdi_find( $slug, $type ) {
+	$found = get_posts(
+		array(
+			'name'           => $slug,
+			'post_type'      => $type,
+			'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future' ),
+			'posts_per_page' => 1,
+			'fields'         => 'ids',
+		)
+	);
+	return $found ? (int) $found[0] : 0;
+}
+
+function gdi_attach( $file, $parent, $title, $alt ) {
+	$tmp = wp_tempnam( basename( $file ) );
+	copy( $file, $tmp );
+	$att = media_handle_sideload(
+		array(
+			'name'     => basename( $file ),
+			'tmp_name' => $tmp,
+		),
+		$parent,
+		$title
+	);
+	if ( is_wp_error( $att ) ) {
+		@unlink( $tmp );
+		return $att;
+	}
+	if ( '' !== $alt ) {
+		update_post_meta( $att, '_wp_attachment_image_alt', $alt );
+	}
+	return $att;
+}
+
+// 1. Рубрики.
+$cat_ids  = array();
+$cat_file = $texts_dir . '/_categories.txt';
+if ( is_readable( $cat_file ) ) {
+	foreach ( preg_split( "/\n\s*\n/", trim( str_replace( "\r\n", "\n", file_get_contents( $cat_file ) ) ) ) as $block ) {
+		$c = array();
+		foreach ( explode( "\n", $block ) as $line ) {
+			[ $k, $v ] = explode( ': ', $line, 2 );
+			$c[ trim( $k ) ] = trim( $v );
+		}
+		$term = get_term_by( 'slug', $c['slug'], 'category' );
+		if ( $term ) {
+			wp_update_term( $term->term_id, 'category', array( 'name' => $c['name'], 'description' => $c['description'] ?? '' ) );
+			$cat_ids[ $c['slug'] ] = (int) $term->term_id;
+		} else {
+			$res = wp_insert_term( $c['name'], 'category', array( 'slug' => $c['slug'], 'description' => $c['description'] ?? '' ) );
+			if ( is_wp_error( $res ) ) {
+				WP_CLI::error( $res->get_error_message() );
+			}
+			$cat_ids[ $c['slug'] ] = (int) $res['term_id'];
+			WP_CLI::log( "рубрика создана: {$c['slug']}" );
+		}
+	}
+}
+
+// 2. Авторы.
+$authors     = array();  // login => user_id
+$cat_authors = array();  // cat slug => [login...]
+$auth_file   = $texts_dir . '/_authors.json';
+if ( is_readable( $auth_file ) ) {
+	$domain = $manifest['domain'] ?? 'example.invalid';
+	foreach ( json_decode( file_get_contents( $auth_file ), true ) as $a ) {
+		$user = get_user_by( 'login', $a['login'] );
+		$data = array(
+			'display_name' => $a['display_name'],
+			'nickname'     => $a['display_name'],
+			'first_name'   => $a['first_name'] ?? '',
+			'last_name'    => $a['last_name'] ?? '',
+			'description'  => $a['description'] ?? '',
+		);
+		if ( $user ) {
+			$uid = $user->ID;
+			wp_update_user( array( 'ID' => $uid ) + $data );
+		} else {
+			// Адрес в зоне .invalid не может получить почту; настоящий адрес автор поставит сам.
+			$uid = wp_insert_user(
+				array(
+					'user_login' => $a['login'],
+					'user_pass'  => wp_generate_password( 32 ),
+					'user_email' => $a['login'] . '@authors.' . preg_replace( '/\.local$/', '', $domain ) . '.invalid',
+					'role'       => 'author',
+				) + $data
+			);
+			if ( is_wp_error( $uid ) ) {
+				WP_CLI::error( $a['login'] . ': ' . $uid->get_error_message() );
+			}
+			WP_CLI::log( "автор создан: {$a['login']} #{$uid}" );
+		}
+		$authors[ $a['login'] ] = (int) $uid;
+		foreach ( (array) ( $a['categories'] ?? array() ) as $cs ) {
+			$cat_authors[ $cs ][] = $a['login'];
+		}
+	}
+}
+
+// 3. Записи и страницы.
+$ids     = array();
+$missing = array();
+$counts  = array( 'created' => 0, 'kept' => 0, 'author_fixed' => 0, 'future' => 0 );
+$now     = current_time( 'timestamp' );
+foreach ( glob( $texts_dir . '/[0-9]*.txt' ) as $file ) {
+	$m    = gdi_parse( $file );
+	$type = $m['type'] ?? 'post';
+	$id   = gdi_find( $m['slug'], $type );
+
+	$author_id = get_current_user_id() ? get_current_user_id() : 1;
+	if ( ! empty( $m['author'] ) && isset( $authors[ $m['author'] ] ) ) {
+		$author_id = $authors[ $m['author'] ];
+	} elseif ( 'post' === $type && ! empty( $cat_authors[ $m['category'] ?? '' ] ) ) {
+		$pool      = $cat_authors[ $m['category'] ];
+		$author_id = $authors[ $pool[ crc32( $m['slug'] ) % count( $pool ) ] ];
+	}
+
+	if ( ! $id ) {
+		$status  = 'publish';
+		$postarr = array(
+			'post_type'      => $type,
+			'post_title'     => $m['title'],
+			'post_name'      => $m['slug'],
+			'post_excerpt'   => $m['excerpt'] ?? '',
+			'post_content'   => gdi_blocks( $m['body'] ),
+			'post_author'    => $author_id,
+			'comment_status' => 'closed',
+			'ping_status'    => 'closed',
+			'menu_order'     => (int) ( $m['order'] ?? 0 ),
+		);
+		if ( ! empty( $m['date'] ) ) {
+			$postarr['post_date']     = $m['date'];
+			$postarr['post_date_gmt'] = get_gmt_from_date( $m['date'] );
+			if ( strtotime( $m['date'] ) > $now ) {
+				$status = 'future';
+				++$counts['future'];
+			}
+		}
+		$postarr['post_status'] = $status;
+		if ( 'post' === $type && ! empty( $m['category'] ) ) {
+			if ( empty( $cat_ids[ $m['category'] ] ) ) {
+				WP_CLI::error( "{$m['slug']}: рубрики {$m['category']} нет в _categories.txt" );
+			}
+			$postarr['post_category'] = array( $cat_ids[ $m['category'] ] );
+		}
+		if ( ! empty( $m['tags'] ) ) {
+			$postarr['tags_input'] = array_map( 'trim', explode( ',', $m['tags'] ) );
+		}
+		$id = wp_insert_post( wp_slash( $postarr ), true );
+		if ( is_wp_error( $id ) ) {
+			WP_CLI::error( $m['slug'] . ': ' . $id->get_error_message() );
+		}
+		++$counts['created'];
+		WP_CLI::log( "создано: {$type} {$m['slug']} #{$id} ({$status})" );
+	} else {
+		++$counts['kept'];
+		if ( 'post' === $type && (int) get_post_field( 'post_author', $id ) !== $author_id && $authors ) {
+			wp_update_post( array( 'ID' => $id, 'post_author' => $author_id ) );
+			++$counts['author_fixed'];
+		}
+	}
+	$ids[ $m['slug'] ] = $id;
+
+	if ( ! has_post_thumbnail( $id ) ) {
+		$src = $images_dir . '/' . $m['slug'] . '.jpg';
+		if ( ! is_readable( $src ) ) {
+			$missing[] = $m['slug'];
+			continue;
+		}
+		$att = gdi_attach( $src, $id, $m['title'], $m['alt'] ?? '' );
+		if ( is_wp_error( $att ) ) {
+			$missing[] = $m['slug'] . ' (' . $att->get_error_message() . ')';
+			continue;
+		}
+		set_post_thumbnail( $id, $att );
+	}
+}
+
+// 4. Меню из site.json: "menus": { "primary": { "name": "Шапка", "items": ["cat:slug", "page:slug", "link:Подпись|https://..."] } }
+$locations = get_theme_mod( 'nav_menu_locations', array() );
+foreach ( (array) ( $manifest['menus'] ?? array() ) as $location => $spec ) {
+	$menu    = wp_get_nav_menu_object( $spec['name'] );
+	$menu_id = $menu ? (int) $menu->term_id : (int) wp_create_nav_menu( $spec['name'] );
+	if ( ! wp_get_nav_menu_items( $menu_id ) ) {
+		$pos = 1;
+		foreach ( $spec['items'] as $item ) {
+			[ $kind, $ref ] = explode( ':', $item, 2 );
+			$data = array(
+				'menu-item-status'   => 'publish',
+				'menu-item-position' => $pos++,
+			);
+			if ( 'cat' === $kind ) {
+				$term = get_term_by( 'slug', $ref, 'category' );
+				if ( ! $term ) {
+					WP_CLI::warning( "меню {$spec['name']}: нет рубрики $ref" );
+					continue;
+				}
+				$data += array( 'menu-item-type' => 'taxonomy', 'menu-item-object' => 'category', 'menu-item-object-id' => $term->term_id );
+			} elseif ( 'page' === $kind ) {
+				$pid = $ids[ $ref ] ?? gdi_find( $ref, 'page' );
+				if ( ! $pid ) {
+					WP_CLI::warning( "меню {$spec['name']}: нет страницы $ref" );
+					continue;
+				}
+				$data += array( 'menu-item-type' => 'post_type', 'menu-item-object' => 'page', 'menu-item-object-id' => $pid );
+			} else {
+				[ $label, $url ] = explode( '|', $ref, 2 );
+				$data += array( 'menu-item-type' => 'custom', 'menu-item-title' => $label, 'menu-item-url' => esc_url_raw( $url ) );
+			}
+			wp_update_nav_menu_item( $menu_id, 0, $data );
+		}
+		WP_CLI::log( "меню заполнено: {$spec['name']}" );
+	}
+	$locations[ $location ] = $menu_id;
+}
+if ( ! empty( $manifest['menus'] ) ) {
+	set_theme_mod( 'nav_menu_locations', $locations );
+}
+
+// 5. Описание и иконка сайта.
+if ( ! empty( $manifest['tagline'] ) ) {
+	update_option( 'blogdescription', $manifest['tagline'] );
+}
+$icon = $images_dir . '/_site-icon.png';
+if ( is_readable( $icon ) ) {
+	$current = (int) get_option( 'site_icon' );
+	$hash    = md5_file( $icon );
+	if ( ! $current || get_post_meta( $current, '_gdi_source_md5', true ) !== $hash ) {
+		$att = gdi_attach( $icon, 0, ( $manifest['title'] ?? get_bloginfo( 'name' ) ) . ' — иконка', '' );
+		if ( is_wp_error( $att ) ) {
+			WP_CLI::warning( 'иконка: ' . $att->get_error_message() );
+		} else {
+			update_post_meta( $att, '_gdi_source_md5', $hash );
+			update_option( 'site_icon', $att );
+			WP_CLI::log( "иконка сайта: #{$att}" );
+		}
+	}
+}
+
+WP_CLI::log( sprintf( 'создано %d, уже было %d, автор исправлен у %d, запланировано %d', $counts['created'], $counts['kept'], $counts['author_fixed'], $counts['future'] ) );
+if ( $missing ) {
+	WP_CLI::warning( 'Без картинки: ' . implode( ', ', $missing ) );
+} else {
+	WP_CLI::success( 'Импорт завершён, у всех материалов есть миниатюра.' );
+}
