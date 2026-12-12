@@ -1,6 +1,6 @@
-# IDE: общие файлы проекта IDEA храним, личные — нет (.idea/.gitignore покрывает workspace.xml)
-.idea/shelf/
-.idea/httpRequests/
+# IDE: настройки IDEA локальные, IDEA пересоздаёт их сама
+.idea/
+*.iml
 *.iws
 out/
 
