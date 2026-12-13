@@ -6,6 +6,7 @@
   "title": "gamedev.ua",
   "language": "ru",
   "tagline": "Медиа об украинской разработке игр",
+  "home_description": "Практические разборы для тех, кто делает игры в Украине: производство, геймдизайн, арт и звук, рынок и карьера в геймдеве.",
   "home": "feed",
   "images": {
     "provider": "pixel",
@@ -27,7 +28,7 @@
     },
     "footer": {
       "name": "Подвал",
-      "items": ["page:o-proekte", "page:avtoram", "page:kontakty"]
+      "items": ["page:o-proekte", "page:avtoram", "page:kontakty", "page:politika-konfidentsialnosti"]
     },
     "home_sections": {
       "name": "Секции главной",

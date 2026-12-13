@@ -77,6 +77,14 @@ function gamedevua_reading_time( $post = null ): int {
 }
 
 /**
+ * alt миниатюры: из медиабиблиотеки (туда его пишет импорт из поля alt:), иначе заголовок записи.
+ */
+function gamedevua_thumbnail_alt( $post = null ): string {
+	$alt = trim( (string) get_post_meta( (int) get_post_thumbnail_id( $post ), '_wp_attachment_image_alt', true ) );
+	return '' !== $alt ? $alt : wp_strip_all_tags( get_the_title( $post ) );
+}
+
+/**
  * Первая рубрика записи или null.
  */
 function gamedevua_primary_category( $post = null ): ?WP_Term {

@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				array(
 					'loading'       => false,
 					'fetchpriority' => 'high',
-					'alt'           => wp_strip_all_tags( get_the_title() ),
+					'alt'           => gamedevua_thumbnail_alt(),
 					'sizes'         => '(max-width: 1240px) 100vw, 1200px',
 				)
 			);

@@ -362,6 +362,28 @@ def m_envelope(r):
     return up(img)
 
 
+def m_lock(r):
+    """Щит с навесным замком на фоне рассыпанных битов данных (приватность)."""
+    bg = (16, 40, 34)
+    img = Image.new("RGB", (PW, PH), bg)
+    d = ImageDraw.Draw(img)
+    for _ in range(140):
+        x, y = r.randrange(0, PW, 3), r.randrange(0, PH, 3)
+        d.rectangle([x, y, x + 1, y + 1], fill=lerp(bg, SIGNAL, 0.25 + r.random() * 0.35))
+    shield = [(50, 12), (80, 5), (110, 12), (110, 44), (80, 84), (50, 44)]
+    d.polygon(shield, fill=INK2, outline=SIGNAL_L)
+    d.polygon([(54, 15), (80, 9), (106, 15), (106, 43), (80, 78), (54, 43)], outline=SIGNAL)
+    d.line([(55, 16), (55, 42)], fill=lerp(INK2, SIGNAL_L, 0.5))  # блик слева: свет сверху слева
+    d.rectangle([70, 25, 72, 40], fill=PAPER)  # дужка
+    d.rectangle([88, 25, 90, 40], fill=PAPER)
+    d.rectangle([72, 22, 88, 24], fill=PAPER)
+    d.rectangle([66, 38, 94, 62], fill=AMBER, outline=INK)
+    d.rectangle([67, 39, 93, 41], fill=AMBER_L)
+    d.rectangle([78, 46, 82, 50], fill=INK)  # замочная скважина
+    d.rectangle([79, 51, 81, 56], fill=INK)
+    return up(img)
+
+
 # ---------- гладкие мотивы ----------
 
 def m_graph(r):
@@ -480,7 +502,7 @@ MOTIFS = {
     "slice": m_slice, "coins": m_coins, "glyphs": m_glyphs, "roads": m_roads, "pad": m_pad,
     "path": m_path, "bars": m_bars, "pixelscape": m_pixelscape, "stairs": m_stairs,
     "checklist": m_checklist, "city": m_city, "paper": m_paper, "envelope": m_envelope,
-    "graph": m_graph, "wire": m_wire, "crystal": m_crystal, "wave": m_wave, "network": m_network,
+    "lock": m_lock, "graph": m_graph, "wire": m_wire, "crystal": m_crystal, "wave": m_wave, "network": m_network,
 }
 
 

@@ -7,13 +7,13 @@ Gamedev UA — исходники сайта
   Тема в Local:  E:\LocalWP_SitesTemp\gamedevua\app\public\wp-content\themes\gamedevua
                  — junction на sites\gamedevua\theme этого репозитория (одна копия файлов).
                  Перед удалением сайта в Local: cmd /c rmdir <путь к junction>.
-  Slug темы:     gamedevua  (Theme Name: Gamedev UA, Version 1.0.1, text domain gamedevua)
+  Slug темы:     gamedevua  (Theme Name: Gamedev UA, Version 1.0.4, text domain gamedevua)
   Язык сайта:    русский (lang="ru-RU" задаёт тема; локаль админки не меняли).
 
 Что лежит здесь
   theme\       тема (живые файлы, см. junction выше)
-  texts\       _categories.txt, _authors.json и 18 материалов (формат — скилл wp-site-content)
-  images\      18 JPEG 1600x900 (имя = slug) и _site-icon.png 512x512
+  texts\       _categories.txt, _authors.json и 19 материалов (формат — скилл wp-site-content)
+  images\      19 JPEG 1600x900 (имя = slug) и _site-icon.png 512x512
   site.json    паспорт: домен, палитра, меню, рисунок иконки
 
 Что создано в базе
@@ -29,20 +29,34 @@ Gamedev UA — исходники сайта
     Геймдизайн: pleytest-bez-byudzheta, pervye-pyat-minut, ekonomika-v-tablitse
     Арт и звук: portfolio-3d-hudozhnika, stil-pikselnoy-igry, zvuk-v-indi-igre
     Карьера:    pervaya-rabota-v-geymdeve, testovoe-zadanie, udalennaya-komanda
-  Страницы (3): o-proekte (О проекте), avtoram (Авторам), kontakty (Контакты).
+  Страницы (4): o-proekte (О проекте), avtoram (Авторам), kontakty (Контакты),
+               politika-konfidentsialnosti (Политика конфиденциальности; назначена в Настройки → Конфиденциальность).
   Иконка сайта: пиксельный геймпад (site_icon).
   Меню:
     «Шапка»           → primary:       5 рубрик + О проекте
-    «Подвал»          → footer:        О проекте, Авторам, Контакты
+    «Подвал»          → footer:        О проекте, Авторам, Контакты, Политика конфиденциальности
     «Секции главной»  → home_sections: Индустрия, Разработка, Геймдизайн, Авторам, О проекте, Арт и звук, Карьера
   Настройки: описание «Медиа об украинской разработке игр»; главная — лента (show_on_front = posts).
-  В корзине: Hello world (#1), Sample Page (#2). Черновик privacy-policy не трогали.
+  В корзине: Hello world (#1), Sample Page (#2). Стандартный черновик privacy-policy не трогали (вместо него — своя страница).
 
 Тема
   Главная: лид + секции по меню «Секции главной» (без меню — непустые рубрики).
   Запись: подпись автора, блок «Об авторе» (из биографии пользователя), «Ещё в рубрике».
   Customizer → «Контакты и соцсети»: email, phone, telegram, youtube, instagram, facebook, x, tiktok,
-    extra_label + extra_url. Сейчас все пустые — блок в подвале скрыт.
+    extra_label + extra_url. Заполнена только почта; телефон-заглушку убрали 2026-12-13.
+  SEO (inc/seo.php): JSON-LD (Organization, WebSite, WebPage/CollectionPage/ProfilePage, BreadcrumbList,
+    Article + Person, ImageObject), Open Graph и Twitter Cards; молчит, если активен SEO-плагин.
+    /page/N/ главной отдаёт 404 (главная собрана из секций и не листается).
+    canonical на главной, рубриках и авторах; архивы по датам — noindex, follow.
+    Заголовок вкладки записи: поле seo_title (из texts/, мета seo_title), иначе заголовок; « — gamedev.ua»
+    отбрасывается, если вместе выходит длиннее 60 знаков.
+  Customizer → Свойства сайта → «Описание главной для поисковиков» (theme_mod home_description,
+    задаётся из site.json → home_description при импорте). У авторов описание — их биография.
+  На главной H1 = название + описание сайта; на мобильном описание видно строкой под названием.
+  alt картинок — из медиабиблиотеки (поле alt: в texts/), заголовок записи — только запасной вариант.
+  Гигиена (inc/hardening.php): адреса с заглавными буквами → 301 на строчные; гостям закрыты /wp/v2/users
+    и ?author=N (выдавали логины, в т. ч. администратора); из <head> убраны версия WordPress, RSD,
+    shortlink, эмодзи; ссылка на ленту комментариев — только когда есть одобренные комментарии.
   Шорткод [external_frame url title caption ratio]; разрешённые хосты — фильтр gamedevua_frame_hosts
     (стартовый список: deepstatemap.live), только https.
 
@@ -53,3 +67,10 @@ Gamedev UA — исходники сайта
 История
   2026-12-12  1.0.0 — сборка: тема, 15 записей, 3 страницы, меню.
   2026-12-12  1.0.1 — авторы по рубрикам, подпись и блок автора, иконка сайта; тема переведена на junction.
+  2026-12-13  1.0.2 — по SEO-аудиту: schema.org и Open Graph, 404 для /page/N/ главной; ссылки между статьями
+              (29 штук); раздел «Кто пишет и как готовятся материалы» на «О проекте»; страница политики
+              конфиденциальности в подвале; телефон-заглушка убран из Customizer.
+  2026-12-14  1.0.3 — SEO Medium: canonical на архивах, noindex для архивов по датам, описание главной и
+              авторов, seo_title у 4 длинных статей, alt из медиабиблиотеки, H1 главной с описанием.
+  2026-12-14  1.0.4 — SEO Low: 301 с заглавных букв, закрыт перебор логинов, чистка <head>. llms.txt не делали
+              (Google его не использует, а файл в корне сайта Local нарушил бы правила репозитория).

@@ -24,6 +24,25 @@ function gamedevua_social_fields(): array {
 }
 
 function gamedevua_customize_register( WP_Customize_Manager $wp_customize ): void {
+	// Описание главной для поисковиков и превью в соцсетях (Свойства сайта). Пусто — берётся краткое описание сайта.
+	$wp_customize->add_setting(
+		'home_description',
+		array(
+			'default'           => '',
+			'sanitize_callback' => 'sanitize_textarea_field',
+		)
+	);
+	$wp_customize->add_control(
+		'home_description',
+		array(
+			'label'       => __( 'Описание главной для поисковиков', 'gamedevua' ),
+			'description' => __( '120–160 знаков: о чём сайт и для кого. Пусто — используется краткое описание.', 'gamedevua' ),
+			'section'     => 'title_tagline',
+			'type'        => 'textarea',
+			'priority'    => 15,
+		)
+	);
+
 	$wp_customize->add_section(
 		'gamedevua_contacts',
 		array(

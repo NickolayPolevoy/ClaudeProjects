@@ -10,7 +10,11 @@
  *  - авторов из texts/_authors.json (пользователи с ролью author);
  *  - записи и страницы из texts/NN-*.txt; дата в будущем → статус «Запланировано» (future);
  *  - миниатюру из images/<slug>.jpg, если её ещё нет;
- *  - у существующих материалов сверяет только автора (тексты не переписывает);
+ *  - у существующих материалов по умолчанию сверяет только автора (тексты не переписывает);
+ *    с аргументом update после пути — ещё и заголовок, анонс, текст и порядок (дата, статус и картинка не меняются);
+ *  - ссылки в тексте: [подпись](/slug/) — внутренняя (от корня сайта), [подпись](https://…) — внешняя;
+ *  - поле seo_title: — короткий заголовок вкладки (мета seo_title, её читает тема), при каждом импорте;
+ *  - site.json → home_description — описание главной для поисковиков (theme_mod home_description);
  *  - меню из site.json и назначение на области; описание сайта; иконку сайта из images/_site-icon.png.
  */
 
@@ -19,6 +23,7 @@ require_once ABSPATH . 'wp-admin/includes/file.php';
 require_once ABSPATH . 'wp-admin/includes/image.php';
 
 $site_dir   = rtrim( str_replace( '\\', '/', $args[0] ?? '' ), '/' );
+$update     = in_array( 'update', array_slice( $args, 1 ), true );
 $texts_dir  = $site_dir . '/texts';
 $images_dir = $site_dir . '/images';
 if ( ! is_dir( $texts_dir ) ) {
@@ -40,6 +45,23 @@ function gdi_parse( $file ) {
 	return $meta;
 }
 
+/**
+ * Экранирует строку и превращает [подпись](/путь/) и [подпись](https://…) в ссылки.
+ */
+function gdi_inline( $text ) {
+	$out  = '';
+	$last = 0;
+	preg_match_all( '/\[([^\]]+)\]\(([^)\s]+)\)/u', $text, $m, PREG_OFFSET_CAPTURE | PREG_SET_ORDER );
+	foreach ( $m as $hit ) {
+		$out .= esc_html( substr( $text, $last, $hit[0][1] - $last ) );
+		$href = $hit[2][0];
+		$url  = str_starts_with( $href, '/' ) ? home_url( $href ) : $href;
+		$out .= '<a href="' . esc_url( $url ) . '">' . esc_html( $hit[1][0] ) . '</a>';
+		$last = $hit[0][1] + strlen( $hit[0][0] );
+	}
+	return $out . esc_html( substr( $text, $last ) );
+}
+
 function gdi_blocks( $body ) {
 	$out   = array();
 	$first = true;
@@ -58,7 +80,7 @@ function gdi_blocks( $body ) {
 			continue;
 		}
 		if ( str_starts_with( $chunk, '> ' ) ) {
-			$text  = esc_html( implode( ' ', array_map( fn( $l ) => ltrim( substr( $l, 1 ) ), $lines ) ) );
+			$text  = gdi_inline( implode( ' ', array_map( fn( $l ) => ltrim( substr( $l, 1 ) ), $lines ) ) );
 			$out[] = "<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>" . $text . "</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->";
 			continue;
 		}
@@ -68,14 +90,14 @@ function gdi_blocks( $body ) {
 			$items = '';
 			foreach ( $lines as $l ) {
 				$text   = $is_ul ? substr( $l, 2 ) : preg_replace( '/^\d+\. /', '', $l );
-				$items .= "<!-- wp:list-item -->\n<li>" . esc_html( $text ) . "</li>\n<!-- /wp:list-item -->\n";
+				$items .= "<!-- wp:list-item -->\n<li>" . gdi_inline( $text ) . "</li>\n<!-- /wp:list-item -->\n";
 			}
 			$out[] = $is_ul
 				? "<!-- wp:list -->\n<ul class=\"wp-block-list\">" . $items . "</ul>\n<!-- /wp:list -->"
 				: "<!-- wp:list {\"ordered\":true} -->\n<ol class=\"wp-block-list\">" . $items . "</ol>\n<!-- /wp:list -->";
 			continue;
 		}
-		$text = esc_html( implode( ' ', $lines ) );
+		$text = gdi_inline( implode( ' ', $lines ) );
 		if ( $first ) {
 			$out[] = "<!-- wp:paragraph {\"className\":\"lead\"} -->\n<p class=\"lead\">" . $text . "</p>\n<!-- /wp:paragraph -->";
 			$first = false;
@@ -188,7 +210,7 @@ if ( is_readable( $auth_file ) ) {
 // 3. Записи и страницы.
 $ids     = array();
 $missing = array();
-$counts  = array( 'created' => 0, 'kept' => 0, 'author_fixed' => 0, 'future' => 0 );
+$counts  = array( 'created' => 0, 'kept' => 0, 'updated' => 0, 'author_fixed' => 0, 'future' => 0 );
 $now     = current_time( 'timestamp' );
 foreach ( glob( $texts_dir . '/[0-9]*.txt' ) as $file ) {
 	$m    = gdi_parse( $file );
@@ -242,12 +264,31 @@ foreach ( glob( $texts_dir . '/[0-9]*.txt' ) as $file ) {
 		WP_CLI::log( "создано: {$type} {$m['slug']} #{$id} ({$status})" );
 	} else {
 		++$counts['kept'];
+		if ( $update ) {
+			$fresh   = array(
+				'post_title'   => $m['title'],
+				'post_excerpt' => $m['excerpt'] ?? '',
+				'post_content' => gdi_blocks( $m['body'] ),
+				'menu_order'   => (int) ( $m['order'] ?? 0 ),
+			);
+			$current = get_post( $id );
+			$changed = array_filter( $fresh, fn( $v, $k ) => (string) $current->$k !== (string) $v, ARRAY_FILTER_USE_BOTH );
+			if ( $changed ) {
+				wp_update_post( wp_slash( array( 'ID' => $id ) + $changed ) );
+				++$counts['updated'];
+				WP_CLI::log( "обновлено: {$type} {$m['slug']} #{$id} (" . implode( ', ', array_keys( $changed ) ) . ')' );
+			}
+		}
 		if ( 'post' === $type && (int) get_post_field( 'post_author', $id ) !== $author_id && $authors ) {
 			wp_update_post( array( 'ID' => $id, 'post_author' => $author_id ) );
 			++$counts['author_fixed'];
 		}
 	}
 	$ids[ $m['slug'] ] = $id;
+	if ( ! empty( $m['seo_title'] ) && get_post_meta( $id, 'seo_title', true ) !== $m['seo_title'] ) {
+		update_post_meta( $id, 'seo_title', $m['seo_title'] );
+		WP_CLI::log( "seo_title: {$m['slug']}" );
+	}
 
 	if ( ! has_post_thumbnail( $id ) ) {
 		$src = $images_dir . '/' . $m['slug'] . '.jpg';
@@ -309,6 +350,9 @@ if ( ! empty( $manifest['menus'] ) ) {
 if ( ! empty( $manifest['tagline'] ) ) {
 	update_option( 'blogdescription', $manifest['tagline'] );
 }
+if ( ! empty( $manifest['home_description'] ) ) {
+	set_theme_mod( 'home_description', $manifest['home_description'] );
+}
 $icon = $images_dir . '/_site-icon.png';
 if ( is_readable( $icon ) ) {
 	$current = (int) get_option( 'site_icon' );
@@ -325,7 +369,7 @@ if ( is_readable( $icon ) ) {
 	}
 }
 
-WP_CLI::log( sprintf( 'создано %d, уже было %d, автор исправлен у %d, запланировано %d', $counts['created'], $counts['kept'], $counts['author_fixed'], $counts['future'] ) );
+WP_CLI::log( sprintf( 'создано %d, уже было %d (обновлено %d), автор исправлен у %d, запланировано %d', $counts['created'], $counts['kept'], $counts['updated'], $counts['author_fixed'], $counts['future'] ) );
 if ( $missing ) {
 	WP_CLI::warning( 'Без картинки: ' . implode( ', ', $missing ) );
 } else {

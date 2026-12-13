@@ -9,7 +9,7 @@
   (`E:\LocalWP_SitesTemp\<сайт>\app\public\wp-content\themes\<slug>` → `sites/<сайт>/theme`).
 - `sites/<сайт>/texts/` — исходники статей и страниц (формат в скилле wp-site-content), `_categories.txt`, `_authors.json`.
 - `sites/<сайт>/images/` — исходные картинки, ушедшие в медиабиблиотеку; `_site-icon.png` — иконка сайта.
-- `sites/<сайт>/site.json` — паспорт сайта: путь в Local, домен, slug темы, язык, меню.
+- `sites/<сайт>/site.json` — паспорт сайта: путь в Local, домен, slug темы, язык, описание главной, меню, стиль картинок.
 - `sites/<сайт>/README.txt` — что создано в админке.
 - `.claude/skills/wp-site-new` — сборка нового сайта (тема + каркас + стартовый контент).
 - `.claude/skills/wp-site-content` — тексты, авторы, импорт и отложенная публикация.

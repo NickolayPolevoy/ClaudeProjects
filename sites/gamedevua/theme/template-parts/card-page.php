@@ -32,7 +32,7 @@ if ( $gamedevua_post ) {
 				'gamedevua-card',
 				array(
 					'loading' => 'lazy',
-					'alt'     => wp_strip_all_tags( get_the_title( $gamedevua_post ) ),
+					'alt'     => gamedevua_thumbnail_alt( $gamedevua_post ),
 					'sizes'   => '(max-width: 640px) 100vw, 320px',
 				)
 			);

@@ -87,12 +87,17 @@ function gamedevua_has_seo_plugin(): bool {
 	return (bool) apply_filters( 'gamedevua_has_seo_plugin', false );
 }
 
-function gamedevua_meta_description(): void {
-	if ( gamedevua_has_seo_plugin() ) {
-		return;
-	}
+/**
+ * Текст описания текущей страницы: анонс записи, описание рубрики или описание сайта.
+ * Общий для meta description и Open Graph.
+ */
+function gamedevua_meta_description_text(): string {
 	$text = '';
-	if ( is_singular() ) {
+	if ( is_front_page() || is_home() ) {
+		$text = (string) get_theme_mod( 'home_description', '' );
+	} elseif ( is_author() ) {
+		$text = (string) get_the_author_meta( 'description', (int) get_queried_object_id() );
+	} elseif ( is_singular() ) {
 		$post = get_queried_object();
 		if ( $post instanceof WP_Post ) {
 			$text = has_excerpt( $post ) ? $post->post_excerpt : wp_trim_words( wp_strip_all_tags( strip_shortcodes( $post->post_content ) ), 30, '…' );
@@ -103,7 +108,14 @@ function gamedevua_meta_description(): void {
 	if ( '' === trim( wp_strip_all_tags( (string) $text ) ) ) {
 		$text = get_bloginfo( 'description' );
 	}
-	$text = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( (string) $text ) ) );
+	return trim( (string) preg_replace( '/\s+/u', ' ', wp_strip_all_tags( (string) $text ) ) );
+}
+
+function gamedevua_meta_description(): void {
+	if ( gamedevua_has_seo_plugin() ) {
+		return;
+	}
+	$text = gamedevua_meta_description_text();
 	if ( '' === $text ) {
 		return;
 	}

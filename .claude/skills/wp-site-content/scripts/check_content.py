@@ -26,6 +26,9 @@ def parse(path):
     return {k.strip(): v.strip() for k, v in meta.items()}, body.strip()
 
 
+LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("site_dir")
@@ -47,7 +50,7 @@ def main():
     if (texts / "_authors.json").exists():
         authors = {x["login"]: x for x in json.loads((texts / "_authors.json").read_text(encoding="utf-8"))}
 
-    slugs, motifs, per_cat = {}, {}, {}
+    slugs, motifs, per_cat, links = {}, {}, {}, {}
     for f in sorted(texts.glob("[0-9]*.txt")):
         meta, body = parse(f)
         if meta is None:
@@ -91,6 +94,9 @@ def main():
             except ValueError:
                 errors.append(f"{f.name}: дата не в формате YYYY-MM-DD HH:MM:SS")
 
+        found = LINK.findall(body)
+        links[f.name] = (kind, [href for _, href in found])
+        body = LINK.sub(r"\1", body)
         words = len(re.findall(r"\w+", body))
         min_words = a.min_words if kind == "post" else a.min_words // 2
         if words < min_words:
@@ -99,9 +105,13 @@ def main():
             errors.append(f"{f.name}: нет подзаголовка ##")
         if STOP.search(body + meta.get("excerpt", "")):
             errors.append(f"{f.name}: похоже на заглушку (lorem/placeholder/TODO)")
+        tab_title = meta.get("seo_title") or meta.get("title", "")
+        if len(tab_title) > 60:
+            warns.append(f"{f.name}: заголовок вкладки {len(tab_title)} знаков — обрежется в выдаче; добавьте seo_title: до 60")
         exc = meta.get("excerpt", "")
-        if not 60 <= len(exc) <= 260:
-            warns.append(f"{f.name}: анонс {len(exc)} знаков, лучше 60–260")
+        lo, hi = (100, 170) if kind == "post" else (60, 260)
+        if not lo <= len(exc) <= hi:
+            warns.append(f"{f.name}: анонс {len(exc)} знаков, лучше {lo}–{hi} (это и meta description)")
         if lang in ("ru", "uk"):
             letters = re.findall(r"[A-Za-zА-Яа-яЁёЇїЄєІіҐґ]", body)
             cyr = sum(1 for ch in letters if not ch.isascii())
@@ -117,6 +127,20 @@ def main():
             w, h = Image.open(img).size
             if max(w, h) < 1200:
                 errors.append(f"{f.name}: картинка {w}x{h}, нужно от 1200 по широкой стороне")
+
+    # Ссылки [подпись](/slug/) и [подпись](/category/<рубрика>/) должны вести на существующие материалы.
+    for name, (kind, hrefs) in links.items():
+        internal = [h for h in hrefs if h.startswith("/")]
+        for h in internal:
+            parts = [x for x in h.split("#")[0].split("?")[0].split("/") if x]
+            ok = (len(parts) == 1 and parts[0] in slugs) or (len(parts) == 2 and parts[0] == "category" and parts[1] in cats) or not parts
+            if not ok:
+                errors.append(f"{name}: ссылка {h} никуда не ведёт (нет такого slug/рубрики)")
+        for h in hrefs:
+            if not h.startswith(("/", "https://")):
+                errors.append(f"{name}: ссылка {h} — нужен путь от корня (/slug/) или https://")
+        if kind == "post" and not internal:
+            warns.append(f"{name}: нет ни одной ссылки на другие материалы сайта")
 
     for cat in cats:
         if per_cat.get(cat, 0) and per_cat[cat] < 3:
