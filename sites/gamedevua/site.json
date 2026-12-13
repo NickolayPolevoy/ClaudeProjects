@@ -13,6 +13,22 @@
     "style": "ретро пиксель-арт 160x90 с масштабом x10 и гладкие неоновые схемы на тёмном фоне",
     "avoid": "логотипы, реальные игры и персонажи, надписи"
   },
+  "rank_math": {
+    "titles": {
+      "title_separator": "—",
+      "404_title": "Страница не найдена %sep% %sitename%",
+      "search_title": "Поиск: %search_query% %page% %sep% %sitename%",
+      "author_custom_robots": "off",
+      "author_archive_description": "%user_description%",
+      "pt_page_default_rich_snippet": "off"
+    },
+    "general": {
+      "breadcrumbs": "on"
+    },
+    "sitemap": {
+      "exclude_roles": ["contributor", "subscriber", "administrator"]
+    }
+  },
   "palette": {
     "ink": "#15171C",
     "paper": "#F3EFE6",

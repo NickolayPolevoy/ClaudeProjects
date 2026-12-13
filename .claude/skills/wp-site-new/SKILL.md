@@ -33,7 +33,8 @@ description: Сборка нового несложного сайта на Word
    inc/seo.php, inc/hardening.php),
    но не переносить CSS, палитру, сетку и тексты.
 3. **`sites/<сайт>/site.json`** — паспорт (пример: `sites/gamedevua/site.json`): local_path, domain, theme,
-   title, language, tagline, home_description (120–160 знаков, описание главной для поисковиков), palette, menus, images (провайдер и стиль картинок — по скиллу `wp-site-images`;
+   title, language, tagline, home_description (120–160 знаков, описание главной для поисковиков),
+   rank_math (настройки на случай, если человек поставит Rank Math — скопировать блок из gamedevua), palette, menus, images (провайдер и стиль картинок — по скиллу `wp-site-images`;
    стиль предложить в карте темы вместе с визуальным направлением), icon (только для pixel).
 4. **Тема** в `sites/<сайт>/theme/`, затем junction:
    `New-Item -ItemType Junction -Path E:\LocalWP_SitesTemp\<сайт>\app\public\wp-content\themes\<slug> -Target E:\ClaudeRepo\firstSitesClaude\sites\<сайт>\theme`.

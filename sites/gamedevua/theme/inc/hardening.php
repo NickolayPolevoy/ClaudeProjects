@@ -57,6 +57,24 @@ function gamedevua_block_author_scan(): void {
 }
 add_action( 'template_redirect', 'gamedevua_block_author_scan', 1 );
 
+/**
+ * Архив пользователя без опубликованных записей (администратор, редактор страниц) — 404 для гостей:
+ * пустая страница ничего не даёт читателю, а её адрес раскрывает логин.
+ */
+function gamedevua_empty_author_404(): void {
+	if ( is_user_logged_in() || ! is_author() ) {
+		return;
+	}
+	if ( count_user_posts( (int) get_queried_object_id(), 'post', true ) > 0 ) {
+		return;
+	}
+	global $wp_query;
+	$wp_query->set_404();
+	status_header( 404 );
+	nocache_headers();
+}
+add_action( 'template_redirect', 'gamedevua_empty_author_404', 1 );
+
 // Версия ядра, RSD и короткие ссылки ?p=N читателям не нужны; версия подсказывает, какие уязвимости пробовать.
 remove_action( 'wp_head', 'wp_generator' );
 add_filter( 'the_generator', '__return_empty_string' );

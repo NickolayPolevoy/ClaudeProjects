@@ -14,17 +14,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Главная собрана из секций и не листается: /page/N/ повторял бы её целиком.
- * Такие адреса отдают 404.
+ * Такие адреса отдают 404. Решение принимается в pre_handle_404 — до того, как SEO-плагин
+ * (Rank Math и т. п.) посчитает заголовок, иначе у 404 будет заголовок главной.
  */
-function gamedevua_paged_front_404(): void {
-	if ( is_front_page() && is_home() && is_paged() ) {
-		global $wp_query;
-		$wp_query->set_404();
+function gamedevua_paged_front_404( bool $preempt, WP_Query $query ): bool {
+	if ( $query->is_front_page() && $query->is_home() && $query->is_paged() ) {
+		$query->set_404();
 		status_header( 404 );
 		nocache_headers();
+		return true;
 	}
+	return $preempt;
 }
-add_action( 'template_redirect', 'gamedevua_paged_front_404', 1 );
+add_filter( 'pre_handle_404', 'gamedevua_paged_front_404', 10, 2 );
 
 /**
  * Текст без тегов и HTML-сущностей (для JSON и атрибутов meta).

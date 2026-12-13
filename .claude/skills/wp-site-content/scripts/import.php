@@ -15,6 +15,11 @@
  *  - ссылки в тексте: [подпись](/slug/) — внутренняя (от корня сайта), [подпись](https://…) — внешняя;
  *  - поле seo_title: — короткий заголовок вкладки (мета seo_title, её читает тема), при каждом импорте;
  *  - site.json → home_description — описание главной для поисковиков (theme_mod home_description);
+ *  - если активен Rank Math: site.json → rank_math.{titles,general,sitemap} — в его настройки
+ *    (rank-math-options-<группа>), home_description — в его описание главной, а короткий заголовок вкладки
+ *    (seo_title или title, если «заголовок — сайт» длиннее 60) — в поле rank_math_title записи.
+ *    Уже заполненное rank_math_title (например, из админки) перезаписывается только с аргументом update;
+ *    в конце сбрасывает кэш карт сайта Rank Math;
  *  - меню из site.json и назначение на области; описание сайта; иконку сайта из images/_site-icon.png.
  */
 
@@ -210,6 +215,7 @@ if ( is_readable( $auth_file ) ) {
 // 3. Записи и страницы.
 $ids     = array();
 $missing = array();
+$rank_math = defined( 'RANK_MATH_VERSION' );
 $counts  = array( 'created' => 0, 'kept' => 0, 'updated' => 0, 'author_fixed' => 0, 'future' => 0 );
 $now     = current_time( 'timestamp' );
 foreach ( glob( $texts_dir . '/[0-9]*.txt' ) as $file ) {
@@ -289,6 +295,21 @@ foreach ( glob( $texts_dir . '/[0-9]*.txt' ) as $file ) {
 		update_post_meta( $id, 'seo_title', $m['seo_title'] );
 		WP_CLI::log( "seo_title: {$m['slug']}" );
 	}
+	if ( $rank_math ) {
+		// Как тема без плагина: короткий заголовок вкладки, без названия сайта, если вместе длиннее 60.
+		$tab  = $m['seo_title'] ?? $m['title'];
+		$want = '';
+		if ( mb_strlen( $tab . ' — ' . get_bloginfo( 'name' ) ) > 60 ) {
+			$want = $tab;
+		} elseif ( ! empty( $m['seo_title'] ) ) {
+			$want = $m['seo_title'] . ' %sep% %sitename%';
+		}
+		$have = (string) get_post_meta( $id, 'rank_math_title', true );
+		if ( '' !== $want && $have !== $want && ( '' === $have || $update ) ) {
+			update_post_meta( $id, 'rank_math_title', $want );
+			WP_CLI::log( "rank_math_title: {$m['slug']}" );
+		}
+	}
 
 	if ( ! has_post_thumbnail( $id ) ) {
 		$src = $images_dir . '/' . $m['slug'] . '.jpg';
@@ -352,6 +373,27 @@ if ( ! empty( $manifest['tagline'] ) ) {
 }
 if ( ! empty( $manifest['home_description'] ) ) {
 	set_theme_mod( 'home_description', $manifest['home_description'] );
+}
+
+// 6. Rank Math: настройки из site.json → rank_math (ключи — как в его опциях) и описание главной.
+if ( $rank_math ) {
+	$groups = (array) ( $manifest['rank_math'] ?? array() );
+	if ( ! empty( $manifest['home_description'] ) ) {
+		$groups['titles']['homepage_description'] = $manifest['home_description'];
+	}
+	foreach ( $groups as $group => $values ) {
+		$option  = 'rank-math-options-' . $group;
+		$current = (array) get_option( $option, array() );
+		$merged  = array_merge( $current, (array) $values );
+		if ( $merged !== $current ) {
+			update_option( $option, $merged );
+			WP_CLI::log( "Rank Math, {$group}: " . implode( ', ', array_keys( array_diff_assoc( array_map( 'wp_json_encode', $merged ), array_map( 'wp_json_encode', $current ) ) ) ) );
+		}
+	}
+	// Карты сайта Rank Math кэширует файлами: после импорта и смены настроек — сбросить.
+	if ( class_exists( '\\RankMath\\Sitemap\\Cache' ) ) {
+		\RankMath\Sitemap\Cache::invalidate_storage();
+	}
 }
 $icon = $images_dir . '/_site-icon.png';
 if ( is_readable( $icon ) ) {
