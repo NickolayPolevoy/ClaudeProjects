@@ -4,6 +4,8 @@
 Берёт images/src/<slug>.svg → images/<slug>.jpg (размер — из width/height SVG, обычно 1600x900).
 images/src/_site-icon.svg → images/_site-icon.png 512x512 с прозрачным фоном.
 Без --force пропускает картинки, которые новее своего SVG.
+Slug с картинкой от Cursor (images/src/<slug>.cursor.*) пропускает: svg там — откат, JPEG делает fit_cursor.py.
+С явным --only рендерит и такие.
 Браузер можно указать переменной окружения BROWSER_BIN.
 """
 import argparse
@@ -81,6 +83,9 @@ def main():
     for svg in sorted(src.glob("*.svg")):
         slug = svg.stem
         if only and slug not in only:
+            continue
+        if not only and any(src.glob(f"{slug}.cursor.*")):
+            print("пропуск", slug, "— есть картинка от Cursor (fit_cursor.py); отрендерить svg: --only", slug)
             continue
         is_icon = slug == "_site-icon"
         target = out / (f"{slug}.png" if is_icon else f"{slug}.jpg")

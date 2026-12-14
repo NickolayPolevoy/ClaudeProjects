@@ -75,6 +75,12 @@ def main():
             motifs[motif] = f.name
         elif provider == "svg" and not (images / "src" / f"{slug}.svg").exists():
             warns.append(f"{f.name}: нет исходника images/src/{slug}.svg")
+        elif provider == "cursor":
+            src = images / "src"
+            if not (src / f"{slug}.prompt.txt").exists():
+                warns.append(f"{f.name}: нет промпта images/src/{slug}.prompt.txt")
+            if not any(src.glob(f"{slug}.cursor.*")) and not (src / f"{slug}.svg").exists():
+                warns.append(f"{f.name}: нет исходника картинки — ни {slug}.cursor.png из Cursor, ни {slug}.svg (откат)")
 
         if kind == "post":
             cat = meta.get("category", "")

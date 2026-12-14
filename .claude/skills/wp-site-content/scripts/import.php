@@ -3,13 +3,15 @@
  * Импорт контента сайта из sites/<сайт>/ в базу WordPress. Идемпотентно: всё ищется по slug/login.
  *
  * Запуск (через wpx.ps1):
- *   wpx.ps1 -Site <сайт> eval-file <путь>/import.php <путь к sites/<сайт>> --user=1
+ *   wpx.ps1 -Site <сайт> eval-file <путь>/import.php <путь к sites/<сайт>> [update] [images] --user=1
  *
  * Что делает:
  *  - рубрики из texts/_categories.txt (создать или обновить имя/описание);
  *  - авторов из texts/_authors.json (пользователи с ролью author);
  *  - записи и страницы из texts/NN-*.txt; дата в будущем → статус «Запланировано» (future);
- *  - миниатюру из images/<slug>.jpg, если её ещё нет;
+ *  - миниатюру из images/<slug>.jpg, если её ещё нет (md5 файла пишется в мета вложения _gdi_source_md5);
+ *    с аргументом images — заменяет миниатюру, если images/<slug>.jpg изменился с прошлой загрузки,
+ *    а старое вложение удаляет (только если оно этого материала и больше нигде не стоит миниатюрой);
  *  - у существующих материалов по умолчанию сверяет только автора (тексты не переписывает);
  *    с аргументом update после пути — ещё и заголовок, анонс, текст и порядок (дата, статус и картинка не меняются);
  *  - ссылки в тексте: [подпись](/slug/) — внутренняя (от корня сайта), [подпись](https://…) — внешняя;
@@ -29,6 +31,7 @@ require_once ABSPATH . 'wp-admin/includes/image.php';
 
 $site_dir   = rtrim( str_replace( '\\', '/', $args[0] ?? '' ), '/' );
 $update     = in_array( 'update', array_slice( $args, 1 ), true );
+$images     = in_array( 'images', array_slice( $args, 1 ), true );
 $texts_dir  = $site_dir . '/texts';
 $images_dir = $site_dir . '/images';
 if ( ! is_dir( $texts_dir ) ) {
@@ -216,7 +219,7 @@ if ( is_readable( $auth_file ) ) {
 $ids     = array();
 $missing = array();
 $rank_math = defined( 'RANK_MATH_VERSION' );
-$counts  = array( 'created' => 0, 'kept' => 0, 'updated' => 0, 'author_fixed' => 0, 'future' => 0 );
+$counts  = array( 'created' => 0, 'kept' => 0, 'updated' => 0, 'author_fixed' => 0, 'future' => 0, 'replaced' => 0 );
 $now     = current_time( 'timestamp' );
 foreach ( glob( $texts_dir . '/[0-9]*.txt' ) as $file ) {
 	$m    = gdi_parse( $file );
@@ -311,8 +314,9 @@ foreach ( glob( $texts_dir . '/[0-9]*.txt' ) as $file ) {
 		}
 	}
 
-	if ( ! has_post_thumbnail( $id ) ) {
-		$src = $images_dir . '/' . $m['slug'] . '.jpg';
+	$src   = $images_dir . '/' . $m['slug'] . '.jpg';
+	$thumb = (int) get_post_thumbnail_id( $id );
+	if ( ! $thumb ) {
 		if ( ! is_readable( $src ) ) {
 			$missing[] = $m['slug'];
 			continue;
@@ -322,7 +326,44 @@ foreach ( glob( $texts_dir . '/[0-9]*.txt' ) as $file ) {
 			$missing[] = $m['slug'] . ' (' . $att->get_error_message() . ')';
 			continue;
 		}
+		update_post_meta( $att, '_gdi_source_md5', md5_file( $src ) );
 		set_post_thumbnail( $id, $att );
+	} elseif ( $images && is_readable( $src ) ) {
+		// Замена картинки: файл в images/ изменился с прошлой загрузки.
+		$hash = md5_file( $src );
+		$have = (string) get_post_meta( $thumb, '_gdi_source_md5', true );
+		if ( '' === $have ) {
+			// Вложения из импорта до появления мета: сравнить с самим файлом в uploads.
+			$file = get_attached_file( $thumb );
+			$have = ( $file && is_readable( $file ) ) ? md5_file( $file ) : '';
+		}
+		if ( $have !== $hash ) {
+			$att = gdi_attach( $src, $id, $m['title'], $m['alt'] ?? '' );
+			if ( is_wp_error( $att ) ) {
+				WP_CLI::warning( "{$m['slug']}: картинка не заменена (" . $att->get_error_message() . ')' );
+				continue;
+			}
+			update_post_meta( $att, '_gdi_source_md5', $hash );
+			set_post_thumbnail( $id, $att );
+			++$counts['replaced'];
+			WP_CLI::log( "картинка заменена: {$m['slug']} #{$thumb} → #{$att}" );
+			// Старое вложение удалить, только если оно этого материала и больше нигде не стоит миниатюрой.
+			$elsewhere = get_posts(
+				array(
+					'post_type'      => 'any',
+					'post_status'    => 'any',
+					'meta_key'       => '_thumbnail_id',
+					'meta_value'     => $thumb,
+					'fields'         => 'ids',
+					'posts_per_page' => 1,
+				)
+			);
+			if ( (int) wp_get_post_parent_id( $thumb ) === (int) $id && ! $elsewhere ) {
+				wp_delete_attachment( $thumb, true );
+			} else {
+				WP_CLI::warning( "{$m['slug']}: старое вложение #{$thumb} оставлено в медиабиблиотеке (не этого материала или используется ещё где-то)" );
+			}
+		}
 	}
 }
 
@@ -411,7 +452,7 @@ if ( is_readable( $icon ) ) {
 	}
 }
 
-WP_CLI::log( sprintf( 'создано %d, уже было %d (обновлено %d), автор исправлен у %d, запланировано %d', $counts['created'], $counts['kept'], $counts['updated'], $counts['author_fixed'], $counts['future'] ) );
+WP_CLI::log( sprintf( 'создано %d, уже было %d (обновлено %d), автор исправлен у %d, запланировано %d, картинок заменено %d', $counts['created'], $counts['kept'], $counts['updated'], $counts['author_fixed'], $counts['future'], $counts['replaced'] ) );
 if ( $missing ) {
 	WP_CLI::warning( 'Без картинки: ' . implode( ', ', $missing ) );
 } else {

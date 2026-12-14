@@ -13,8 +13,9 @@
 - `sites/<сайт>/README.txt` — что создано в админке.
 - `.claude/skills/wp-site-new` — сборка нового сайта (тема + каркас + стартовый контент).
 - `.claude/skills/wp-site-content` — тексты, авторы, импорт и отложенная публикация.
-- `.claude/skills/wp-site-images` — иллюстрации и иконка в стиле сайта (svg по умолчанию, pixel, ai по API).
-- `sites/<сайт>/images/src/` — SVG-исходники иллюстраций (провайдер svg).
+- `.claude/skills/wp-site-images` — иллюстрации и иконка в стиле сайта (svg по умолчанию, pixel, cursor полуручной, ai по API).
+- `sites/<сайт>/images/src/` — исходники иллюстраций: SVG (провайдер svg), `*.prompt.txt` и `*.cursor.png` (провайдер cursor).
+- `sandbox/` — вне git, песочница для тестов скиллов; сайтом не является.
 
 ## Жёсткие правила
 
