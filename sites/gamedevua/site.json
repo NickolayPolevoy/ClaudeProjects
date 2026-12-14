@@ -5,6 +5,14 @@
   "theme": "gamedevua",
   "title": "gamedev.ua",
   "language": "ru",
+  "region": "UA",
+  "locale": "ru-RU",
+  "admin_language": false,
+  "content": "starter",
+  "design": {
+    "method": "scratch",
+    "site_type": "медиа об украинской разработке игр, лента рубрик"
+  },
   "tagline": "Медиа об украинской разработке игр",
   "home_description": "Практические разборы для тех, кто делает игры в Украине: производство, геймдизайн, арт и звук, рынок и карьера в геймдеве.",
   "home": "feed",

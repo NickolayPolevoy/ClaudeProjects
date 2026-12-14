@@ -6,6 +6,7 @@
  *   wpx.ps1 -Site <сайт> eval-file <путь>/import.php <путь к sites/<сайт>> [update] [images] --user=1
  *
  * Что делает:
+ *  - часовой пояс сайта из site.json → timezone (timezone_string), если поле есть;
  *  - рубрики из texts/_categories.txt (создать или обновить имя/описание);
  *  - авторов из texts/_authors.json (пользователи с ролью author);
  *  - записи и страницы из texts/NN-*.txt; дата в будущем → статус «Запланировано» (future);
@@ -148,6 +149,18 @@ function gdi_attach( $file, $parent, $title, $alt ) {
 		update_post_meta( $att, '_wp_attachment_image_alt', $alt );
 	}
 	return $att;
+}
+
+// 0. Часовой пояс из site.json → timezone (до записей: даты из texts/ считаются в поясе сайта).
+$tz = (string) ( $manifest['timezone'] ?? '' );
+if ( '' !== $tz ) {
+	if ( ! in_array( $tz, timezone_identifiers_list(), true ) ) {
+		WP_CLI::error( "site.json → timezone: неизвестный пояс '$tz' (нужен IANA, например Europe/Kyiv)" );
+	}
+	if ( get_option( 'timezone_string' ) !== $tz ) {
+		update_option( 'timezone_string', $tz ); // gmt_offset ядро само выводит из timezone_string.
+		WP_CLI::log( "часовой пояс: $tz" );
+	}
 }
 
 // 1. Рубрики.
