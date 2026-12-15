@@ -1,0 +1,107 @@
+{
+  "site": "hardwareua",
+  "local_path": "E:\\LocalWP_SitesTemp\\hardwareua",
+  "domain": "hardware.ua.local",
+  "theme": "hardwareua",
+  "title": "hardware.ua",
+  "language": "uk",
+  "region": "UA",
+  "locale": "uk-UA",
+  "timezone": "Europe/Kyiv",
+  "admin_language": true,
+  "content": "empty",
+  "home": "feed",
+  "comments": false,
+  "default_category": {
+    "slug": "rizne",
+    "name": "Різне"
+  },
+  "privacy_page": "polityka-konfidentsiinosti",
+  "design": {
+    "method": "reference",
+    "site_type": "медиа о современных технологиях в целом, лента тематических рубрик",
+    "reference": {
+      "url": "https://maggieappleton.com",
+      "take": ["structure", "home_grid", "palette", "typography"],
+      "notes": "Взяли принципы: минимальная шапка с раскрывающимся списком рубрик; крупный серифный H1-манифест на главной; секции «заголовок со стрелкой + строка описания» рядами из двух несимметричных колонок (крупные карточки с иллюстрацией + узкий список заголовков со значком), ряды зеркально; метка рубрики над H1 статьи, лид лёгким серифом, буквица; подвал «следите за нами + две колонки ссылок»; тёплый светлый фон с двумя акцентами и тёмный вариант; книжная антиква + гротеск для подписей. Палитру вывели заново (индиго и медь вместо сливы и бирюзы), шрифты — системные Sitka/Segoe. Не брали: концепцию цифрового сада и стадии роста, деление по формату, библиотеку книг, оглавление, блок аудитории, анимации, логотип, стиль иллюстраций, тексты."
+    }
+  },
+  "tagline": "Медіа про сучасні технології без хайпу",
+  "home_description": "Штучний інтелект, залізо й гаджети, софт, кібербезпека, наука та суспільство: зрозуміло й без хайпу пояснюємо сучасні технології українською.",
+  "rank_math": {
+    "titles": {
+      "title_separator": "—",
+      "404_title": "Сторінку не знайдено %sep% %sitename%",
+      "search_title": "Пошук: %search_query% %page% %sep% %sitename%",
+      "author_custom_robots": "off",
+      "author_archive_description": "%user_description%",
+      "pt_page_default_rich_snippet": "off"
+    },
+    "general": {
+      "breadcrumbs": "on"
+    },
+    "sitemap": {
+      "exclude_roles": [
+        "contributor",
+        "subscriber",
+        "administrator"
+      ]
+    }
+  },
+  "palette": {
+    "paper": "#F4F1EA",
+    "surface": "#FBFAF6",
+    "ink": "#1E1C1A",
+    "muted": "#6A645C",
+    "line": "#E2DDD2",
+    "indigo": "#3B2F8F",
+    "copper": "#C4571F",
+    "dark_bg": "#16151A",
+    "dark_surface": "#1F1E24",
+    "dark_ink": "#ECE7DD",
+    "dark_indigo": "#A99CFF",
+    "dark_copper": "#F08A50"
+  },
+  "menus": {
+    "primary": {
+      "name": "Шапка",
+      "items": [
+        "link:Рубрики|/#rubryky",
+        "-cat:shtuchnyi-intelekt",
+        "-cat:zalizo",
+        "-cat:soft",
+        "-cat:bezpeka",
+        "-cat:nauka",
+        "-cat:suspilstvo",
+        "page:pro-proekt"
+      ]
+    },
+    "footer": {
+      "name": "Підвал",
+      "items": [
+        "page:pro-proekt",
+        "page:kontakty",
+        "page:polityka-konfidentsiinosti"
+      ]
+    },
+    "home_sections": {
+      "name": "Секції головної",
+      "items": [
+        "cat:shtuchnyi-intelekt",
+        "cat:zalizo",
+        "cat:soft",
+        "cat:bezpeka",
+        "page:pro-proekt",
+        "cat:nauka",
+        "cat:suspilstvo"
+      ]
+    }
+  },
+  "images": {
+    "provider": "svg",
+    "style": "плоска редакційна ілюстрація: один великий технологічний предмет на теплому паперовому тлі, тонкий чорнильний контур, мідні доріжки як на друкованій платі, м'які тіні без текстур, без тексту",
+    "palette": ["#F4F1EA", "#E2DDD2", "#1E1C1A", "#3B2F8F", "#7D72C9", "#C4571F", "#F0B48C"],
+    "light": "світло зверху ліворуч, м'яка тінь праворуч унизу",
+    "avoid": "логотипи, реальні бренди й моделі пристроїв, впізнавані люди, написи"
+  }
+}

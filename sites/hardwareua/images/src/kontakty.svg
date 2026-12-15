@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7F4EE"/>
+      <stop offset="1" stop-color="#EAE4D8"/>
+    </linearGradient>
+    <linearGradient id="env" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFDF8"/>
+      <stop offset="1" stop-color="#F1EBDF"/>
+    </linearGradient>
+    <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4A3DA6"/>
+      <stop offset="1" stop-color="#2C2370"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="1210" cy="430" r="300" fill="#E2DDD2" opacity="0.6"/>
+
+  <!-- мідні доріжки від конверта до чипа -->
+  <g fill="none" stroke="#C4571F" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M820 380 H930 L980 330 H1080"/>
+    <path d="M820 440 H1080"/>
+    <path d="M820 500 H930 L980 550 H1080"/>
+  </g>
+  <g fill="none" stroke="#F0B48C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+    <path d="M820 376 H928 L978 326 H1080"/>
+    <path d="M820 436 H1080"/>
+    <path d="M820 496 H928 L978 546 H1080"/>
+  </g>
+  <g fill="#FBFAF6" stroke="#C4571F" stroke-width="6">
+    <circle cx="930" cy="380" r="12"/>
+    <circle cx="930" cy="500" r="12"/>
+  </g>
+
+  <!-- конверт -->
+  <g transform="translate(360 250)">
+    <rect x="18" y="26" width="470" height="330" rx="16" fill="#1E1C1A" opacity="0.1"/>
+    <rect x="0" y="0" width="470" height="330" rx="16" fill="url(#env)" stroke="#1E1C1A" stroke-width="4"/>
+    <path d="M0 330 L190 165 M470 330 L280 165" fill="none" stroke="#C9C1B1" stroke-width="4"/>
+    <path d="M6 10 L235 190 L464 10" fill="#F4EFE4" stroke="#1E1C1A" stroke-width="4" stroke-linejoin="round"/>
+    <!-- сургуч-печатка -->
+    <circle cx="235" cy="190" r="34" fill="#3B2F8F" stroke="#1E1C1A" stroke-width="4"/>
+    <circle cx="235" cy="190" r="16" fill="none" stroke="#A99CFF" stroke-width="4"/>
+  </g>
+
+  <!-- мікросхема -->
+  <g transform="translate(1210 440)">
+    <ellipse cx="14" cy="170" rx="170" ry="24" fill="#1E1C1A" opacity="0.12"/>
+    <g fill="#C4571F" stroke="#1E1C1A" stroke-width="2">
+      <rect x="-140" y="-112" width="38" height="16" rx="3"/>
+      <rect x="-140" y="-8" width="38" height="16" rx="3"/>
+      <rect x="-140" y="96" width="38" height="16" rx="3"/>
+      <rect x="102" y="-80" width="38" height="16" rx="3"/>
+      <rect x="102" y="-24" width="38" height="16" rx="3"/>
+      <rect x="102" y="32" width="38" height="16" rx="3"/>
+      <rect x="102" y="88" width="38" height="16" rx="3"/>
+      <rect x="-60" y="-140" width="16" height="38" rx="3"/>
+      <rect x="-8" y="-140" width="16" height="38" rx="3"/>
+      <rect x="44" y="-140" width="16" height="38" rx="3"/>
+      <rect x="-60" y="102" width="16" height="38" rx="3"/>
+      <rect x="-8" y="102" width="16" height="38" rx="3"/>
+      <rect x="44" y="102" width="16" height="38" rx="3"/>
+    </g>
+    <rect x="-110" y="-110" width="220" height="220" rx="22" fill="url(#chip)" stroke="#1E1C1A" stroke-width="4"/>
+    <rect x="-62" y="-62" width="124" height="124" rx="12" fill="none" stroke="#7D72C9" stroke-width="4"/>
+    <circle cx="-78" cy="-78" r="9" fill="#F0B48C"/>
+    <path d="M-30 0 H30 M0 -30 V30" stroke="#A99CFF" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

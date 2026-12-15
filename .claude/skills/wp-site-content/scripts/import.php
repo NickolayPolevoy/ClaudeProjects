@@ -403,17 +403,27 @@ foreach ( glob( $texts_dir . '/[0-9]*.txt' ) as $file ) {
 }
 
 // 4. Меню из site.json: "menus": { "primary": { "name": "Шапка", "items": ["cat:slug", "page:slug", "link:Подпись|https://..."] } }
+// Пункт с "-" в начале ("-cat:slug") — дочерний к ближайшему пункту верхнего уровня выше (подменю).
 $locations = get_theme_mod( 'nav_menu_locations', array() );
 foreach ( (array) ( $manifest['menus'] ?? array() ) as $location => $spec ) {
 	$menu    = wp_get_nav_menu_object( $spec['name'] );
 	$menu_id = $menu ? (int) $menu->term_id : (int) wp_create_nav_menu( $spec['name'] );
 	if ( ! wp_get_nav_menu_items( $menu_id ) ) {
-		$pos = 1;
+		$pos       = 1;
+		$parent_id = 0;
 		foreach ( $spec['items'] as $item ) {
+			$child = str_starts_with( $item, '-' );
+			if ( $child ) {
+				$item = substr( $item, 1 );
+				if ( ! $parent_id ) {
+					WP_CLI::warning( "меню {$spec['name']}: у пункта -$item нет родителя выше, он пойдёт верхним уровнем" );
+				}
+			}
 			[ $kind, $ref ] = explode( ':', $item, 2 );
 			$data = array(
-				'menu-item-status'   => 'publish',
-				'menu-item-position' => $pos++,
+				'menu-item-status'    => 'publish',
+				'menu-item-position'  => $pos++,
+				'menu-item-parent-id' => $child ? $parent_id : 0,
 			);
 			if ( 'cat' === $kind ) {
 				$term = get_term_by( 'slug', $ref, 'category' );
@@ -433,7 +443,10 @@ foreach ( (array) ( $manifest['menus'] ?? array() ) as $location => $spec ) {
 				[ $label, $url ] = explode( '|', $ref, 2 );
 				$data += array( 'menu-item-type' => 'custom', 'menu-item-title' => $label, 'menu-item-url' => esc_url_raw( $url ) );
 			}
-			wp_update_nav_menu_item( $menu_id, 0, $data );
+			$new_id = wp_update_nav_menu_item( $menu_id, 0, $data );
+			if ( ! $child && ! is_wp_error( $new_id ) ) {
+				$parent_id = (int) $new_id;
+			}
 		}
 		WP_CLI::log( "меню заполнено: {$spec['name']}" );
 	}

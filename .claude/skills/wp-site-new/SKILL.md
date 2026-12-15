@@ -48,7 +48,7 @@ description: Сборка нового несложного сайта на Word
 
 5. **`sites/<сайт>/site.json`** — паспорт (пример: `sites/gamedevua/site.json`): local_path, domain, theme,
    title, language, region, locale, timezone, admin_language, content, design (ответы анкеты — intake.md →
-   «Запись в site.json»), tagline, home_description (120–160 знаков, описание главной для поисковиков),
+   «Запись в site.json»), tagline («название — слоган» ≤ 60 знаков), home_description (120–160 знаков, описание главной для поисковиков),
    rank_math (настройки на случай, если человек поставит Rank Math — скопировать блок из gamedevua),
    comments (true|false из карты темы), default_category ({slug, name} — во что переименовать «Uncategorized»),
    privacy_page (slug страницы политики — импорт назначит её в настройках), palette, menus,
@@ -78,6 +78,9 @@ description: Сборка нового несложного сайта на Word
    Язык админки — только если в анкете «да»: `wpx.ps1 -Site <сайт> language core install <locale_wp> --activate`.
 10. **Проверка** (brief.md → «Готово, когда всё ниже правда»): браузер — главная, запись (у пустого сайта — пустая
    рубрика), страница, рубрика, автор, поиск с результатом и без, 404; ширина 375 и 1280; Tab/skip-link, меню и поиск, Escape; консоль.
+   Пустой сайт — ещё и «как со статьями»: `wpx.ps1 -Site <сайт> eval-file <абс. путь>/scripts/demo_posts.php create`
+   (демо-записи по рубрикам главной), посмотреть главную, запись, рубрику на 375 и 1280, затем обязательно
+   `… demo_posts.php delete` — до check_site.py.
    Customizer — временно `theme mod set email …`, проверить подвал, `theme mod remove`. Шорткод —
    `eval-file` с разрешённым и чужим хостом под гостем и под `--user=1`. grep темы: нет слагов, нет внешних `<script src`.
    В `E:\LocalWP_SitesTemp\<сайт>` нет новых файлов кроме junction, uploads и языкового пакета (если ставили).
@@ -85,7 +88,8 @@ description: Сборка нового несложного сайта на Word
    `python -X utf8 .claude/skills/wp-site-new/scripts/check_site.py <адрес> --admin <логин> --lang <locale>`
    (обходит все URL из карты сайта, код 1 — есть замечания). Если стоит SEO-плагин — второй прогон без него
    (brief.md → «SEO-плагин»). Вид страниц, если снимки панели браузера не приходят: headless Edge прямо по адресу
-   (`msedge --headless=new --screenshot=… --window-size=1280,1000 <url>`). Встроенный браузер и headless Edge могут
+   (`msedge --headless=new --screenshot=… --window-size=1280,1000 <url>`; тема с тёмной схемой — плюс
+   `--blink-settings=preferredColorScheme=1`, иначе Edge снимет системную, тёмную). Встроенный браузер и headless Edge могут
    блокировать «настоящий» домен (ERR_BLOCKED_BY_CLIENT) — тогда сохранить HTML и CSS локально и снимать с файла (см. lessons.md).
 11. **README** `sites/<сайт>/README.txt`: путь сайта, slug, меню, записи/страницы/авторы, ответы анкеты
     (контент, язык и регион, дизайн и референс, провайдер картинок), что за человеком.

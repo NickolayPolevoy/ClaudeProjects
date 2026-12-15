@@ -43,37 +43,33 @@ function musicworldua_rest_endpoints( array $endpoints ): array {
 add_filter( 'rest_endpoints', 'musicworldua_rest_endpoints' );
 
 /**
- * ?author=N перенаправляет на /author/<логин>/ и так выдаёт логины по номерам. Для гостей — 404.
- * Страницы авторов по красивым адресам работают как раньше.
+ * Для гостей 404:
+ * - ?author=N — ядро перенаправляет его на /author/<логин>/ и так выдаёт логины по номерам;
+ * - архив пользователя без опубликованных записей (администратор, автор страниц) — пустая страница
+ *   ничего не даёт читателю, а её адрес раскрывает логин.
+ * Страницы авторов с записями по красивым адресам работают как раньше.
+ * Решение принимается в pre_handle_404 — до того, как SEO-плагин (Rank Math) посчитает заголовок и robots;
+ * в template_redirect было бы поздно: у 404 остались бы имя пользователя в <title> и index.
  */
-function musicworldua_block_author_scan(): void {
-	if ( is_user_logged_in() || ! isset( $_GET['author'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification -- только проверка наличия.
-		return;
+function musicworldua_author_404( bool $preempt, WP_Query $query ): bool {
+	if ( is_user_logged_in() || ! $query->is_main_query() ) {
+		return $preempt;
 	}
-	global $wp_query;
-	$wp_query->set_404();
+	$scan  = isset( $_GET['author'] ); // phpcs:ignore WordPress.Security.NonceVerification -- только проверка наличия.
+	$empty = false;
+	if ( ! $scan && $query->is_author() ) {
+		$user  = $query->get_queried_object();
+		$empty = ! ( $user instanceof WP_User ) || count_user_posts( (int) $user->ID, 'post', true ) < 1;
+	}
+	if ( ! $scan && ! $empty ) {
+		return $preempt;
+	}
+	$query->set_404();
 	status_header( 404 );
 	nocache_headers();
+	return true;
 }
-add_action( 'template_redirect', 'musicworldua_block_author_scan', 1 );
-
-/**
- * Архив пользователя без опубликованных записей (администратор, редактор страниц) — 404 для гостей:
- * пустая страница ничего не даёт читателю, а её адрес раскрывает логин.
- */
-function musicworldua_empty_author_404(): void {
-	if ( is_user_logged_in() || ! is_author() ) {
-		return;
-	}
-	if ( count_user_posts( (int) get_queried_object_id(), 'post', true ) > 0 ) {
-		return;
-	}
-	global $wp_query;
-	$wp_query->set_404();
-	status_header( 404 );
-	nocache_headers();
-}
-add_action( 'template_redirect', 'musicworldua_empty_author_404', 1 );
+add_filter( 'pre_handle_404', 'musicworldua_author_404', 10, 2 );
 
 // Версия ядра, RSD и короткие ссылки ?p=N читателям не нужны; версия подсказывает, какие уязвимости пробовать.
 remove_action( 'wp_head', 'wp_generator' );

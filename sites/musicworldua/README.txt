@@ -7,7 +7,7 @@ musicworld.ua — исходники сайта
   Тема в Local:  E:\LocalWP_SitesTemp\musicworldua\app\public\wp-content\themes\musicworldua
                  — junction на sites\musicworldua\theme этого репозитория (одна копия файлов).
                  Перед удалением сайта в Local: cmd /c rmdir <путь к junction>.
-  Slug темы:     musicworldua  (Theme Name: musicworld.ua, Version 1.0.0, text domain musicworldua)
+  Slug темы:     musicworldua  (Theme Name: musicworld.ua, Version 1.0.1, text domain musicworldua)
 
 Ответы анкеты (2026-12-15)
   Контент:       starter — по 3 статьи в каждую из 5 рубрик главной
@@ -71,6 +71,12 @@ musicworld.ua — исходники сайта
   мобильное меню, Escape, поиск. Обход sitemap_index.xml (32 адреса) и, с выключенным Rank Math,
   wp-sitemap.xml (31): один JSON-LD, og, один canonical, разные description, вкладки ≤ 60, нет PHP Warning,
   внутренние ссылки без 404. Шорткод под гостем и под администратором, почта в Customizer → подвал.
+
+История
+  2026-12-15  1.0.0 — сборка: тема, 15 записей, 3 страницы, меню, картинки cursor.
+  2026-12-16  1.0.1 — после сборки hardwareua: 404 для гостевых ?author=N и пустых архивов авторов решается
+              в pre_handle_404 — раньше Rank Math успевал поставить у такой 404 имя администратора в <title> и index.
+              check_site.py (теперь проверяет заголовок и robots у 404): 0 замечаний.
 
 За человеком
   Почта и соцсети в Customizer (страница «Контакты» ссылается на подвал).

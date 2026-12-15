@@ -5,7 +5,8 @@
 Карта сайта по умолчанию: /sitemap_index.xml (Rank Math), если он отвечает 200, иначе /wp-sitemap.xml (ядро).
 По каждой странице: код 200, один JSON-LD и он разбирается, og:title и og:image, один canonical, meta description
 (разные у разных страниц), заголовок вкладки ≤ 60, один H1, нет PHP Warning/Notice, generator и эмодзи.
-Затем: внутренние ссылки без 404, /page/2/ и /?author=1 — 404, архив года — noindex (ядро) или 301 (Rank Math),
+Затем: внутренние ссылки без 404, /page/2/ и /?author=1 — 404 (у 404 нет robots index, заголовка главной и имени
+администратора: это значит, что 404 решили поздно и SEO-плагин успел посчитать своё), архив года — noindex (ядро) или 301 (Rank Math),
 адрес записи заглавными — 301, /wp-json/wp/v2/users и /author/<админ>/ — 404, админа нет в карте, lang и og:locale.
 Код выхода 1, если есть замечания. Запросы без редиректов, браузер не нужен (на «настоящем» домене через hosts
 браузеры дают ERR_BLOCKED_BY_CLIENT, urllib — нет).
@@ -26,6 +27,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 OPENER = urllib.request.build_opener(NoRedirect)
+TITLE = re.compile(r"<title>(.*?)</title>", re.S)
 
 
 def get(url):
@@ -51,7 +53,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("base")
     ap.add_argument("--sitemap")
-    ap.add_argument("--admin", help="логин администратора: его архив гостю должен быть 404")
+    ap.add_argument("--admin", help="логин администратора (регистр не важен): его архив гостю должен быть 404")
     ap.add_argument("--lang", help="ожидаемый lang (site.json → locale), например ru-RU")
     a = ap.parse_args()
     base = a.base.rstrip("/")
@@ -126,15 +128,30 @@ def main():
     checks = [("/page/2/", {404}), ("/?author=1", {404}), ("/wp-json/wp/v2/users", {404})]
     if first_post:
         checks.append((first_post[len(base):].upper(), {301}))
-    if a.admin:
-        checks.append((f"/author/{a.admin}/", {404}))
-        if any(f"/author/{a.admin}/" in u for u in urls):
+    # В адресе автора WordPress берёт user_nicename — логин строчными (иначе тема отдаст 301 на строчный адрес).
+    admin_slug = re.sub(r"[^a-z0-9_-]+", "-", a.admin.lower()).strip("-") if a.admin else ""
+    if admin_slug:
+        checks.append((f"/author/{admin_slug}/", {404}))
+        if any(f"/author/{admin_slug}/" in u for u in urls):
             problems.append("администратор в карте сайта")
+    home_title = TITLE.search(get(base + "/")[1])
+    home_title = html.unescape(home_title.group(1)).strip() if home_title else ""
     for path, want in checks:
-        st = get(base + path)[0]
+        st, b, _ = get(base + path)
         print(f"{path}: {st}")
         if st not in want:
             problems.append(f"{path}: {st}, ожидалось {sorted(want)}")
+        if st == 404 and "<html" in b:
+            # 404 решают в pre_handle_404: в template_redirect поздно — SEO-плагин уже посчитал заголовок и robots.
+            t = TITLE.search(b)
+            t = html.unescape(t.group(1)).strip() if t else ""
+            r = re.search(r"<meta name=['\"]robots['\"] content=['\"]([^'\"]*)", b)
+            if r and re.search(r"(^|[\s,])index\b", r.group(1)):
+                problems.append(f"{path}: 404 с robots «{r.group(1)}»")
+            if home_title and t == home_title and path != "/":
+                problems.append(f"{path}: у 404 заголовок главной")
+            if a.admin and re.search(re.escape(a.admin), t, re.I):
+                problems.append(f"{path}: у 404 в заголовке имя администратора: {t}")
     st, b, h = get(f"{base}/{year}/")
     robots = re.search(r"<meta name=['\"]robots['\"] content=['\"]([^'\"]*)", b)
     print(f"/{year}/: {st} {h.get('Location', '')} {robots.group(1) if robots else ''}")

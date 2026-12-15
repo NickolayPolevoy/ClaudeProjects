@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7F4EE"/>
+      <stop offset="1" stop-color="#ECE6DA"/>
+    </linearGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFDF8"/>
+      <stop offset="1" stop-color="#F4EFE4"/>
+    </linearGradient>
+    <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4A3DA6"/>
+      <stop offset="1" stop-color="#2C2370"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <!-- стол: мягкое пятно -->
+  <ellipse cx="800" cy="520" rx="640" ry="300" fill="#E2DDD2" opacity="0.55"/>
+
+  <!-- тень блокнота -->
+  <path d="M370 300 L1150 250 L1210 700 L420 760 Z" fill="#1E1C1A" opacity="0.08" transform="translate(26 22)"/>
+  <!-- блокнот: две страницы -->
+  <g transform="rotate(-4 790 500)">
+    <rect x="380" y="270" width="400" height="470" rx="10" fill="url(#page)" stroke="#1E1C1A" stroke-width="3"/>
+    <rect x="780" y="270" width="400" height="470" rx="10" fill="url(#page)" stroke="#1E1C1A" stroke-width="3"/>
+    <line x1="780" y1="276" x2="780" y2="734" stroke="#1E1C1A" stroke-width="3"/>
+    <path d="M770 276 Q780 300 790 276" fill="none" stroke="#C9C1B1" stroke-width="2"/>
+    <!-- линейки левой страницы -->
+    <g stroke="#E2DDD2" stroke-width="2">
+      <line x1="420" y1="340" x2="740" y2="340"/>
+      <line x1="420" y1="380" x2="740" y2="380"/>
+      <line x1="420" y1="420" x2="740" y2="420"/>
+      <line x1="420" y1="460" x2="740" y2="460"/>
+      <line x1="420" y1="500" x2="740" y2="500"/>
+      <line x1="420" y1="540" x2="740" y2="540"/>
+      <line x1="420" y1="580" x2="740" y2="580"/>
+      <line x1="420" y1="620" x2="740" y2="620"/>
+      <line x1="420" y1="660" x2="740" y2="660"/>
+    </g>
+    <!-- «рукописные» штрихи -->
+    <g stroke="#3B2F8F" stroke-width="5" stroke-linecap="round" opacity="0.75">
+      <line x1="430" y1="330" x2="640" y2="330"/>
+      <line x1="430" y1="370" x2="700" y2="370"/>
+      <line x1="430" y1="410" x2="590" y2="410"/>
+      <line x1="430" y1="490" x2="680" y2="490"/>
+      <line x1="430" y1="530" x2="620" y2="530"/>
+      <line x1="430" y1="610" x2="660" y2="610"/>
+      <line x1="430" y1="650" x2="540" y2="650"/>
+    </g>
+    <!-- схема на правой странице: блок + доріжки -->
+    <g fill="none" stroke="#1E1C1A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="900" y="420" width="140" height="120" rx="10"/>
+      <path d="M900 450 H850 V360 H820"/>
+      <path d="M900 510 H840 V640 H820"/>
+      <path d="M1040 450 H1100 V330"/>
+      <path d="M1040 510 H1120 V660"/>
+      <path d="M940 420 V360 H1000"/>
+      <path d="M1000 540 V620 H960"/>
+    </g>
+    <g fill="#C4571F">
+      <circle cx="820" cy="360" r="9"/>
+      <circle cx="820" cy="640" r="9"/>
+      <circle cx="1100" cy="330" r="9"/>
+      <circle cx="1120" cy="660" r="9"/>
+      <circle cx="1000" cy="360" r="9"/>
+      <circle cx="960" cy="620" r="9"/>
+    </g>
+  </g>
+
+  <!-- мікросхема на столі -->
+  <g transform="translate(1150 560) rotate(12)">
+    <ellipse cx="18" cy="150" rx="150" ry="26" fill="#1E1C1A" opacity="0.12"/>
+    <g fill="#C4571F" stroke="#1E1C1A" stroke-width="2">
+      <rect x="-118" y="-70" width="34" height="14" rx="3"/>
+      <rect x="-118" y="-30" width="34" height="14" rx="3"/>
+      <rect x="-118" y="10" width="34" height="14" rx="3"/>
+      <rect x="-118" y="50" width="34" height="14" rx="3"/>
+      <rect x="84" y="-70" width="34" height="14" rx="3"/>
+      <rect x="84" y="-30" width="34" height="14" rx="3"/>
+      <rect x="84" y="10" width="34" height="14" rx="3"/>
+      <rect x="84" y="50" width="34" height="14" rx="3"/>
+      <rect x="-70" y="-118" width="14" height="34" rx="3"/>
+      <rect x="-30" y="-118" width="14" height="34" rx="3"/>
+      <rect x="10" y="-118" width="14" height="34" rx="3"/>
+      <rect x="50" y="-118" width="14" height="34" rx="3"/>
+      <rect x="-70" y="84" width="14" height="34" rx="3"/>
+      <rect x="-30" y="84" width="14" height="34" rx="3"/>
+      <rect x="10" y="84" width="14" height="34" rx="3"/>
+      <rect x="50" y="84" width="14" height="34" rx="3"/>
+    </g>
+    <rect x="-92" y="-92" width="184" height="184" rx="18" fill="url(#chip)" stroke="#1E1C1A" stroke-width="4"/>
+    <rect x="-52" y="-52" width="104" height="104" rx="10" fill="none" stroke="#7D72C9" stroke-width="4"/>
+    <circle cx="-64" cy="-64" r="8" fill="#F0B48C"/>
+  </g>
+
+  <!-- олівець -->
+  <g transform="translate(300 640) rotate(-28)">
+    <rect x="0" y="-16" width="300" height="32" fill="#C4571F" stroke="#1E1C1A" stroke-width="3"/>
+    <rect x="0" y="-16" width="300" height="10" fill="#F0B48C" opacity="0.7"/>
+    <rect x="-36" y="-16" width="36" height="32" fill="#7D72C9" stroke="#1E1C1A" stroke-width="3"/>
+    <path d="M300 -16 L360 0 L300 16 Z" fill="#F4E3CF" stroke="#1E1C1A" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M343 -5 L360 0 L343 5 Z" fill="#1E1C1A"/>
+  </g>
+</svg>
