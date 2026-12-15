@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>firstSitesClaude — подробная схема</title>
+<!--
+  Исходник картинки docs/pipeline-detailed.png. Правится вместе со скиллами:
+  после правки — python -X utf8 docs/pipeline/diagrams.py render (см. docs/pipeline/README.md).
+  Номера шагов совпадают с SKILL.md соответствующего скилла. Только локальные стили, без внешних ссылок.
+-->
+<style>
+  :root {
+    --paper: #F6F4EE; --ink: #1D2230; --muted: #5C6372; --line: #D6D9E0;
+    --claude: #3451C7; --claude-bg: #F7F8FF;
+    --human: #C77700; --human-bg: #FFF0D2;
+    --wp: #23835A; --wp-bg: #E2F2E9;
+    --ext: #7B4BB7; --ext-bg: #F1E9FA;
+    --code-bg: #ECEEF3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 2400px; background: var(--paper); color: var(--ink);
+         font: 15px/1.4 "Segoe UI", system-ui, sans-serif; padding: 44px 48px 36px; }
+  h1 { font-size: 42px; font-weight: 700; letter-spacing: -0.5px; }
+  .sub { color: var(--muted); font-size: 18px; margin-top: 4px; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; }
+  .legend { display: flex; gap: 20px; font-size: 15px; color: var(--muted); flex-wrap: wrap; justify-content: flex-end; max-width: 1150px; }
+  .legend span { display: flex; align-items: center; gap: 7px; }
+
+  .panel { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px 26px 24px; margin-top: 26px; }
+  .ph { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .ph h2 { font-size: 27px; }
+  .ph .tag { font: 700 17px "Cascadia Mono", Consolas, monospace; color: #fff; background: var(--claude);
+             padding: 3px 10px; border-radius: 6px; }
+  .ph .what { color: var(--muted); font-size: 16px; }
+  .lane-t { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.3px; color: var(--muted);
+            margin: 20px 0 8px; }
+
+  .flow { display: flex; align-items: stretch; }
+  .ar { flex: 0 0 26px; display: flex; align-items: center; justify-content: center; }
+  .ar::before { content: ""; border-left: 11px solid #8A90A0; border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+  .st { flex: 1 1 0; min-width: 0; background: var(--claude-bg); border: 2px solid var(--claude); border-radius: 10px;
+        padding: 10px 12px 11px; display: flex; flex-direction: column; }
+  .st.h { flex: 0 0 200px; background: var(--human-bg); border: 2px dashed var(--human); }
+  .st.wpst { background: var(--wp-bg); border-color: var(--wp); }
+  .st.next { background: #fff; border-style: dashed; }
+  .st h4 { font-size: 16.5px; line-height: 1.25; margin-bottom: 5px; }
+  .st.h h4 { color: #8A5200; }
+  .no { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding: 0 6px;
+        border-radius: 12px; background: var(--ink); color: #fff; font-size: 13px; margin-right: 6px; vertical-align: 1px; }
+  .st.h .no { background: var(--human); }
+  .st p { font-size: 14px; color: #343B49; margin: 2px 0; }
+  .st p b { color: var(--ink); }
+  .io { margin-top: auto; padding-top: 7px; display: flex; flex-wrap: wrap; gap: 4px; }
+
+  .s, .f, .w, .x { font: 12.5px/1.35 "Cascadia Mono", Consolas, monospace; padding: 1px 6px; border-radius: 4px; max-width: 100%; overflow-wrap: anywhere; }
+  .s { background: var(--code-bg); color: #232A3A; border: 1px solid #D5D9E2; }
+  .f { background: #fff; color: #3A4152; border: 1px dashed #8A90A0; }
+  .w { background: var(--wp-bg); color: #145238; border: 1px solid #A9D6BE; }
+  .x { background: var(--ext-bg); color: #55308A; border: 1px solid #D2BEEB; font-family: "Segoe UI", sans-serif; }
+  .sw { width: 22px; height: 16px; border-radius: 4px; border: 2px solid; display: inline-block; }
+
+  .modes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 14px; }
+  .mode { border: 1.5px solid var(--line); border-radius: 10px; padding: 9px 12px; background: #FAFAFB; font-size: 14px; color: #343B49; }
+  .mode h5 { font-size: 15px; color: var(--ink); margin-bottom: 3px; }
+  .mode.off { opacity: .6; border-style: dashed; }
+  .rule { margin-top: 12px; font-size: 14.5px; color: #343B49; background: #F4F5F8; border-left: 4px solid var(--claude);
+          padding: 7px 12px; border-radius: 0 8px 8px 0; }
+
+  .providers { display: grid; grid-template-columns: 1fr 0.8fr 1.35fr 0.85fr; gap: 16px; margin-top: 16px; }
+  .prov { border: 1.5px solid var(--line); border-radius: 12px; padding: 12px; background: #FBFBFC; display: flex; flex-direction: column; }
+  .prov.off { border-style: dashed; opacity: .75; }
+  .prov h3 { font-size: 19px; display: flex; align-items: baseline; gap: 8px; }
+  .prov h3 small { font-size: 13.5px; color: var(--muted); font-weight: 400; }
+  .prov .when { font-size: 13.5px; color: var(--muted); margin: 2px 0 8px; }
+  .vflow { display: flex; flex-direction: column; }
+  .vflow .st { flex: 0 0 auto; }
+  .vflow .st.h { flex: 0 0 auto; }
+  .dn { height: 20px; display: flex; justify-content: center; align-items: center; }
+  .dn::before { content: ""; border-top: 9px solid #8A90A0; border-left: 7px solid transparent; border-right: 7px solid transparent; }
+  .out { margin-top: 16px; display: flex; align-items: center; gap: 12px; background: var(--wp-bg); border: 2px solid var(--wp);
+         border-radius: 10px; padding: 10px 14px; font-size: 14.5px; }
+  .out b { color: #145238; }
+
+  .bottom { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1fr; gap: 20px; margin-top: 26px; }
+  .bottom .panel { margin-top: 0; }
+  .bottom h3 { font-size: 20px; margin-bottom: 10px; }
+  .tree { font: 13.5px/1.6 "Cascadia Mono", Consolas, monospace; color: #2B3242; }
+  .tree i { font: 13.5px "Segoe UI", sans-serif; font-style: normal; color: var(--muted); }
+  .bottom ul { list-style: none; font-size: 14.5px; color: #343B49; }
+  .bottom li { padding-left: 14px; position: relative; margin: 5px 0; }
+  .bottom li::before { content: "•"; position: absolute; left: 0; color: #9AA0AE; }
+  .mini { display: flex; flex-direction: column; gap: 0; margin-top: 4px; }
+  .mini .st { flex: 0 0 auto; padding: 7px 10px; }
+  .stamp { margin-top: 24px; font-size: 13px; color: #8A90A0; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<div class="head">
+  <div>
+    <h1>firstSitesClaude: пайплайн сайтов, подробно</h1>
+    <div class="sub">Номера шагов = номера в SKILL.md скилла. Коротко: <b>docs/pipeline-simple.png</b> · для человека: <b>docs/FAQ.md</b></div>
+  </div>
+  <div class="legend">
+    <span><i class="sw" style="border-color:var(--claude);background:var(--claude-bg)"></i>шаг Claude</span>
+    <span><i class="sw" style="border-color:var(--human);background:var(--human-bg);border-style:dashed"></i>пауза: решает или делает человек</span>
+    <span><span class="s">скрипт.py</span></span>
+    <span><span class="f">файл в репозитории</span></span>
+    <span><span class="w">WordPress / Local</span></span>
+    <span><span class="x">внешний инструмент</span></span>
+  </div>
+</div>
+
+<!-- ===================== wp-site-new ===================== -->
+<div class="panel">
+  <div class="ph"><span class="tag">/wp-site-new</span><h2>Новый сайт (режим NEW)</h2>
+    <span class="what">своя классическая тема, каркас, SEO-минимум, стартовый контент или пустой сайт · EXTEND — внизу</span></div>
+
+  <div class="lane-t">Plan mode: только чтение</div>
+  <div class="flow">
+    <div class="st h"><h4><span class="no">↘</span>Вход</h4>
+      <p>Сайт создан и запущен в Local. Сессия в репозитории, режим Plan:</p>
+      <p><b>/wp-site-new</b> папка сайта + тематика</p>
+      <div class="io"><span class="x">Local</span></div></div>
+    <div class="ar"></div>
+    <div class="st"><h4><span class="no">1</span>Разведка</h4>
+      <p>Сайт есть в Local? Нет папки, тематики, slug или режима — один вопрос и стоп.</p>
+      <p>Тема <b>&lt;slug&gt;</b> уже есть → NEW стоп. Что в базе, стоит ли SEO-плагин. Свободна ли <b>sites/&lt;сайт&gt;/</b>.</p>
+      <div class="io"><span class="w">app\.envrc</span><span class="w">wp-config.php</span><span class="s">wpx.ps1 post/theme/plugin list</span></div></div>
+    <div class="ar"></div>
+    <div class="st" style="flex-grow:1.5"><h4><span class="no">2</span>Анкета: 2 раунда AskUserQuestion</h4>
+      <p><b>Раунд 1:</b> контент <b>starter</b> (N ≥ 3 в рубрику) | <b>empty</b> · язык · регион → language, region, locale, timezone · дизайн <b>с нуля</b> | <b>по референсу</b> · картинки <b>svg</b> | <b>cursor</b> | <b>pixel</b> (ретро) | ai (не подключён)</p>
+      <p><b>Раунд 2:</b> что брать у референса · макет нет / 1 / 2 · язык админки · тип главной feed | pages</p>
+      <div class="io"><span class="f">reference/intake.md</span></div></div>
+    <div class="ar"></div>
+    <div class="st h"><h4><span class="no">?</span>Отвечает на анкету</h4>
+      <p>Ответ из запроса стоит первым вариантом, но вопрос задаётся всё равно.</p></div>
+    <div class="ar"></div>
+    <div class="st"><h4><span class="no">3</span>Референс <small>(если выбран)</small></h4>
+      <p>Главная, статья, рубрика, мобильная ширина — только чтение. Списки «берём / не берём». CSS, тексты, логотип не копируются; скриншоты не в репозиторий.</p>
+      <div class="io"><span class="x">встроенный браузер</span></div></div>
+    <div class="ar"></div>
+    <div class="st" style="flex-grow:1.3"><h4><span class="no">4</span>Карта темы</h4>
+      <p>Файлы темы, визуал каждый раз новый (палитра, шрифты, шапка, сетка), блок <b>images</b>, план контента: starter — рубрики и темы статей; empty — рубрики с описаниями и служебные страницы.</p>
+      <div class="io"><span class="f">reference/brief.md</span><span class="f">reference/lessons.md</span></div></div>
+    <div class="ar"></div>
+    <div class="st h"><h4><span class="no">✓</span>Принимает план</h4>
+      <p>ExitPlanMode → дальше автопринятие правок.</p></div>
+  </div>
+
+  <div class="lane-t">После принятия плана: сборка</div>
+  <div class="flow">
+    <div class="st"><h4><span class="no">5</span>Паспорт сайта</h4>
+      <p>local_path, domain, theme, language, region, locale, timezone, content, home, design, home_description, rank_math, comments, default_category, privacy_page, palette, menus, images, icon (pixel).</p>
+      <div class="io"><span class="f">sites/&lt;сайт&gt;/site.json</span></div></div>
+    <div class="ar"></div>
+    <div class="st"><h4><span class="no">6</span>Макет <small>(если заказан)</small></h4>
+      <p>Самодостаточный HTML: шапка, главная, фрагмент статьи, подвал, мобильный вид 390 px; токены в <b>:root</b> → потом main.css. Показ в панели, снимок себе.</p>
+      <div class="io"><span class="f">design/mockup-a|b.html</span><span class="s">shot_html.py</span></div></div>
+    <div class="ar"></div>
+    <div class="st h"><h4><span class="no">?</span>Выбирает макет</h4>
+      <p>Или «смешать / поправить». Выбранный → <b>design/mockup.html</b>.</p></div>
+    <div class="ar"></div>
+    <div class="st"><h4><span class="no">6</span>Пробы cursor <small>(при cursor)</small></h4>
+      <p>2 промпта по статьям из плана, фраза для Cursor, подгонка. Утверждённая проба идёт в свою статью.</p>
+      <div class="io"><span class="f">design/probe/images/src/probe-*.prompt.txt</span><span class="s">fit_cursor.py</span></div></div>
+    <div class="ar"></div>
+    <div class="st h"><h4><span class="no">⏸</span>Генерирует пробы</h4>
+      <p>В Cursor по фразе → «готово». Не нравится → правка images.style и повтор.</p>
+      <div class="io"><span class="x">агент Cursor</span></div></div>
+    <div class="ar"></div>
+    <div class="st" style="flex-grow:1.6"><h4><span class="no">7</span>Тема + junction</h4>
+      <p>Тема по макету, <b>php -l</b>, screenshot.png 1200x900. Junction в Local — изменения видны сразу.</p>
+      <p><b>SEO-минимум сразу:</b> JSON-LD, Open Graph, canonical, описания, вкладка ≤ 60, один H1, noindex архивов по датам, alt из медиатеки, 301 с заглавных, закрытые логины, чистый head. Язык разметки из locale. Пустые состояния.</p>
+      <div class="io"><span class="f">sites/&lt;сайт&gt;/theme/</span><span class="w">themes/&lt;slug&gt; → junction</span></div></div>
+    <div class="ar"></div>
+    <div class="st next"><h4><span class="no">8</span>Контент → <span style="color:var(--claude)">wp-site-content</span></h4>
+      <p><b>starter:</b> рубрики, авторы, записи (по N), страницы, меню, политика конфиденциальности.</p>
+      <p><b>empty:</b> рубрики с описаниями, служебные страницы, меню, иконка; без авторов и записей.</p></div>
+  </div>
+
+  <div class="lane-t">Запуск, проверка, итог</div>
+  <div class="flow">
+    <div class="st wpst"><h4><span class="no">9</span>Активация</h4>
+      <p>theme activate; Hello world, Sample Page, черновик политики — в корзину. Язык админки — только если «да».</p>
+      <div class="io"><span class="s">wpx.ps1 theme activate</span><span class="s">language core install</span></div></div>
+    <div class="ar"></div>
+    <div class="st wpst" style="flex-grow:2.2"><h4><span class="no">10</span>Проверка</h4>
+      <p>Браузер: главная, запись (у пустого — пустая рубрика), страница, рубрика, автор, поиск с результатом и без, 404; ширина 375 и 1280; Tab / skip-link, меню, Escape; консоль.</p>
+      <p>Customizer (временный email → подвал → убрать), шорткод через eval-file под гостем и админом, grep темы, в Local нет лишних файлов. SEO по всей карте сайта; с SEO-плагином — второй прогон без него.</p>
+      <div class="io"><span class="s">check_site.py &lt;адрес&gt; --admin --lang</span><span class="x">встроенный браузер</span><span class="x">headless Edge</span></div></div>
+    <div class="ar"></div>
+    <div class="st"><h4><span class="no">11</span>README сайта</h4>
+      <p>Путь, slug, меню, материалы, ответы анкеты, что за человеком.</p>
+      <div class="io"><span class="f">sites/&lt;сайт&gt;/README.txt</span></div></div>
+    <div class="ar"></div>
+    <div class="st"><h4><span class="no">12</span>Итог человеку</h4>
+      <p>Что проверить в админке. Пустой сайт — как наполнить. Предложить <b>/seo audit</b>.</p></div>
+    <div class="ar"></div>
+    <div class="st" style="flex-grow:1.2"><h4><span class="no">13</span>Ретроспектива</h4>
+      <p>Правки SKILL.md, lessons.md, intake.md, wp-site-content по тому, что всплыло; схемы пайплайна.</p>
+      <div class="io"><span class="f">.claude/skills/**</span><span class="s">diagrams.py</span></div></div>
+    <div class="ar"></div>
+    <div class="st h"><h4><span class="no">✓</span>Соглашается, коммит</h4>
+      <p>Правки скиллов — после согласия. Коммит — только по просьбе, на английском.</p></div>
+  </div>
+</div>
+
+<!-- ===================== wp-site-content ===================== -->
+<div class="panel">
+  <div class="ph"><span class="tag">/wp-site-content</span><h2>Тексты, авторы, импорт, расписание</h2>
+    <span class="what">контент живёт в репозитории как исходники и попадает в базу только импортом; повторный импорт дублей не создаёт</span></div>
+  <div class="modes">
+    <div class="mode"><h5>1 · Стартовое наполнение</h5>из wp-site-new, шаг 8; при <b>empty</b> — без авторов и записей</div>
+    <div class="mode"><h5>1a · Первое наполнение пустого</h5>«по 3 в каждую рубрику»: авторы, записи, «Кто пишет» на «О проекте»</div>
+    <div class="mode"><h5>2 · Дописать статьи</h5>«6 статей в рубрику X»; темы не повторяют старые</div>
+    <div class="mode"><h5>3 · Отложенная публикация</h5>дата в будущем → «Запланировано»; в Local WP-Cron идёт от визитов</div>
+    <div class="mode off"><h5>4 · Сайт на хостинге</h5>не реализовано: план — REST API и пароль приложения из .env</div>
+  </div>
+
+  <div class="lane-t">Порядок работы</div>
+  <div class="flow">
+    <div class="st" style="flex-grow:1.25"><h4><span class="no">1</span>Прочитать</h4>
+      <p>site.json (язык, регион, timezone, content, images), рубрики, авторы, уже написанные тексты; в базе — то, чего нет в репозитории.</p>
+      <div class="io"><span class="f">site.json</span><span class="f">texts/_categories.txt</span><span class="s">post list --post_status=any</span></div></div>
+    <div class="ar"></div>
+    <div class="st" style="flex-grow:1.15"><h4><span class="no">2</span>Авторы</h4>
+      <p>2 на рубрику, автор ведёт 1–2 рубрики. Вымышленные имена, био без выдуманных регалий. Нагрузка ровно.</p>
+      <div class="io"><span class="f">texts/_authors.json</span></div></div>
+    <div class="ar"></div>
+    <div class="st" style="flex-grow:1.5"><h4><span class="no">3</span>Тексты</h4>
+      <p>Файл на материал: шапка (title, seo_title, slug, type, category, author, date, tags, excerpt, alt, motif, order) + текст. Язык и реалии региона; 350–600 слов, анонс 120–160 знаков, вкладка ≤ 60; 1–3 ссылки на свои статьи.</p>
+      <div class="io"><span class="f">texts/NN-&lt;slug&gt;.txt</span></div></div>
+    <div class="ar"></div>
+    <div class="st"><h4><span class="no">4</span>Даты</h4>
+      <p>Стартовые — прошлые недели (свежая = лид). Расписание — по запросу, в поясе сайта. Будущее = «Запланировано».</p></div>
+    <div class="ar"></div>
+    <div class="st next"><h4><span class="no">5</span>Картинки → <span style="color:var(--claude)">wp-site-images</span></h4>
+      <p>Провайдер — из <b>site.json → images.provider</b>, молча не меняется. Сказать человеку, каким пойдут. cursor — пауза.</p></div>
+    <div class="ar"></div>
+    <div class="st next" style="flex-grow:.7"><h4><span class="no">6</span>Иконка</h4>
+      <p>_site-icon, если её ещё нет (тот же скилл).</p></div>
+    <div class="ar"></div>
+    <div class="st"><h4><span class="no">7</span>Проверка текстов</h4>
+      <p>Код 1 — ошибки (поля, длина, ссылка в несуществующий slug, нет картинки). Предупреждения разобрать.</p>
+      <div class="io"><span class="s">check_content.py sites/&lt;сайт&gt;</span></div></div>
+    <div class="ar"></div>
+    <div class="st wpst" style="flex-grow:1.9"><h4><span class="no">8</span>Импорт в WordPress</h4>
+      <p>Новые материалы, авторы, рубрики, меню, картинки в медиатеку. <b>update</b> — переписать заголовок, анонс, текст, порядок у загруженных; <b>images</b> — заменить изменившиеся миниатюры.</p>
+      <p>Из site.json: timezone, comments, default_category, privacy_page, home_description; при активном Rank Math — его настройки и заголовки.</p>
+      <div class="io"><span class="s">wpx.ps1 eval-file import.php &lt;сайт&gt; [update] [images] --user=1</span></div></div>
+    <div class="ar"></div>
+    <div class="st wpst"><h4><span class="no">9</span>Проверка на сайте</h4>
+      <p>Главная, запись, /author/&lt;login&gt;/: статус, H1, ссылки. Отложенные — --post_status=future.</p></div>
+    <div class="ar"></div>
+    <div class="st" style="flex-grow:.75"><h4><span class="no">10</span>README и отчёт</h4>
+      <p>Что добавлено, расписание.</p>
+      <div class="io"><span class="f">README.txt</span></div></div>
+  </div>
+</div>
+
+<!-- ===================== wp-site-images ===================== -->
+<div class="panel">
+  <div class="ph"><span class="tag">/wp-site-images</span><h2>Иллюстрации 1600x900 и иконка</h2>
+    <span class="what">Claude сам растровые картинки не генерирует → способ задаёт провайдер; стиль один на сайт</span></div>
+  <div class="rule"><b>site.json → images:</b> provider · style · palette · light · avoid. Провайдер выбирается в анкете и действует для всех будущих материалов; меняется только по просьбе человека.</div>
+
+  <div class="providers">
+    <div class="prov"><h3>svg <small>по умолчанию</small></h3><div class="when">любая тематика, плоская векторная иллюстрация, бесплатно</div>
+      <div class="vflow">
+        <div class="st"><h4><span class="no">1</span>Сцена про содержание</h4><p>Заголовок, лид, alt → конкретный предмет или ситуация; у соседей разные композиции.</p></div>
+        <div class="dn"></div>
+        <div class="st"><h4><span class="no">2</span>SVG 1600x900</h4><p>Палитра сайта 4–7 цветов, один свет, главный предмет в центре, без текста и внешних ссылок.</p>
+          <div class="io"><span class="f">images/src/&lt;slug&gt;.svg</span></div></div>
+        <div class="dn"></div>
+        <div class="st"><h4><span class="no">3</span>Рендер в JPEG</h4><p>Только новее готовых JPEG; --only, --force.</p>
+          <div class="io"><span class="s">render_svg.py</span><span class="x">headless Edge</span></div></div>
+        <div class="dn"></div>
+        <div class="st"><h4><span class="no">4</span>Контакт-лист и просмотр</h4><p>Перерисовать пустое, не совпадающее с alt, выбивающееся из серии.</p>
+          <div class="io"><span class="s">contact_sheet.py</span></div></div>
+        <div class="dn"></div>
+        <div class="st"><h4><span class="no">5</span>Иконка</h4><p>Один знак по тематике, 512x512, читается в 32 px.</p>
+          <div class="io"><span class="f">images/src/_site-icon.svg</span></div></div>
+      </div></div>
+
+    <div class="prov"><h3>pixel <small>ретро и игры</small></h3><div class="when">процедурный пиксель-арт (gamedevua)</div>
+      <div class="vflow">
+        <div class="st"><h4><span class="no">1</span>Мотив в тексте</h4><p>Поле <b>motif:</b>, уникально в пределах сайта.</p>
+          <div class="io"><span class="f">texts/*.txt → motif</span></div></div>
+        <div class="dn"></div>
+        <div class="st"><h4><span class="no">2</span>Генерация</h4><p>Библиотека MOTIFS; нет мотива — дописать функцию m_&lt;мотив&gt;.</p>
+          <div class="io"><span class="s">gen_images.py</span></div></div>
+        <div class="dn"></div>
+        <div class="st"><h4><span class="no">3</span>Иконка</h4><p>Рисунок 16x16 из site.json → icon.</p>
+          <div class="io"><span class="s">make_icon_pixel.py</span></div></div>
+      </div></div>
+
+    <div class="prov"><h3>cursor <small>полуручной</small></h3><div class="when">растровые «живые» иллюстрации по подписке Cursor человека</div>
+      <div class="vflow">
+        <div class="st"><h4><span class="no">1</span>Промпты</h4><p>По-английски: Article, Style, Palette, Light, Scene, Composition (центр, обрезка 8% сверху и снизу), Do not draw, Alt.</p>
+          <div class="io"><span class="f">images/src/&lt;slug&gt;.prompt.txt</span></div></div>
+        <div class="dn"></div>
+        <div class="st h"><h4><span class="no">⏸</span>Человек генерирует в Cursor</h4><p>Вставляет фразу агенту Cursor → картинки 1536x1024 рядом с промптами → пишет «готово». Повтор фразы догенерирует недостающее.</p>
+          <div class="io"><span class="x">агент Cursor</span><span class="f">images/src/&lt;slug&gt;.cursor.png</span></div></div>
+        <div class="dn"></div>
+        <div class="st"><h4><span class="no">3</span>Подгонка</h4><p>Обрезка по центру до 16:9 → 1600x900. Код 3 — список «нет картинки от Cursor».</p>
+          <div class="io"><span class="s">fit_cursor.py</span></div></div>
+        <div class="dn"></div>
+        <div class="st"><h4><span class="no">4</span>Откат на svg</h4><p>Для недостающих — svg той же сцены; в отчёте перечислить, их можно догенерировать позже.</p>
+          <div class="io"><span class="s">render_svg.py --only</span></div></div>
+        <div class="dn"></div>
+        <div class="st"><h4><span class="no">5</span>Просмотр</h4><p>Текст, логотип, артефакты → поправить промпт, удалить png и jpg, перегенерировать. Иконка — всегда svg.</p>
+          <div class="io"><span class="s">contact_sheet.py</span></div></div>
+      </div></div>
+
+    <div class="prov off"><h3>ai <small>не подключён</small></h3><div class="when">генерация нейросетью по API; подключать только по просьбе человека</div>
+      <div class="vflow">
+        <div class="st"><h4>Ключ в .env</h4><p>IMAGE_API_PROVIDER, IMAGE_API_KEY; сервис выбирает человек.</p>
+          <div class="io"><span class="f">.env</span></div></div>
+        <div class="dn"></div>
+        <div class="st"><h4>Генерация (план)</h4><p>По тем же prompt.txt, что у cursor; подгонка как у fit_cursor.</p>
+          <div class="io"><span class="s">ai_image.py — нет</span></div></div>
+        <div class="dn"></div>
+        <div class="st"><h4>Без ключа</h4><p>Откат на svg, а не остановка.</p></div>
+      </div></div>
+  </div>
+
+  <div class="out"><b>Результат:</b>
+    <span class="f">images/&lt;slug&gt;.jpg 1600x900</span><span class="f">images/_site-icon.png</span>
+    <span>→ импорт wp-site-content: новые материалы — обычный импорт, перерисованные у загруженных —</span>
+    <span class="s">import.php … images</span>
+    <span style="margin-left:auto;color:#3F4656">Не брать стоки и чужие CDN, не рисовать реальных людей и логотипы, не подменять заглушкой.</span></div>
+</div>
+
+<!-- ===================== низ ===================== -->
+<div class="bottom">
+  <div class="panel"><h3>Где что лежит</h3>
+    <div class="tree">
+      <b>firstSitesClaude/</b> <i>git</i><br>
+      ├ .claude/skills/wp-site-new · -content · -images<br>
+      ├ CLAUDE.md <i>правила</i> · docs/FAQ.md <i>для человека</i><br>
+      ├ docs/pipeline/ <i>исходники этих схем</i><br>
+      ├ sites/&lt;сайт&gt;/site.json · README.txt<br>
+      ├ sites/&lt;сайт&gt;/theme/ <i>── junction ──▶ Local</i><br>
+      ├ sites/&lt;сайт&gt;/texts/ · images/ · images/src/ · design/<br>
+      ├ .env <i>секреты, вне git</i> · sandbox/ <i>тесты скиллов, вне git</i><br>
+      <br>
+      <b>E:\LocalWP_SitesTemp\&lt;сайт&gt;\</b> <i>Local</i><br>
+      ├ app\public\wp-content\themes\&lt;slug&gt; <i>junction</i><br>
+      ├ app\public\wp-content\uploads <i>импорт</i><br>
+      └ база MySQL <i>только через wpx.ps1 (WP-CLI)</i>
+    </div></div>
+
+  <div class="panel"><h3>EXTEND и поддержка сайта</h3>
+    <ul>
+      <li><b>/wp-site-new режим EXTEND</b>: без анкеты; тема в sites/&lt;сайт&gt;/theme (если только в Local — перенести и поставить junction)</li>
+      <li>правки по brief.md → «Режим EXTEND», Version +патч, дизайн не менять без просьбы</li>
+      <li>правки SEO-аудита — в теме и в texts/, затем импорт с <b>update</b></li>
+      <li>повторить проверки шага 10, README → «История», правки скиллов</li>
+      <li><b>/seo audit</b> локальной копии — сначала только отчёт</li>
+      <li>Rank Math ставит человек; импорт переносит site.json → rank_math</li>
+    </ul></div>
+
+  <div class="panel"><h3>Правила (CLAUDE.md)</h3>
+    <ul>
+      <li>в LocalWP — только внутрь папки названного сайта: junction, uploads и база через WP-CLI</li>
+      <li>WP-CLI — только через wpx.ps1</li>
+      <li>перед удалением сайта в Local — <b>rmdir</b> junction темы</li>
+      <li>секреты — только в .env; дампов базы в git нет</li>
+      <li>autosportua, gothemdaily, firstsitecopytest, provse-news — не референс</li>
+      <li>коммит — только по просьбе, сообщение на английском</li>
+      <li>в конце — предложить правки скиллов</li>
+    </ul></div>
+
+  <div class="panel"><h3>Как обновляется эта схема</h3>
+    <div class="mini">
+      <div class="st"><h4>Правка скиллов, CLAUDE.md или FAQ</h4></div>
+      <div class="dn"></div>
+      <div class="st"><h4>Конец хода Claude: Stop-хук</h4><div class="io"><span class="s">diagrams.py check --hook</span></div>
+        <p>отпечаток файлов ≠ sources.json → Claude получает список изменений</p></div>
+      <div class="dn"></div>
+      <div class="st"><h4>Claude правит HTML схем и рендерит</h4><div class="io"><span class="f">docs/pipeline/*.html</span><span class="s">diagrams.py render</span></div>
+        <p>правка не про пайплайн → <b>diagrams.py stamp</b></p></div>
+    </div></div>
+</div>
+
+<div class="stamp"><span>Исходник: docs/pipeline/pipeline-detailed.html · порядок обновления: docs/pipeline/README.md</span><span><!--STAMP--></span></div>
+</body>
+</html>

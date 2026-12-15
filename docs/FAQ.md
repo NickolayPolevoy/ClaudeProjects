@@ -3,6 +3,10 @@
 Все сессии Claude Code открывать в папке `E:\ClaudeRepo\firstSitesClaude` (вкладка Code в приложении Claude).
 Тогда подхватываются `CLAUDE.md` и скиллы из `.claude/skills/`.
 
+Схемы всего пайплайна: коротко — [pipeline-simple.png](pipeline-simple.png), подробно —
+[pipeline-detailed.png](pipeline-detailed.png). Claude обновляет их сам при любой правке скиллов
+(как это устроено — `docs/pipeline/README.md`). Правили скиллы руками — попросите «обнови схемы пайплайна».
+
 ## Новый сайт
 
 1. В приложении **Local** создать сайт (например `coffeeua`) и запустить его.
@@ -186,6 +190,7 @@ python -X utf8 .claude/skills/wp-site-new/scripts/check_site.py http://musicworl
 | Анкета нового сайта | `.claude/skills/wp-site-new/reference/intake.md` |
 | Уроки сборок | `.claude/skills/wp-site-new/reference/lessons.md` |
 | Макет и пробы стиля картинок | `sites/<сайт>/design/` |
+| Схемы пайплайна | `docs/pipeline-simple.png`, `docs/pipeline-detailed.png` (исходники — `docs/pipeline/`) |
 
 ## Удаление сайта в Local
 

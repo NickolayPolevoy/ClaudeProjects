@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -X utf8 \"$CLAUDE_PROJECT_DIR/docs/pipeline/diagrams.py\" check --hook",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

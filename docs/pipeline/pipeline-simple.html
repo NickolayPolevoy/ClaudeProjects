@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>firstSitesClaude — упрощённая схема</title>
+<!--
+  Исходник картинки docs/pipeline-simple.png. Правится вместе со скиллами:
+  после правки — python -X utf8 docs/pipeline/diagrams.py render (см. docs/pipeline/README.md).
+  Только локальные стили, без внешних шрифтов и ссылок.
+-->
+<style>
+  :root {
+    --paper: #F6F4EE; --ink: #1D2230; --muted: #5C6372; --line: #C9CCD3;
+    --claude: #3451C7; --claude-bg: #FFFFFF;
+    --human: #C77700; --human-bg: #FFF0D2;
+    --wp: #23835A; --wp-bg: #E2F2E9;
+    --code-bg: #ECEEF3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1800px; background: var(--paper); color: var(--ink);
+         font: 17px/1.4 "Segoe UI", system-ui, sans-serif; padding: 44px 48px 36px; }
+  h1 { font-size: 38px; font-weight: 700; letter-spacing: -0.5px; }
+  .sub { color: var(--muted); font-size: 18px; margin-top: 4px; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 30px; }
+  .legend { display: flex; gap: 18px; font-size: 15px; color: var(--muted); }
+  .legend span { display: flex; align-items: center; gap: 7px; }
+  .sw { width: 22px; height: 16px; border-radius: 4px; border: 2px solid; display: inline-block; }
+  .sw.c { border-color: var(--claude); background: var(--claude-bg); }
+  .sw.h { border-color: var(--human); background: var(--human-bg); }
+  .sw.w { border-color: var(--wp); background: var(--wp-bg); }
+
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 1.4px; color: var(--muted);
+       font-weight: 700; margin: 0 0 12px; }
+  .flow { display: flex; align-items: stretch; }
+  .ar { flex: 0 0 34px; display: flex; align-items: center; justify-content: center; }
+  .ar::before { content: ""; width: 0; height: 0; border-left: 13px solid #8A90A0;
+                border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
+  .card { flex: 1 1 0; background: var(--claude-bg); border: 2px solid var(--claude); border-radius: 12px;
+          padding: 16px 16px 14px; position: relative; display: flex; flex-direction: column; }
+  .card .pause { margin-top: auto; }
+  .card ul { margin-bottom: 10px; }
+  .card.h { background: var(--human-bg); border-color: var(--human); }
+  .card.w { background: var(--wp-bg); border-color: var(--wp); }
+  .n { position: absolute; top: -14px; left: 14px; background: var(--ink); color: #fff; font-weight: 700;
+       font-size: 14px; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center;
+       justify-content: center; }
+  .card h3 { font-size: 20px; line-height: 1.2; margin: 6px 0 8px; }
+  .card ul { list-style: none; font-size: 15.5px; color: #333A48; }
+  .card li { padding-left: 14px; position: relative; margin: 3px 0; }
+  .card li::before { content: "•"; position: absolute; left: 0; color: #9AA0AE; }
+  .who { display: inline-block; font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px;
+         color: var(--claude); margin-bottom: 2px; }
+  .card.h .who { color: var(--human); }
+  .card.w .who { color: var(--wp); }
+  code { font: 14px/1.3 "Cascadia Mono", Consolas, monospace; background: var(--code-bg); padding: 1px 5px;
+         border-radius: 4px; white-space: nowrap; }
+  .pause { margin-top: 10px; background: var(--human-bg); border: 1.5px dashed var(--human); border-radius: 8px;
+           padding: 6px 9px; font-size: 14.5px; color: #7A4A00; }
+  .pause b { color: var(--human); }
+
+  .later { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 8px; }
+  .req { background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .req h4 { font-size: 16.5px; margin-bottom: 5px; }
+  .req p { font-size: 14.5px; color: #404757; }
+  .req code { display: block; white-space: normal; margin-top: 7px; font-size: 13px; color: #283044; }
+
+  .where { display: grid; grid-template-columns: 1.25fr 210px 1fr 1.1fr; gap: 0; margin-top: 8px; align-items: stretch; }
+  .box { border-radius: 12px; padding: 14px 18px; border: 2px solid; }
+  .repo { background: #fff; border-color: var(--ink); }
+  .local { background: var(--wp-bg); border-color: var(--wp); }
+  .box h4 { font-size: 18px; margin-bottom: 6px; }
+  .box .tree { font: 14.5px/1.55 "Cascadia Mono", Consolas, monospace; color: #2B3242; }
+  .box .tree i { font-style: normal; color: var(--muted); font-family: "Segoe UI", sans-serif; font-size: 14px; }
+  .bridge { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 0 12px; }
+  .bridge div { font-size: 14px; text-align: center; color: var(--muted); }
+  .bridge div b { display: block; color: var(--ink); font-size: 15px; }
+  .bridge .line { height: 2px; background: #8A90A0; position: relative; margin: 2px 6px; }
+  .bridge .line::after { content: ""; position: absolute; right: -2px; top: -6px; border-left: 11px solid #8A90A0;
+                         border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
+  .skills { margin-left: 20px; background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+  .skills h4 { font-size: 18px; margin-bottom: 8px; }
+  .skills div { font-size: 14.5px; margin: 5px 0; color: #333A48; }
+  .skills code { font-size: 13.5px; }
+  .sec { margin-top: 34px; }
+  .stamp { margin-top: 26px; font-size: 13px; color: #8A90A0; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<div class="head">
+  <div>
+    <h1>firstSitesClaude: как делается сайт</h1>
+    <div class="sub">Упрощённая схема. Все шаги, скрипты и файлы: <b>docs/pipeline-detailed.png</b></div>
+  </div>
+  <div class="legend">
+    <span><i class="sw c"></i>делает Claude (скиллы)</span>
+    <span><i class="sw h"></i>делает или решает человек</span>
+    <span><i class="sw w"></i>WordPress в Local</span>
+  </div>
+</div>
+
+<h2>Новый сайт: от пустой папки в Local до готового сайта</h2>
+<div class="flow">
+  <div class="card h"><div class="n">1</div>
+    <div class="who">человек</div>
+    <h3>Создать сайт в Local</h3>
+    <ul>
+      <li>Local → новый сайт, запустить</li>
+      <li>Claude: сессия в папке репозитория, режим <b>Plan</b></li>
+      <li><code>/wp-site-new</code> сайт и тематика</li>
+    </ul>
+  </div>
+  <div class="ar"></div>
+  <div class="card"><div class="n">2</div>
+    <div class="who">Claude · wp-site-new</div>
+    <h3>Разведка и анкета</h3>
+    <ul>
+      <li>что уже есть в Local и в базе</li>
+      <li>анкета: контент (статьи или пустой), язык и регион, дизайн (с нуля или референс), картинки, макет</li>
+      <li>карта темы и план контента</li>
+    </ul>
+    <div class="pause"><b>Человек:</b> отвечает на анкету и принимает план</div>
+  </div>
+  <div class="ar"></div>
+  <div class="card"><div class="n">3</div>
+    <div class="who">Claude · по желанию</div>
+    <h3>Макет и пробы стиля</h3>
+    <ul>
+      <li>HTML-макет главной и статьи, 1–2 варианта</li>
+      <li>картинки cursor: 2 пробных промпта</li>
+    </ul>
+    <div class="pause"><b>Человек:</b> выбирает макет; генерирует пробы в Cursor и пишет «готово»</div>
+  </div>
+  <div class="ar"></div>
+  <div class="card"><div class="n">4</div>
+    <div class="who">Claude · wp-site-new</div>
+    <h3>Тема сайта</h3>
+    <ul>
+      <li>паспорт <code>site.json</code></li>
+      <li>своя тема в <code>sites/&lt;сайт&gt;/theme</code></li>
+      <li>junction в Local, тема видна сразу</li>
+      <li>SEO-минимум и гигиена в теме</li>
+    </ul>
+  </div>
+  <div class="ar"></div>
+  <div class="card"><div class="n">5</div>
+    <div class="who">Claude · content + images</div>
+    <h3>Контент и картинки</h3>
+    <ul>
+      <li>рубрики, авторы, статьи, страницы, меню</li>
+      <li>картинки и иконка: svg, cursor или pixel</li>
+      <li>проверка текстов и импорт через WP-CLI</li>
+    </ul>
+    <div class="pause"><b>Человек (cursor):</b> генерирует картинки в Cursor, пишет «готово»</div>
+  </div>
+  <div class="ar"></div>
+  <div class="card w"><div class="n">6</div>
+    <div class="who">Claude → WordPress</div>
+    <h3>Проверка и итог</h3>
+    <ul>
+      <li>браузер 375/1280, Customizer, шорткод</li>
+      <li><code>check_site.py</code>: SEO всех адресов</li>
+      <li>README сайта, правки скиллов</li>
+    </ul>
+    <div class="pause"><b>Человек:</b> соглашается с правками скиллов, просит коммит</div>
+  </div>
+</div>
+
+<div class="sec">
+<h2>Дальше сайт живёт: частые запросы</h2>
+<div class="later">
+  <div class="req"><h4>Наполнить пустой сайт</h4><p>авторы по рубрикам, по 3 статьи в рубрику</p>
+    <code>/wp-site-content &lt;сайт&gt;: первые статьи — по 3 в каждую рубрику</code></div>
+  <div class="req"><h4>Дописать статьи</h4><p>новые темы без повторов, тот же провайдер картинок</p>
+    <code>/wp-site-content &lt;сайт&gt;: 6 статей в рубрику X</code></div>
+  <div class="req"><h4>По расписанию</h4><p>дата в будущем → «Запланировано», WordPress публикует сам</p>
+    <code>/wp-site-content &lt;сайт&gt;: 10 статей, пн/ср/пт 10:00</code></div>
+  <div class="req"><h4>Поправить тексты и картинки</h4><p>правка в <b>texts/</b> или картинки → импорт с <b>update</b> / <b>images</b></p>
+    <code>/wp-site-images &lt;сайт&gt;: перерисуй картинку к &lt;slug&gt; и замени на сайте</code></div>
+  <div class="req"><h4>Доработать тему</h4><p>режим EXTEND, без анкеты, версия темы +1</p>
+    <code>/wp-site-new режим EXTEND, сайт &lt;сайт&gt;: …</code></div>
+  <div class="req"><h4>Проверить SEO</h4><p>отчёт по локальной копии, потом выбрать, что чинить</p>
+    <code>/seo audit http://&lt;сайт&gt;.local/</code></div>
+</div>
+</div>
+
+<div class="sec">
+<h2>Где что лежит</h2>
+<div class="where">
+  <div class="box repo"><h4>Репозиторий firstSitesClaude (git)</h4>
+    <div class="tree">sites/&lt;сайт&gt;/site.json <i>паспорт: язык, дизайн, стиль картинок</i><br>
+      sites/&lt;сайт&gt;/theme/ <i>тема</i><br>
+      sites/&lt;сайт&gt;/texts/ <i>статьи и страницы</i><br>
+      sites/&lt;сайт&gt;/images/ <i>картинки и их исходники</i><br>
+      sites/&lt;сайт&gt;/design/ <i>макет, пробы стиля</i></div>
+  </div>
+  <div class="bridge">
+    <div><b>junction</b>папка темы</div><div class="line"></div>
+    <div><b>WP-CLI через wpx.ps1</b>импорт текстов, картинок, настроек</div><div class="line"></div>
+  </div>
+  <div class="box local"><h4>Local: E:\LocalWP_SitesTemp\&lt;сайт&gt;</h4>
+    <div class="tree">wp-content/themes/&lt;slug&gt; <i>→ junction</i><br>
+      wp-content/uploads <i>медиабиблиотека</i><br>
+      база <i>записи, авторы, меню, настройки</i><br>
+      <i>больше ничего Claude здесь не пишет</i></div>
+  </div>
+  <div class="skills"><h4>Три скилла</h4>
+    <div><code>wp-site-new</code> сборка сайта и темы, режим EXTEND</div>
+    <div><code>wp-site-content</code> тексты, авторы, импорт, расписание</div>
+    <div><code>wp-site-images</code> иллюстрации и иконка в стиле сайта</div>
+    <div style="color:var(--muted)">Инструкция для человека: <b>docs/FAQ.md</b></div>
+  </div>
+</div>
+</div>
+
+<div class="stamp"><span>Схема обновляется вместе со скиллами: docs/pipeline/README.md</span><span><!--STAMP--></span></div>
+</body>
+</html>
