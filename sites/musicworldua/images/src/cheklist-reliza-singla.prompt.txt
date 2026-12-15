@@ -1,0 +1,8 @@
+Article: Чек-лист релиза сингла: что делать за шесть недель до выхода
+Style: moody digital painting, slightly stylized, rich painterly textures, deep shadows with glowing stage light, one large central subject, cinematic depth, calm uncluttered background
+Palette: #121019, #1D1A28, #7C5CFF, #FF4F9A, #C6F432, #EEEAF6
+Light: magenta and violet light from the sides, a thin lime rim highlight on the main subject
+Scene: A home studio wall with a large paper wall calendar, colorful sticky notes and pieces of string connecting marked dates, like a planning board. Below it the edge of a desk with headphones and a laptop. View straight at the wall, slightly from below.
+Composition: landscape 1536x1024. Keep the main subject in the central band: top and bottom ~8% will be cropped to 16:9.
+Do not draw: logos, real brands and products, recognizable people, any readable text or lettering; any text, letters, numbers, logos, watermarks, signatures, real people, brand products.
+Alt (ru): Стена домашней студии с настенным календарём, цветными стикерами и нитками между отмеченными датами в фиолетовом свете

@@ -1,0 +1,8 @@
+Article: Питчинг в плейлисты: что писать редакторам и чего не делать
+Style: moody digital painting, slightly stylized, rich painterly textures, deep shadows with glowing stage light, one large central subject, cinematic depth, calm uncluttered background
+Palette: #121019, #1D1A28, #7C5CFF, #FF4F9A, #C6F432, #EEEAF6
+Light: magenta and violet light from the sides, a thin lime rim highlight on the main subject
+Scene: Closed-back headphones and a smartphone with a blurred glowing screen lying on a dark desk among a messy stack of handwritten notes and index cards. Shallow depth of field, close-up from a low angle.
+Composition: landscape 1536x1024. Keep the main subject in the central band: top and bottom ~8% will be cropped to 16:9.
+Do not draw: logos, real brands and products, recognizable people, any readable text or lettering; any text, letters, numbers, logos, watermarks, signatures, real people, brand products.
+Alt (ru): Наушники и смартфон с размытым светящимся экраном на тёмном столе среди стопки рукописных заметок

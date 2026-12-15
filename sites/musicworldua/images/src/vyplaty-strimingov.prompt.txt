@@ -1,0 +1,8 @@
+Article: Как на самом деле считаются выплаты стримингов: pro-rata и user-centric без мифов
+Style: moody digital painting, slightly stylized, rich painterly textures, deep shadows with glowing stage light, one large central subject, cinematic depth, calm uncluttered background
+Palette: #121019, #1D1A28, #7C5CFF, #FF4F9A, #C6F432, #EEEAF6
+Light: magenta and violet light from the sides, a thin lime rim highlight on the main subject
+Scene: A single vinyl record lying flat on a dark surface, seen from a slight high angle. From its grooves dozens of thin glowing threads of light rise upward and converge into one bright point above the record, like a funnel. Soft haze, otherwise empty dark background.
+Composition: landscape 1536x1024. Keep the main subject in the central band: top and bottom ~8% will be cropped to 16:9.
+Do not draw: logos, real brands and products, recognizable people, any readable text or lettering; any text, letters, numbers, logos, watermarks, signatures, real people, brand products.
+Alt (ru): Виниловая пластинка в лучах розового и фиолетового света, над которой поднимаются тонкие светящиеся нити, сходящиеся в одну точку

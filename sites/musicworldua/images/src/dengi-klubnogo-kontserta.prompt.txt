@@ -1,0 +1,8 @@
+Article: Как устроен клубный концерт: кто за что платит
+Style: moody digital painting, slightly stylized, rich painterly textures, deep shadows with glowing stage light, one large central subject, cinematic depth, calm uncluttered background
+Palette: #121019, #1D1A28, #7C5CFF, #FF4F9A, #C6F432, #EEEAF6
+Light: magenta and violet light from the sides, a thin lime rim highlight on the main subject
+Scene: A small club stage an hour before the show, seen from the empty dance floor at a low angle. In the center, a drum kit and a microphone stand under a haze of colored stage light; a bass guitar leans on an amplifier, cables snake across the floor, and a set list taped to the stage edge. Behind, dark curtains and a few unlit lamps; no audience yet.
+Composition: landscape 1536x1024. Keep the main subject in the central band: top and bottom ~8% will be cropped to 16:9.
+Do not draw: logos, real brands and products, recognizable people, any readable text or lettering; any text, letters, numbers, logos, watermarks, signatures, real people, brand products.
+Alt (ru): Пустая клубная сцена перед концертом: барабанная установка и микрофонная стойка в цветной дымке прожекторов

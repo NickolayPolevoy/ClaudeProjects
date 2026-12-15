@@ -1,0 +1,8 @@
+Article: Возвращение винила: почему пластинки снова покупают
+Style: moody digital painting, slightly stylized, rich painterly textures, deep shadows with glowing stage light, one large central subject, cinematic depth, calm uncluttered background
+Palette: #121019, #1D1A28, #7C5CFF, #FF4F9A, #C6F432, #EEEAF6
+Light: magenta and violet light from the sides, a thin lime rim highlight on the main subject
+Scene: A turntable with a spinning record, the tonearm on the record, and a small stack of record sleeves leaning beside it on a low wooden cabinet. Warm lamp light with violet reflections, cosy dark room. Three-quarter view at table height.
+Composition: landscape 1536x1024. Keep the main subject in the central band: top and bottom ~8% will be cropped to 16:9.
+Do not draw: logos, real brands and products, recognizable people, any readable text or lettering; any text, letters, numbers, logos, watermarks, signatures, real people, brand products.
+Alt (ru): Проигрыватель с вращающейся пластинкой и стопкой конвертов рядом в тёплом свете лампы с фиолетовыми отблесками

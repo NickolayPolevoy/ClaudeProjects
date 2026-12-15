@@ -1,0 +1,58 @@
+[
+  {
+    "login": "miron-beletsky",
+    "display_name": "Мирон Белецкий",
+    "first_name": "Мирон",
+    "last_name": "Белецкий",
+    "description": "Пишет об экономике музыки: стриминговые выплаты, права и контракты простым языком.",
+    "categories": ["industriya"]
+  },
+  {
+    "login": "darina-gorobets",
+    "display_name": "Дарина Горобец",
+    "first_name": "Дарина",
+    "last_name": "Горобец",
+    "description": "Разбирает, как независимые артисты выбирают партнёров для релиза и выходят к слушателям.",
+    "categories": ["industriya", "muzykantu"]
+  },
+  {
+    "login": "taisiya-rovenskaya",
+    "display_name": "Таисия Ровенская",
+    "first_name": "Таисия",
+    "last_name": "Ровенская",
+    "description": "Пишет о релизах и продвижении независимых музыкантов: планы, чек-листы, работа с медиа.",
+    "categories": ["muzykantu"]
+  },
+  {
+    "login": "ostap-kravchinsky",
+    "display_name": "Остап Кравчинский",
+    "first_name": "Остап",
+    "last_name": "Кравчинский",
+    "description": "Пишет о домашней записи и студийном оборудовании для тех, кто только начинает.",
+    "categories": ["prodakshn"]
+  },
+  {
+    "login": "leya-mikhaylyuk",
+    "display_name": "Лея Михайлюк",
+    "first_name": "Лея",
+    "last_name": "Михайлюк",
+    "description": "Пишет о звуке и о том, как технологии меняют привычки слушателей.",
+    "categories": ["prodakshn", "kultura"]
+  },
+  {
+    "login": "arseniy-lozinsky",
+    "display_name": "Арсений Лозинский",
+    "first_name": "Арсений",
+    "last_name": "Лозинский",
+    "description": "Пишет о концертах и фестивалях: деньги, организация и работа с площадками.",
+    "categories": ["stsena"]
+  },
+  {
+    "login": "zlata-gordienko",
+    "display_name": "Злата Гордиенко",
+    "first_name": "Злата",
+    "last_name": "Гордиенко",
+    "description": "Пишет о живой музыке и культуре слушания: от райдеров до коллекций винила.",
+    "categories": ["stsena", "kultura"]
+  }
+]

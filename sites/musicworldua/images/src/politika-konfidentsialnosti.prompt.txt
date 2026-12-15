@@ -1,0 +1,8 @@
+Article: Политика конфиденциальности
+Style: moody digital painting, slightly stylized, rich painterly textures, deep shadows with glowing stage light, one large central subject, cinematic depth, calm uncluttered background
+Palette: #121019, #1D1A28, #7C5CFF, #FF4F9A, #C6F432, #EEEAF6
+Light: magenta and violet light from the sides, a thin lime rim highlight on the main subject
+Scene: A closed hard guitar case with metal latches lying on a dark floor, seen at a slight high angle, lit from both sides with pink and violet light. Calm empty background.
+Composition: landscape 1536x1024. Keep the main subject in the central band: top and bottom ~8% will be cropped to 16:9.
+Do not draw: logos, real brands and products, recognizable people, any readable text or lettering; any text, letters, numbers, logos, watermarks, signatures, real people, brand products.
+Alt (ru): Закрытый жёсткий кейс для гитары с металлическими замками, освещённый с двух сторон розовым и фиолетовым светом

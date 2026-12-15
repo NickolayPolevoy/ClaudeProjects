@@ -1,0 +1,104 @@
+{
+  "site": "musicworldua",
+  "local_path": "E:\\LocalWP_SitesTemp\\musicworldua",
+  "domain": "musicworld.ua.local",
+  "theme": "musicworldua",
+  "title": "musicworld.ua",
+  "language": "ru",
+  "region": "UA",
+  "locale": "ru-RU",
+  "timezone": "Europe/Kyiv",
+  "admin_language": false,
+  "content": "starter",
+  "home": "feed",
+  "comments": false,
+  "default_category": {
+    "slug": "raznoe",
+    "name": "Разное"
+  },
+  "privacy_page": "politika-konfidentsialnosti",
+  "design": {
+    "method": "scratch",
+    "site_type": "музыкальное медиа о современной индустрии и музыке, лента рубрик",
+    "mockup": "b"
+  },
+  "tagline": "Медиа о музыкальной индустрии и музыке",
+  "home_description": "Музыкальная индустрия без мифов: стриминг и права, релизы и продвижение, домашний продакшн, концерты и фестивали, жанры и культура слушания.",
+  "rank_math": {
+    "titles": {
+      "title_separator": "—",
+      "404_title": "Страница не найдена %sep% %sitename%",
+      "search_title": "Поиск: %search_query% %page% %sep% %sitename%",
+      "author_custom_robots": "off",
+      "author_archive_description": "%user_description%",
+      "pt_page_default_rich_snippet": "off"
+    },
+    "general": {
+      "breadcrumbs": "on"
+    },
+    "sitemap": {
+      "exclude_roles": [
+        "contributor",
+        "subscriber",
+        "administrator"
+      ]
+    }
+  },
+  "palette": {
+    "bg": "#121019",
+    "surface": "#1D1A28",
+    "surface_2": "#282436",
+    "text": "#EEEAF6",
+    "muted": "#A7A1B8",
+    "line": "#34304A",
+    "lime": "#C6F432",
+    "pink": "#FF4F9A",
+    "violet": "#7C5CFF"
+  },
+  "menus": {
+    "primary": {
+      "name": "Шапка",
+      "items": [
+        "cat:industriya",
+        "cat:muzykantu",
+        "cat:prodakshn",
+        "cat:stsena",
+        "cat:kultura",
+        "page:o-proekte"
+      ]
+    },
+    "footer": {
+      "name": "Подвал",
+      "items": [
+        "page:o-proekte",
+        "page:kontakty",
+        "page:politika-konfidentsialnosti"
+      ]
+    },
+    "home_sections": {
+      "name": "Секции главной",
+      "items": [
+        "cat:industriya",
+        "cat:muzykantu",
+        "page:o-proekte",
+        "cat:prodakshn",
+        "cat:stsena",
+        "cat:kultura"
+      ]
+    }
+  },
+  "images": {
+    "provider": "cursor",
+    "style": "moody digital painting, slightly stylized, rich painterly textures, deep shadows with glowing stage light, one large central subject, cinematic depth, calm uncluttered background",
+    "palette": [
+      "#121019",
+      "#1D1A28",
+      "#7C5CFF",
+      "#FF4F9A",
+      "#C6F432",
+      "#EEEAF6"
+    ],
+    "light": "magenta and violet light from the sides, a thin lime rim highlight on the main subject",
+    "avoid": "logos, real brands and products, recognizable people, any readable text or lettering"
+  }
+}

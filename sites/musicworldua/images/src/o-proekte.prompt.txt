@@ -1,0 +1,8 @@
+Article: О проекте
+Style: moody digital painting, slightly stylized, rich painterly textures, deep shadows with glowing stage light, one large central subject, cinematic depth, calm uncluttered background
+Palette: #121019, #1D1A28, #7C5CFF, #FF4F9A, #C6F432, #EEEAF6
+Light: magenta and violet light from the sides, a thin lime rim highlight on the main subject
+Scene: A cosy small room at night: an acoustic guitar leaning against the wall, a record player with a record on a low shelf, and a pile of music magazines on the floor (covers without readable text). Violet light from a window, warm lamp in the corner. Wide shot.
+Composition: landscape 1536x1024. Keep the main subject in the central band: top and bottom ~8% will be cropped to 16:9.
+Do not draw: logos, real brands and products, recognizable people, any readable text or lettering; any text, letters, numbers, logos, watermarks, signatures, real people, brand products.
+Alt (ru): Уютная комната ночью: гитара у стены, проигрыватель с пластинкой и стопка журналов на полу в фиолетовом свете

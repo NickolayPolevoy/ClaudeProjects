@@ -1,0 +1,8 @@
+Article: Райдер начинающей группы: технический и бытовой без лишних требований
+Style: moody digital painting, slightly stylized, rich painterly textures, deep shadows with glowing stage light, one large central subject, cinematic depth, calm uncluttered background
+Palette: #121019, #1D1A28, #7C5CFF, #FF4F9A, #C6F432, #EEEAF6
+Light: magenta and violet light from the sides, a thin lime rim highlight on the main subject
+Scene: The front edge of a stage floor with a printed stage plot sheet taped down: hand-drawn boxes and circles for instruments. Next to it a roll of gaffer tape and a coil of cable. Close-up from a low angle, the stage behind softly out of focus.
+Composition: landscape 1536x1024. Keep the main subject in the central band: top and bottom ~8% will be cropped to 16:9.
+Do not draw: logos, real brands and products, recognizable people, any readable text or lettering; any text, letters, numbers, logos, watermarks, signatures, real people, brand products.
+Alt (ru): Распечатанный сценический план с рисованными схемами инструментов, приклеенный скотчем к краю сцены рядом с катушкой кабеля

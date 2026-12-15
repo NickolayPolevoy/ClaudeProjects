@@ -1,0 +1,8 @@
+Article: Как алгоритмы рекомендаций меняют то, что мы слушаем
+Style: moody digital painting, slightly stylized, rich painterly textures, deep shadows with glowing stage light, one large central subject, cinematic depth, calm uncluttered background
+Palette: #121019, #1D1A28, #7C5CFF, #FF4F9A, #C6F432, #EEEAF6
+Light: magenta and violet light from the sides, a thin lime rim highlight on the main subject
+Scene: A person wearing headphones seen from behind in a dark room, sitting in a chair. In the air in front of them float many glowing round album covers fanning out in an arc, the nearest ones larger. No faces visible.
+Composition: landscape 1536x1024. Keep the main subject in the central band: top and bottom ~8% will be cropped to 16:9.
+Do not draw: logos, real brands and products, recognizable people, any readable text or lettering; any text, letters, numbers, logos, watermarks, signatures, real people, brand products.
+Alt (ru): Человек в наушниках со спины в тёмной комнате, перед ним в воздухе парят светящиеся круглые обложки, расходящиеся веером

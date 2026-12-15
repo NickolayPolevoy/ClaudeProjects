@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru-RU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Макет B «Ночная смена» — musicworld.ua</title>
+<style>
+:root {
+  --bg: #121019;
+  --surface: #1D1A28;
+  --surface-2: #282436;
+  --text: #EEEAF6;
+  --muted: #A7A1B8;
+  --line: #34304A;
+  --lime: #C6F432;
+  --pink: #FF4F9A;
+  --violet: #7C5CFF;
+  --display: "Bahnschrift Condensed", "Bahnschrift", "Arial Narrow", system-ui, sans-serif;
+  --sans: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --fs-xs: .8125rem;
+  --fs-s: .9375rem;
+  --fs-m: 1.0625rem;
+  --fs-l: 1.3125rem;
+  --fs-xl: 2.25rem;
+  --fs-xxl: clamp(2.5rem, 5.2vw, 4.5rem);
+  --wrap: 1240px;
+  --gap: 1.25rem;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 var(--fs-m)/1.6 var(--sans); }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--lime); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.5rem; }
+.mock-label { font: 600 var(--fs-xs)/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+  padding: 2.5rem 0 1rem; border-bottom: 1px dashed var(--line); margin-bottom: 2rem; }
+
+.plate { position: relative; overflow: hidden; border-radius: var(--radius); aspect-ratio: 16 / 9; }
+.plate::after { content: "проба cursor"; position: absolute; right: .8rem; top: .7rem; font: 700 .7rem/1 var(--sans);
+  letter-spacing: .1em; text-transform: uppercase; color: rgba(238,234,246,.65); }
+.q1 { background: radial-gradient(circle at 70% 30%, #FF4F9A 0, transparent 45%), radial-gradient(circle at 25% 80%, #7C5CFF 0, transparent 50%), #1D1A28; }
+.q2 { background: radial-gradient(circle at 50% 110%, #C6F432 0, transparent 55%), #282436; }
+.q3 { background: linear-gradient(135deg, #7C5CFF, #121019 70%); }
+.q4 { background: radial-gradient(circle at 30% 30%, #FF4F9A 0, transparent 40%), #241F33; }
+.q5 { background: linear-gradient(200deg, #C6F432 -20%, #282436 45%); }
+.q6 { background: radial-gradient(circle at 80% 70%, #7C5CFF 0, transparent 50%), #1D1A28; }
+
+/* header */
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--lime); color: var(--bg); padding: .5rem 1rem; }
+.header { position: sticky; top: 0; z-index: 5; background: rgba(18,16,25,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.header .wrap { display: flex; align-items: center; gap: 2rem; height: 4.25rem; }
+.logo { display: flex; align-items: center; gap: .6rem; font: 700 1.5rem/1 var(--display); letter-spacing: .01em; }
+.eq { display: flex; align-items: flex-end; gap: 3px; height: 22px; }
+.eq span { width: 4px; border-radius: 2px; background: var(--lime); }
+.eq span:nth-child(1) { height: 40%; } .eq span:nth-child(2) { height: 100%; } .eq span:nth-child(3) { height: 65%; }
+.eq span:nth-child(4) { height: 85%; background: var(--pink); } .eq span:nth-child(5) { height: 30%; }
+.logo .dom { color: var(--muted); font-weight: 400; }
+.menu { list-style: none; margin: 0; padding: 0; display: flex; gap: .25rem; flex: 1; }
+.menu a { display: block; padding: .5rem .75rem; border-radius: 99px; font: 600 1.0625rem/1 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.menu a:hover, .menu a[aria-current] { color: var(--bg); background: var(--lime); }
+.icon-btn { flex: none; width: 2.5rem; height: 2.5rem; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 50%; color: var(--text); cursor: pointer; }
+
+/* intro */
+.intro { padding: 3rem 0 2rem; }
+.intro h1 { margin: 0; font: 700 var(--fs-xxl)/.95 var(--display); text-transform: uppercase; letter-spacing: -.005em; max-width: 26ch; }
+.intro h1 .site { color: var(--lime); }
+.intro h1 .tag { display: block; color: var(--text); }
+
+/* mosaic */
+.mosaic { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: auto auto; gap: var(--gap); }
+.tile { position: relative; background: var(--surface); border-radius: var(--radius); overflow: hidden; }
+.tile .body { padding: 1rem 1.1rem 1.2rem; }
+.tile h3 { margin: .5rem 0 .4rem; font: 700 1.35rem/1.08 var(--display); text-transform: uppercase; letter-spacing: .01em; }
+.tile h3 a::after { content: ""; position: absolute; inset: 0; }
+.tile .plate { border-radius: 0; }
+.chip { position: relative; z-index: 2; display: inline-block; padding: .3rem .6rem; border-radius: 99px; font: 700 .75rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; background: var(--lime); color: var(--bg); }
+.chip.pink { background: var(--pink); }
+.chip.violet { background: var(--violet); color: #fff; }
+.meta { font-size: var(--fs-xs); color: var(--muted); }
+.meta a { color: var(--text); font-weight: 600; }
+.meta .dot { margin: 0 .45rem; }
+.tile.big { grid-column: span 2; grid-row: span 2; display: flex; flex-direction: column; justify-content: flex-end; min-height: 520px; }
+.tile.big .plate { position: absolute; inset: 0; aspect-ratio: auto; }
+.tile.big::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgba(18,16,25,.95) 15%, rgba(18,16,25,.2) 65%, transparent); }
+.tile.big .body { position: relative; z-index: 1; padding: 1.75rem; }
+.tile.big h2 { margin: .75rem 0 .6rem; font: 700 clamp(2rem, 3.4vw, 3rem)/1 var(--display); text-transform: uppercase; }
+.tile.big h2 a::after { content: ""; position: absolute; inset: 0; }
+.tile.big p { margin: 0 0 .75rem; color: #D6D1E3; max-width: 52ch; }
+
+/* sections */
+.wave { display: block; width: 100%; height: 36px; margin: 3rem 0 1.25rem; color: var(--line); }
+.section-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+.section-head h2 { margin: 0; font: 700 var(--fs-xl)/1 var(--display); text-transform: uppercase; }
+.section-head p { margin: 0; flex: 1; color: var(--muted); font-size: var(--fs-s); }
+.section-head .all { font: 700 .95rem/1 var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--lime); }
+.row { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+.pagelink { margin: 3rem 0 0; padding: 1.75rem; border: 1px solid var(--lime); border-radius: var(--radius); display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+.pagelink p { margin: 0; font: 600 1.6rem/1.1 var(--display); text-transform: uppercase; }
+.pagelink a { font: 700 1rem/1 var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--lime); white-space: nowrap; }
+
+/* article */
+.article { max-width: 780px; margin: 0 auto; }
+.article h1 { margin: .9rem 0 1rem; font: 700 clamp(2.4rem, 4.6vw, 3.75rem)/.98 var(--display); text-transform: uppercase; }
+.byline { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.75rem; }
+.avatar { flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; display: grid; place-items: center; background: var(--pink); color: var(--bg); font: 700 1.2rem/1 var(--display); }
+.article .lede { font-size: 1.3125rem; line-height: 1.55; color: #F6F3FB; margin: 0 0 1.75rem; }
+.article figure { margin: 0 0 1.75rem; }
+.article figcaption { margin-top: .5rem; font-size: var(--fs-xs); color: var(--muted); }
+.article h2 { margin: 2.25rem 0 .75rem; font: 700 2rem/1.05 var(--display); text-transform: uppercase; }
+.article h2::after { content: ""; display: block; width: 3rem; height: 4px; margin-top: .5rem; border-radius: 2px; background: var(--lime); }
+.article p { margin: 0 0 1.1rem; color: #DCD7E8; }
+.article p a { color: var(--lime); text-decoration: underline; text-underline-offset: 3px; }
+blockquote { margin: 2rem 0; padding: 1.25rem 1.5rem; border-left: 4px solid var(--pink); background: var(--surface); border-radius: 0 var(--radius) var(--radius) 0; font: 600 1.6rem/1.15 var(--display); text-transform: uppercase; }
+.about { display: grid; grid-template-columns: auto 1fr; gap: 1rem 1.25rem; margin-top: 2.5rem; padding: 1.5rem; background: var(--surface); border-radius: var(--radius); }
+.about .avatar { width: 4rem; height: 4rem; font-size: 1.7rem; }
+.about h2 { margin: 0 0 .3rem; font: 700 .75rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.about h2::after { display: none; }
+.about h3 { margin: 0 0 .4rem; font: 700 1.5rem/1 var(--display); text-transform: uppercase; }
+.about p { margin: 0 0 .5rem; font-size: var(--fs-s); color: #DCD7E8; }
+.about a { color: var(--lime); font-weight: 600; font-size: var(--fs-s); }
+
+/* footer */
+.footer { margin-top: 4rem; border-top: 1px solid var(--line); background: #0C0B11; padding: 3rem 0 2rem; }
+.footer .cols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; }
+.footer p { color: var(--muted); margin: .75rem 0 0; font-size: var(--fs-s); }
+.footer h2 { margin: 0 0 .8rem; font: 700 .75rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.footer ul { list-style: none; margin: 0; padding: 0; }
+.footer li { margin-bottom: .45rem; }
+.footer .copy { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: var(--fs-xs); }
+
+/* phone */
+.phone { width: 390px; margin: 0 auto 3rem; border: 1px solid var(--line); border-radius: 28px; overflow: hidden; background: var(--bg); }
+.phone .m-head { display: flex; align-items: center; justify-content: space-between; padding: .85rem 1rem; border-bottom: 1px solid var(--line); }
+.phone .m-btns { display: flex; gap: .5rem; }
+.phone .m-body { padding: 1.25rem 1rem 1.5rem; }
+.phone .intro { padding: 0 0 1.25rem; }
+.phone .intro h1 { font-size: 2.1rem; }
+.phone .tile.big { min-height: 360px; }
+.phone .tile.big h2 { font-size: 1.75rem; }
+.phone .mini { display: grid; grid-template-columns: 112px 1fr; gap: .9rem; align-items: center; position: relative; margin-top: 1rem; }
+.phone .mini .plate { border-radius: 10px; }
+.phone .mini h3 { margin: .35rem 0 0; font: 700 1.1rem/1.05 var(--display); text-transform: uppercase; }
+.phone .mini h3 a::after { content: ""; position: absolute; inset: 0; }
+
+@media (max-width: 900px) {
+  .menu { display: none; }
+  .mosaic { grid-template-columns: 1fr 1fr; }
+  .row, .footer .cols { grid-template-columns: 1fr; }
+  .pagelink { flex-direction: column; align-items: flex-start; }
+  .phone { width: 100%; max-width: 390px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Перейти к содержимому</a>
+
+<div class="wrap"><div class="mock-label">Макет B · «Ночная смена» · шапка и главная</div></div>
+
+<header class="header">
+  <div class="wrap">
+    <a class="logo" href="#"><span class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span><span>musicworld<span class="dom">.ua</span></span></a>
+    <nav aria-label="Основное меню" style="flex:1">
+      <ul class="menu">
+        <li><a href="#" aria-current="page">Индустрия</a></li>
+        <li><a href="#">Музыканту</a></li>
+        <li><a href="#">Продакшн</a></li>
+        <li><a href="#">Сцена</a></li>
+        <li><a href="#">Культура</a></li>
+        <li><a href="#">О проекте</a></li>
+      </ul>
+    </nav>
+    <button class="icon-btn" type="button" aria-label="Открыть поиск" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+  </div>
+</header>
+
+<main id="content" class="wrap">
+  <div class="intro">
+    <h1><span class="site">musicworld.ua</span> <span class="tag">медиа о музыкальной индустрии и музыке</span></h1>
+  </div>
+
+  <div class="mosaic">
+    <article class="tile big">
+      <div class="plate q1"></div>
+      <div class="body">
+        <a class="chip" href="#">Индустрия</a>
+        <h2><a href="#">Как на самом деле считаются выплаты стримингов</a></h2>
+        <p>Pro-rata и user-centric без мифов: почему миллион прослушиваний у двух артистов приносит разные деньги.</p>
+        <div class="meta"><a href="#">Мирон Белецкий</a><span class="dot">·</span>12 декабря 2026</div>
+      </div>
+    </article>
+    <article class="tile"><div class="plate q2"></div><div class="body"><a class="chip pink" href="#">Музыканту</a><h3><a href="#">Чек-лист релиза сингла за шесть недель</a></h3><div class="meta">10 декабря</div></div></article>
+    <article class="tile"><div class="plate q3"></div><div class="body"><a class="chip violet" href="#">Продакшн</a><h3><a href="#">Домашняя студия: что купить сначала</a></h3><div class="meta">9 декабря</div></div></article>
+    <article class="tile"><div class="plate q4"></div><div class="body"><a class="chip" href="#">Сцена</a><h3><a href="#">Кто за что платит на клубном концерте</a></h3><div class="meta">8 декабря</div></div></article>
+    <article class="tile"><div class="plate q5"></div><div class="body"><a class="chip pink" href="#">Культура</a><h3><a href="#">Алгоритмы рекомендаций и наши вкусы</a></h3><div class="meta">6 декабря</div></div></article>
+  </div>
+
+  <svg class="wave" viewBox="0 0 1200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 Q 25 2 50 18 T 100 18 T 150 18 T 200 18 T 250 18 T 300 18 T 350 18 T 400 18 T 450 18 T 500 18 T 550 18 T 600 18 T 650 18 T 700 18 T 750 18 T 800 18 T 850 18 T 900 18 T 950 18 T 1000 18 T 1050 18 T 1100 18 T 1150 18 T 1200 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+
+  <section aria-labelledby="s2">
+    <div class="section-head">
+      <span class="chip pink">02</span><h2 id="s2">Музыканту</h2>
+      <p>Релиз, продвижение, карьера</p>
+      <a class="all" href="#">Все →</a>
+    </div>
+    <div class="row">
+      <article class="tile"><div class="plate q6"></div><div class="body"><a class="chip pink" href="#">Музыканту</a><h3><a href="#">Питчинг в плейлисты: что писать редакторам и чего не делать</a></h3><div class="meta"><a href="#">Глеб Савчишин</a><span class="dot">·</span>3 декабря</div></div></article>
+      <article class="tile"><div class="plate q2"></div><div class="body"><a class="chip pink" href="#">Музыканту</a><h3><a href="#">Пресс-кит музыканта: из чего он состоит</a></h3><div class="meta"><a href="#">Таисия Ровенская</a><span class="dot">·</span>26 ноября</div></div></article>
+      <article class="tile"><div class="plate q4"></div><div class="body"><a class="chip pink" href="#">Музыканту</a><h3><a href="#">Как собрать первую аудиторию без бюджета на рекламу</a></h3><div class="meta"><a href="#">Глеб Савчишин</a><span class="dot">·</span>19 ноября</div></div></article>
+    </div>
+  </section>
+
+  <div class="pagelink">
+    <p>Кто пишет для musicworld.ua и как мы готовим материалы</p>
+    <a href="#">О проекте →</a>
+  </div>
+
+  <svg class="wave" viewBox="0 0 1200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 Q 25 2 50 18 T 100 18 T 150 18 T 200 18 T 250 18 T 300 18 T 350 18 T 400 18 T 450 18 T 500 18 T 550 18 T 600 18 T 650 18 T 700 18 T 750 18 T 800 18 T 850 18 T 900 18 T 950 18 T 1000 18 T 1050 18 T 1100 18 T 1150 18 T 1200 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+
+  <section aria-labelledby="s4">
+    <div class="section-head">
+      <span class="chip">04</span><h2 id="s4">Сцена</h2>
+      <p>Концерты, туры, фестивали</p>
+      <a class="all" href="#">Все →</a>
+    </div>
+    <div class="row">
+      <article class="tile"><div class="plate q4"></div><div class="body"><a class="chip" href="#">Сцена</a><h3><a href="#">Кто за что платит на клубном концерте</a></h3><div class="meta"><a href="#">Арсений Лозинский</a><span class="dot">·</span>8 декабря</div></div></article>
+      <article class="tile"><div class="plate q1"></div><div class="body"><a class="chip" href="#">Сцена</a><h3><a href="#">Райдер начинающей группы: технический и бытовой</a></h3><div class="meta"><a href="#">Злата Гордиенко</a><span class="dot">·</span>1 декабря</div></div></article>
+      <article class="tile"><div class="plate q3"></div><div class="body"><a class="chip" href="#">Сцена</a><h3><a href="#">Как попасть в лайнап небольшого фестиваля</a></h3><div class="meta"><a href="#">Арсений Лозинский</a><span class="dot">·</span>24 ноября</div></div></article>
+    </div>
+  </section>
+</main>
+
+<div class="wrap"><div class="mock-label">Фрагмент статьи</div></div>
+
+<div class="wrap">
+  <article class="article">
+    <a class="chip pink" href="#">Музыканту</a>
+    <h1>Чек-лист релиза сингла: что делать за шесть недель до выхода</h1>
+    <div class="byline"><span class="avatar" aria-hidden="true">Т</span><div class="meta">Автор: <a href="#">Таисия Ровенская</a><span class="dot">·</span>10 декабря 2026<span class="dot">·</span>6 мин</div></div>
+    <p class="lede">Сингл, выпущенный «в пятницу, как получится», почти всегда теряется. Шесть недель — разумный срок, чтобы трек успел попасть к редакторам плейлистов, медиа и собственным слушателям.</p>
+    <figure><div class="plate q6"></div><figcaption>Расписание релиза на стене домашней студии</figcaption></figure>
+    <h2>Шесть недель: загрузить и забыть не получится</h2>
+    <p>Дистрибьюторы просят файл заранее не из вредности: магазинам нужно время на модерацию, а редакторам — на прослушивание. О том, как писать им, — в материале о <a href="#">питчинге в плейлисты</a>.</p>
+    <blockquote>Дата релиза — это не день загрузки, а день, к которому всё уже готово.</blockquote>
+    <p>За четыре недели до выхода стоит собрать <a href="#">пресс-кит</a>: короткую биографию, фото, обложку и ссылку на закрытое прослушивание.</p>
+    <aside class="about" aria-labelledby="about-h">
+      <span class="avatar" aria-hidden="true">Т</span>
+      <div><h2 id="about-h">Об авторе</h2><h3>Таисия Ровенская</h3><p>Пишет о релизах и продвижении независимых музыкантов, ведёт рубрику «Музыканту».</p><a href="#">Все материалы автора →</a></div>
+    </aside>
+  </article>
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="logo" href="#"><span class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span><span>musicworld<span class="dom">.ua</span></span></a><p>Медиа о музыкальной индустрии и музыке</p></div>
+      <div><h2>Проект</h2><ul><li><a href="#">О проекте</a></li><li><a href="#">Контакты</a></li><li><a href="#">Политика конфиденциальности</a></li></ul></div>
+      <div><h2>Мы на связи</h2><ul><li><a href="#">Telegram</a></li><li><a href="#">YouTube</a></li></ul></div>
+    </div>
+    <p class="copy">© 2026 musicworld.ua</p>
+  </div>
+</footer>
+
+<div class="wrap"><div class="mock-label">Мобильный вид · 390 px</div></div>
+
+<div class="phone">
+  <div class="m-head">
+    <a class="logo" href="#"><span class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span><span>musicworld<span class="dom">.ua</span></span></a>
+    <div class="m-btns">
+      <button class="icon-btn" type="button" aria-label="Открыть поиск"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+      <button class="icon-btn" type="button" aria-label="Открыть меню"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <div class="m-body">
+    <div class="intro"><h1><span class="site">musicworld.ua</span> <span class="tag">медиа о музыкальной индустрии и музыке</span></h1></div>
+    <article class="tile big"><div class="plate q1"></div><div class="body"><a class="chip" href="#">Индустрия</a><h2><a href="#">Как на самом деле считаются выплаты стримингов</a></h2><div class="meta"><a href="#">Мирон Белецкий</a><span class="dot">·</span>12 декабря</div></div></article>
+    <article class="mini"><div class="plate q2"></div><div><a class="chip pink" href="#">Музыканту</a><h3><a href="#">Чек-лист релиза сингла за шесть недель</a></h3></div></article>
+    <article class="mini"><div class="plate q3"></div><div><a class="chip violet" href="#">Продакшн</a><h3><a href="#">Домашняя студия: что купить сначала</a></h3></div></article>
+  </div>
+</div>
+</body>
+</html>
