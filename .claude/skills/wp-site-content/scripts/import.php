@@ -23,7 +23,12 @@
  *    (seo_title или title, если «заголовок — сайт» длиннее 60) — в поле rank_math_title записи.
  *    Уже заполненное rank_math_title (например, из админки) перезаписывается только с аргументом update;
  *    в конце сбрасывает кэш карт сайта Rank Math;
- *  - меню из site.json и назначение на области; описание сайта; иконку сайта из images/_site-icon.png.
+ *  - меню из site.json и назначение на области; описание сайта; иконку сайта из images/_site-icon.png;
+ *  - site.json → default_category {slug, name} — переименовать стандартную рубрику, пока она «Uncategorized»;
+ *  - site.json → comments (true|false) — default_comment_status и default_ping_status для новых записей;
+ *  - site.json → privacy_page (slug страницы) — в «Настройки → Конфиденциальность» (wp_page_for_privacy_policy);
+ *  - если активен Rank Math и у него не задана картинка превью по умолчанию — ставит иконку сайта
+ *    (иначе у главной, рубрик и авторов нет og:image).
  */
 
 require_once ABSPATH . 'wp-admin/includes/media.php';
@@ -185,6 +190,23 @@ if ( is_readable( $cat_file ) ) {
 			$cat_ids[ $c['slug'] ] = (int) $res['term_id'];
 			WP_CLI::log( "рубрика создана: {$c['slug']}" );
 		}
+	}
+}
+
+// 1a. Стандартная рубрика: ядро создаёт её английской («Uncategorized»), на сайте она видна в адресах и архивах.
+$default_cat = (array) ( $manifest['default_category'] ?? array() );
+if ( ! empty( $default_cat['name'] ) ) {
+	$term = get_term( (int) get_option( 'default_category' ), 'category' );
+	if ( $term instanceof WP_Term && 'uncategorized' === $term->slug ) {
+		wp_update_term(
+			$term->term_id,
+			'category',
+			array(
+				'name' => $default_cat['name'],
+				'slug' => $default_cat['slug'] ?? sanitize_title( $default_cat['name'] ),
+			)
+		);
+		WP_CLI::log( "стандартная рубрика: {$default_cat['name']}" );
 	}
 }
 
@@ -462,6 +484,41 @@ if ( is_readable( $icon ) ) {
 			update_option( 'site_icon', $att );
 			WP_CLI::log( "иконка сайта: #{$att}" );
 		}
+	}
+}
+
+// 7. Комментарии по умолчанию: импорт закрывает их у своих записей, а это — для записей из админки.
+if ( isset( $manifest['comments'] ) ) {
+	$status = $manifest['comments'] ? 'open' : 'closed';
+	foreach ( array( 'default_comment_status', 'default_ping_status' ) as $opt ) {
+		if ( get_option( $opt ) !== $status ) {
+			update_option( $opt, $status );
+			WP_CLI::log( "$opt: $status" );
+		}
+	}
+}
+
+// 8. Страница политики конфиденциальности. В новом сайте там стоит id стандартного черновика privacy-policy.
+if ( ! empty( $manifest['privacy_page'] ) ) {
+	$privacy_id = $ids[ $manifest['privacy_page'] ] ?? gdi_find( $manifest['privacy_page'], 'page' );
+	if ( ! $privacy_id || 'publish' !== get_post_status( $privacy_id ) ) {
+		WP_CLI::warning( "site.json → privacy_page: нет опубликованной страницы {$manifest['privacy_page']}" );
+	} elseif ( (int) get_option( 'wp_page_for_privacy_policy' ) !== (int) $privacy_id ) {
+		update_option( 'wp_page_for_privacy_policy', (int) $privacy_id );
+		WP_CLI::log( "политика конфиденциальности: #{$privacy_id}" );
+	}
+}
+
+// 9. Rank Math: без картинки по умолчанию у главной, рубрик и авторов нет og:image. Заданную человеком не трогаем.
+if ( $rank_math ) {
+	$titles  = (array) get_option( 'rank-math-options-titles', array() );
+	$icon_id = (int) get_option( 'site_icon' );
+	$src     = $icon_id ? wp_get_attachment_image_src( $icon_id, 'full' ) : false;
+	if ( empty( $titles['open_graph_image'] ) && $src ) {
+		$titles['open_graph_image']    = $src[0];
+		$titles['open_graph_image_id'] = $icon_id;
+		update_option( 'rank-math-options-titles', $titles );
+		WP_CLI::log( 'Rank Math: картинка превью по умолчанию — иконка сайта' );
 	}
 }
 

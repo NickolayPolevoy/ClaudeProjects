@@ -81,7 +81,9 @@
 
 До массовой генерации, после макета (или вместо него, если макета нет):
 1. 2 промпта в `sites/<сайт>/design/probe/images/src/<probe-1|probe-2>.prompt.txt` — формат промпта строго по
-   разделу «Провайдер cursor» скилла wp-site-images; сцены — по двум типичным будущим статьям.
+   разделу «Провайдер cursor» скилла wp-site-images; сцены — по двум конкретным статьям из плана контента
+   (Article и Alt — как у них). Утверждённая проба копируется в `images/src/<slug статьи>.cursor.png` и идёт
+   в эту статью: массово генерировать на две картинки меньше (musicworldua).
 2. Фраза для Cursor из того же раздела, `<папка сайта>` = `sites/<сайт>/design/probe`. Ждать «готово».
 3. `python -X utf8 .claude/skills/wp-site-images/scripts/fit_cursor.py sites/<сайт>/design/probe` →
    `design/probe/images/probe-*.jpg`; вставить в макет или показать контакт-листом.
@@ -112,3 +114,5 @@
 - `timezone` ставит в WordPress импорт `wp-site-content`; у старых сайтов поля может не быть — тогда пояс не трогается.
 - `design.method`: `scratch` | `reference`; `reference` и `mockup` — только если были.
 - `images` — формат скилла `wp-site-images`, не менять (на полях style, palette, light, avoid держится промпт cursor).
+- Рядом, не из анкеты, а из карты темы: `comments` (true|false), `default_category` ({slug, name}),
+  `privacy_page` (slug) — их применяет импорт `wp-site-content`.

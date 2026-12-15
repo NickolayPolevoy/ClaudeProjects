@@ -7,7 +7,7 @@ Gamedev UA — исходники сайта
   Тема в Local:  E:\LocalWP_SitesTemp\gamedevua\app\public\wp-content\themes\gamedevua
                  — junction на sites\gamedevua\theme этого репозитория (одна копия файлов).
                  Перед удалением сайта в Local: cmd /c rmdir <путь к junction>.
-  Slug темы:     gamedevua  (Theme Name: Gamedev UA, Version 1.0.5, text domain gamedevua)
+  Slug темы:     gamedevua  (Theme Name: Gamedev UA, Version 1.0.6, text domain gamedevua)
   Язык сайта:    русский (lang="ru-RU" задаёт тема; локаль админки не меняли).
 
 Что лежит здесь
@@ -80,3 +80,6 @@ Gamedev UA — исходники сайта
               архив пользователя без записей (администратор) — 404 для гостей.
   2026-12-14  1.0.4 — SEO Low: 301 с заглавных букв, закрыт перебор логинов, чистка <head>. llms.txt не делали
               (Google его не использует, а файл в корне сайта Local нарушил бы правила репозитория).
+  2026-12-15  1.0.6 — после сборки musicworldua: Rank Math больше не ставит на главной rel="next" на /page/2/ (404),
+              og:locale берётся из языка сайта; картинка превью по умолчанию в Rank Math — иконка сайта (импорт),
+              теперь og:image есть у главной, рубрик и авторов. check_site.py: 34 адреса, 0 замечаний.

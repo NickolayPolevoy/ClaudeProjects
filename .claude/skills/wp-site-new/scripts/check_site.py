@@ -1,0 +1,161 @@
+"""Проверка SEO и гигиены собранного сайта: обход всех URL из карты сайта (brief.md → «Готово», пункт SEO).
+
+Запуск: python -X utf8 check_site.py <адрес сайта> [--sitemap /sitemap_index.xml] [--admin <логин>] [--lang ru-RU]
+
+Карта сайта по умолчанию: /sitemap_index.xml (Rank Math), если он отвечает 200, иначе /wp-sitemap.xml (ядро).
+По каждой странице: код 200, один JSON-LD и он разбирается, og:title и og:image, один canonical, meta description
+(разные у разных страниц), заголовок вкладки ≤ 60, один H1, нет PHP Warning/Notice, generator и эмодзи.
+Затем: внутренние ссылки без 404, /page/2/ и /?author=1 — 404, архив года — noindex (ядро) или 301 (Rank Math),
+адрес записи заглавными — 301, /wp-json/wp/v2/users и /author/<админ>/ — 404, админа нет в карте, lang и og:locale.
+Код выхода 1, если есть замечания. Запросы без редиректов, браузер не нужен (на «настоящем» домене через hosts
+браузеры дают ERR_BLOCKED_BY_CLIENT, urllib — нет).
+"""
+import argparse
+import datetime
+import html
+import json
+import re
+import sys
+import urllib.error
+import urllib.request
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+OPENER = urllib.request.build_opener(NoRedirect)
+
+
+def get(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "check-site"})
+    for attempt in range(2):  # сразу после импорта сайт может разово не ответить
+        try:
+            r = OPENER.open(req, timeout=30)
+            return r.status, r.read().decode("utf-8", "replace"), dict(r.headers)
+        except urllib.error.HTTPError as e:
+            return e.code, e.read().decode("utf-8", "replace"), dict(e.headers)
+        except OSError:
+            if attempt:
+                raise
+    return 0, "", {}
+
+
+def locs(url):
+    _, body, _ = get(url)
+    return re.findall(r"<loc>(.*?)</loc>", body)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("base")
+    ap.add_argument("--sitemap")
+    ap.add_argument("--admin", help="логин администратора: его архив гостю должен быть 404")
+    ap.add_argument("--lang", help="ожидаемый lang (site.json → locale), например ru-RU")
+    a = ap.parse_args()
+    base = a.base.rstrip("/")
+
+    sitemap = a.sitemap
+    if not sitemap:
+        sitemap = "/sitemap_index.xml" if get(base + "/sitemap_index.xml")[0] == 200 else "/wp-sitemap.xml"
+    urls = []
+    for sm in locs(base + sitemap):
+        urls += locs(sm) if sm.endswith(".xml") else [sm]
+    urls = list(dict.fromkeys(urls))  # Rank Math может перечислить главную дважды
+    print(f"карта сайта {sitemap}: {len(urls)} адресов")
+    if not urls:
+        print("ЗАМЕЧАНИЕ: карта пустая (после включения/выключения SEO-плагина — wpx … rewrite flush)")
+
+    problems, descs, links = [], {}, set()
+    for u in urls:
+        st, b, _ = get(u)
+        errs = []
+        title = re.search(r"<title>(.*?)</title>", b, re.S)
+        title = html.unescape(title.group(1).strip()) if title else ""
+        ld = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', b, re.S)
+        desc = re.search(r'<meta name="description" content="([^"]*)"', b)
+        if st != 200:
+            errs.append(f"код {st}")
+        if len(ld) != 1:
+            errs.append(f"JSON-LD x{len(ld)}")
+        else:
+            try:
+                json.loads(ld[0])
+            except ValueError:
+                errs.append("JSON-LD не разбирается")
+        canon = len(re.findall(r'<link rel=["\']canonical["\']', b))
+        if canon != 1:
+            errs.append(f"canonical x{canon}")
+        if not desc:
+            errs.append("нет description")
+        else:
+            descs.setdefault(desc.group(1), []).append(u)
+        if 'og:title' not in b or 'og:image' not in b:
+            errs.append("нет og:title/og:image")
+        if len(title) > 60:
+            errs.append(f"вкладка {len(title)} зн.: {title}")
+        h1 = len(re.findall(r"<h1[\s>]", b))
+        if h1 != 1:
+            errs.append(f"H1 x{h1}")
+        if re.search(r"(Warning|Notice|Deprecated|Fatal error)</b>:", b):
+            errs.append("PHP Warning/Notice")
+        if 'name="generator"' in b:
+            errs.append("generator")
+        if "wp-emoji" in b:
+            errs.append("эмодзи")
+        links.update(re.findall(r'href="(' + re.escape(base) + r'/[^"#?]*)"', b))
+        if errs:
+            problems.append(f"{u}: {', '.join(errs)}")
+    for d, us in descs.items():
+        if len(us) > 1:
+            problems.append(f"одинаковый description: {', '.join(us)}")
+
+    bad = []
+    for link in sorted(links):
+        if "/wp-content/" in link or "/wp-json/" in link or link.endswith(".xml"):
+            continue
+        st = get(link)[0]
+        if st not in (200, 301):
+            bad.append(f"{st} {link}")
+    print(f"внутренних ссылок: {len(links)}, битых: {len(bad)}")
+    problems += [f"битая ссылка: {x}" for x in bad]
+
+    year = datetime.date.today().year
+    first_post = next((u for u in urls if re.match(re.escape(base) + r"/[a-z0-9-]+/$", u) and "/category/" not in u), None)
+    checks = [("/page/2/", {404}), ("/?author=1", {404}), ("/wp-json/wp/v2/users", {404})]
+    if first_post:
+        checks.append((first_post[len(base):].upper(), {301}))
+    if a.admin:
+        checks.append((f"/author/{a.admin}/", {404}))
+        if any(f"/author/{a.admin}/" in u for u in urls):
+            problems.append("администратор в карте сайта")
+    for path, want in checks:
+        st = get(base + path)[0]
+        print(f"{path}: {st}")
+        if st not in want:
+            problems.append(f"{path}: {st}, ожидалось {sorted(want)}")
+    st, b, h = get(f"{base}/{year}/")
+    robots = re.search(r"<meta name=['\"]robots['\"] content=['\"]([^'\"]*)", b)
+    print(f"/{year}/: {st} {h.get('Location', '')} {robots.group(1) if robots else ''}")
+    if st == 200 and not (robots and "noindex" in robots.group(1)):
+        problems.append(f"/{year}/ индексируется")
+
+    _, b, _ = get(base + "/")
+    lang = re.search(r'<html[^>]*\blang="([^"]+)"', b)
+    og_locale = re.search(r'og:locale" content="([^"]+)"', b)
+    lang, og_locale = (lang.group(1) if lang else None), (og_locale.group(1) if og_locale else None)
+    print(f"lang: {lang}, og:locale: {og_locale}")
+    if a.lang and (lang != a.lang or og_locale != a.lang.replace("-", "_")):
+        problems.append(f"lang/og:locale не {a.lang}")
+    if re.search(r'rel=["\']next["\'][^>]*/page/2/|/page/2/["\'][^>]*rel=["\']next', b):
+        problems.append('на главной rel="next" на /page/2/ (это 404)')
+
+    for p in problems:
+        print("ЗАМЕЧАНИЕ:", p)
+    print("замечаний:", len(problems))
+    sys.exit(1 if problems else 0)
+
+
+if __name__ == "__main__":
+    main()

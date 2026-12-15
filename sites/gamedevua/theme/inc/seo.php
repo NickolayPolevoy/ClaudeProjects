@@ -407,3 +407,18 @@ function gamedevua_short_title_parts( array $parts ): array {
 	return $parts;
 }
 add_filter( 'document_title_parts', 'gamedevua_short_title_parts', 20 );
+
+/*
+ * Поправки для Rank Math (тема ему уступает, но эти две вещи плагин берёт не оттуда):
+ * - og:locale он строит из локали админки, а не из языка сайта;
+ * - на главной из секций он ставит rel="next" на /page/2/, а этот адрес — 404.
+ */
+function gamedevua_rank_math_og_locale(): string {
+	return str_replace( '-', '_', (string) apply_filters( 'gamedevua_html_lang', 'ru-RU' ) );
+}
+add_filter( 'rank_math/opengraph/facebook/og_locale', 'gamedevua_rank_math_og_locale' );
+
+function gamedevua_rank_math_no_adjacent_on_front( $disable ) {
+	return ( is_front_page() && is_home() ) ? true : $disable;
+}
+add_filter( 'rank_math/frontend/disable_adjacent_rel_links', 'gamedevua_rank_math_no_adjacent_on_front' );
