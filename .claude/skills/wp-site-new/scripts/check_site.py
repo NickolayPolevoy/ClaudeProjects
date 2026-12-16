@@ -63,7 +63,8 @@ def main():
     home_body = get(base + "/")[1]
     if "rank-math" not in home_body or get(base + sitemap)[0] != 200:
         print("ЗАМЕЧАНИЕ: Rank Math не активен (нет его разметки на главной или /sitemap_index.xml). Поставить: "
-              "wpx.ps1 -Site <сайт> plugin install seo-by-rank-math --activate, rewrite flush, импорт wp-site-content.")
+              "wpx.ps1 -Site <сайт> plugin install seo-by-rank-math --activate, rewrite flush, импорт wp-site-content. "
+              "Плагин уже активен — wpx.ps1 -Site <сайт> option update rank_math_registration_skip 1, rewrite flush.")
         sys.exit(1)
     urls = []
     for sm in locs(base + sitemap):

@@ -60,7 +60,7 @@ $rm_defaults = array(
 	'sitemap' => array( 'exclude_roles' => array( 'contributor', 'subscriber', 'administrator' ) ), // логин админа не в карте
 );
 if ( ! $rank_math ) {
-	WP_CLI::warning( 'Rank Math не активен: SEO-настройки и заголовки вкладок не перенесены. Поставить: wpx.ps1 -Site <сайт> plugin install seo-by-rank-math --activate, затем rewrite flush и повторить импорт.' );
+	WP_CLI::warning( 'Rank Math не активен: SEO-настройки и заголовки вкладок не перенесены. Поставить: wpx.ps1 -Site <сайт> plugin install seo-by-rank-math --activate, option update rank_math_registration_skip 1, rewrite flush и повторить импорт.' );
 }
 
 function gdi_parse( $file ) {

@@ -1,0 +1,62 @@
+{
+  "site": "sonnet-numbers",
+  "local_path": "E:\\LocalWP_SitesTemp\\sonnet-numbers",
+  "domain": "sonnet-numbers.ru",
+  "theme": "sonnet-numbers",
+  "title": "Sonnet Numbers",
+  "language": "ru",
+  "region": "RU",
+  "locale": "ru-RU",
+  "timezone": "Europe/Moscow",
+  "admin_language": true,
+  "content": "starter",
+  "home": "feed",
+  "comments": false,
+  "default_category": {
+    "slug": "notes",
+    "name": "Заметки"
+  },
+  "privacy_page": "privacy-policy",
+  "design": {
+    "method": "scratch",
+    "site_type": "забавное медиа о числах и математике, лента из трёх рубрик; визуал «тетрадь в клетку»"
+  },
+  "tagline": "Забавное медиа о числах и математике",
+  "home_description": "Забавные истории о числах: откуда взялись суеверия про 13 и 7, как растут странные последовательности и почему парадоксы обманывают интуицию.",
+  "rank_math": {
+    "titles": {
+      "404_title": "Страница не найдена %sep% %sitename%",
+      "search_title": "Поиск: %search_query% %page% %sep% %sitename%"
+    }
+  },
+  "palette": {
+    "paper": "#FBF7EC",
+    "grid": "#E9E2CE",
+    "ink": "#1C1B3A",
+    "cobalt": "#2F3FBF",
+    "red": "#C23B1A",
+    "yellow": "#F4B82E",
+    "green": "#1F6F5A"
+  },
+  "menus": {
+    "primary": {
+      "name": "Шапка",
+      "items": ["cat:mystic", "cat:sequences", "cat:puzzles", "page:about"]
+    },
+    "footer": {
+      "name": "Подвал",
+      "items": ["page:about", "page:contact", "page:privacy-policy"]
+    },
+    "home_sections": {
+      "name": "Секции главной",
+      "items": ["cat:mystic", "cat:sequences", "cat:puzzles", "page:about"]
+    }
+  },
+  "images": {
+    "provider": "svg",
+    "style": "плоская иллюстрация на тетрадной бумаге в клетку: крупный предмет или число с толстым чернильным контуром и смещённой тенью, чуть неровные формы, маленькие рукописные штрихи и пометки красным маркером, без сцен с людьми",
+    "palette": ["#FBF7EC", "#E9E2CE", "#1C1B3A", "#2F3FBF", "#C23B1A", "#F4B82E", "#1F6F5A"],
+    "light": "плоский свет, тень смещена вправо вниз",
+    "avoid": "логотипы, бренды, узнаваемые люди, длинные надписи, мистические знаки религий"
+  }
+}

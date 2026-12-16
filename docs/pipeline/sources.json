@@ -1,10 +1,10 @@
 {
   "stamped": "2026-12-16",
-  "commit": "8132a7a",
-  "fingerprint": "dfcbf0fc",
+  "commit": "9460367",
+  "fingerprint": "702bd10e",
   "sources": {
     ".claude/skills/wp-site-content/scripts/check_content.py": "777501b07c6be129",
-    ".claude/skills/wp-site-content/scripts/import.php": "f4ff5a4212bbcd91",
+    ".claude/skills/wp-site-content/scripts/import.php": "f186a43e09365111",
     ".claude/skills/wp-site-content/scripts/wpx.ps1": "2174b4fa50a79d46",
     ".claude/skills/wp-site-content/SKILL.md": "20787d3663bdb028",
     ".claude/skills/wp-site-images/scripts/contact_sheet.py": "005a65f846dc42f1",
@@ -13,18 +13,19 @@
     ".claude/skills/wp-site-images/scripts/make_icon_pixel.py": "9b9b7dc87266070b",
     ".claude/skills/wp-site-images/scripts/render_svg.py": "749a5f6da8b5f616",
     ".claude/skills/wp-site-images/SKILL.md": "1b3e58ed67fa30ef",
-    ".claude/skills/wp-site-new/reference/brief.md": "fec4830ec2eb1c2c",
+    ".claude/skills/wp-site-new/reference/brief.md": "5d2ab777841d0e29",
     ".claude/skills/wp-site-new/reference/intake.md": "fd7bf1145150b9c4",
-    ".claude/skills/wp-site-new/reference/lessons.md": "836290f2710e5e3b",
-    ".claude/skills/wp-site-new/scripts/check_site.py": "d073a73b30addbae",
+    ".claude/skills/wp-site-new/reference/lessons.md": "99c6658a20a6dd18",
+    ".claude/skills/wp-site-new/scripts/check_site.py": "66fe8e7a9cc7a3ef",
     ".claude/skills/wp-site-new/scripts/demo_posts.php": "1c927c967432c79b",
     ".claude/skills/wp-site-new/scripts/shot_html.py": "6970da1c5d11fb45",
-    ".claude/skills/wp-site-new/SKILL.md": "9f7777c8e97db266",
+    ".claude/skills/wp-site-new/scripts/snapshot.py": "80913629d8732dd4",
+    ".claude/skills/wp-site-new/SKILL.md": "13462864a5101ab6",
     "CLAUDE.md": "1ccb947ca5ee5e1d",
-    "docs/FAQ.md": "da238fa67194fcad"
+    "docs/FAQ.md": "c104d63013e46cb1"
   },
   "diagrams": {
     "pipeline-simple.html": "8ed256303a674d9d",
-    "pipeline-detailed.html": "47ddd0392a8e9693"
+    "pipeline-detailed.html": "303711e9a6809876"
   }
 }

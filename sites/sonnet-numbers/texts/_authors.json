@@ -1,0 +1,26 @@
+[
+  {
+    "login": "alisa-verbina",
+    "display_name": "Алиса Вербина",
+    "first_name": "Алиса",
+    "last_name": "Вербина",
+    "description": "Алиса Вербина собирает истории о числах: кто и почему решил, что одно приносит удачу, а другое лучше обойти.",
+    "categories": ["mystic", "sequences"]
+  },
+  {
+    "login": "gleb-osokin",
+    "display_name": "Глеб Осокин",
+    "first_name": "Глеб",
+    "last_name": "Осокин",
+    "description": "Глеб Осокин пишет о последовательностях и задачах, которые выглядят детскими, пока не начнёшь их решать.",
+    "categories": ["sequences", "puzzles"]
+  },
+  {
+    "login": "rita-kalinkina",
+    "display_name": "Рита Калинкина",
+    "first_name": "Рита",
+    "last_name": "Калинкина",
+    "description": "Рита Калинкина любит числовые фокусы и совпадения и объясняет, где в них спрятана обычная арифметика.",
+    "categories": ["puzzles", "mystic"]
+  }
+]

@@ -31,9 +31,12 @@ description: Сборка нового несложного сайта на Word
 В Plan mode (только чтение):
 
 1. **Разведка.** Сайт есть в Local (`app\.envrc`, `app\public\wp-config.php`)? Есть ли
-   `themes\<slug>` (NEW + папка есть → стоп)? Что в базе: `wpx.ps1 -Site <сайт> post list ...`, `theme list`,
+   `themes\<slug>` (NEW + папка есть → стоп)? Что в базе:
+   `wpx.ps1 -Site <сайт> post list '--post_type=post,page' '--post_status=any' '--fields=ID,post_type,post_status,post_name'`
+   (кавычки обязательны: без них PowerShell рвёт `post,page`, и список приходит пустым), `theme list`,
    `option get blogname`, `plugin list` (Rank Math стоит? Нет — в карте темы строка «поставить Rank Math»: в Plan
-   mode ставить нельзя, brief.md → «Стек»). Свободен ли `sites/<сайт>/` в репозитории.
+   mode ставить нельзя, brief.md → «Стек»; стоит — `option get rank_math_registration_skip`). Свободен ли
+   `sites/<сайт>/` в репозитории.
 2. **Анкета** — `reference/intake.md`, два раунда AskUserQuestion.
 3. **Референс** (если выбран) — изучить во встроенном браузере по intake.md → «Референс»; в карте темы списки
    «берём / не берём».
@@ -48,7 +51,9 @@ description: Сборка нового несложного сайта на Word
 После принятия плана:
 
 5. **Rank Math**, если его не было: `wpx.ps1 -Site <сайт> plugin install seo-by-rank-math --activate`, затем
-   `wpx.ps1 -Site <сайт> rewrite flush` (brief.md → «Стек»).
+   `wpx.ps1 -Site <сайт> option update rank_math_registration_skip 1` и `wpx.ps1 -Site <сайт> rewrite flush`
+   (brief.md → «Стек»). Плагин стоял, а опции `rank_math_registration_skip` нет (шаг подключения аккаунта никто не
+   проходил) — поставить её тоже: без неё Rank Math на сайте ничего не выводит.
    **`sites/<сайт>/site.json`** — паспорт (пример: `sites/gamedevua/site.json`): local_path, domain, theme,
    title, language, region, locale, timezone, admin_language, content, design (ответы анкеты — intake.md →
    «Запись в site.json»), tagline («название — слоган» ≤ 60 знаков), home_description (120–160 знаков, описание главной для поисковиков),
@@ -87,6 +92,13 @@ description: Сборка нового несложного сайта на Word
    Язык админки — только если в анкете «да»: `wpx.ps1 -Site <сайт> language core install <locale_wp> --activate`.
 10. **Проверка** (brief.md → «Готово, когда всё ниже правда»): браузер — главная, запись (у пустого сайта — пустая
    рубрика), страница, рубрика, автор, поиск с результатом и без, 404; ширина 375 и 1280; Tab/skip-link, меню и поиск, Escape; консоль.
+   Шапку посмотреть ещё на 960: меню и кнопки не должны разъезжаться на две строки.
+   Браузер не грузит стили и картинки домена (`ERR_BLOCKED_BY_CLIENT`) — смотреть локальную копию:
+   `python -X utf8 .claude/skills/wp-site-new/scripts/snapshot.py <адрес> <scratchpad>/snap / /<slug записи>/ /about/ /category/<slug>/ "/?s=слово" "/?s=qwertyzz" /no-such-page/`
+   (из PowerShell: Git Bash переписывает `/` в путь Windows, там нужен `MSYS_NO_PATHCONV=1`),
+   затем фоном `python -m http.server 8765 --bind 127.0.0.1 --directory <scratchpad>/snap`, открыть
+   `http://127.0.0.1:8765/` (вёрстка, меню, Tab, Escape, консоль; `screenshot.png` headless Edge — оттуда же).
+   После правок CSS или шаблонов запустить snapshot.py заново; сервер в конце остановить.
    Пустой сайт — ещё и «как со статьями»: `wpx.ps1 -Site <сайт> eval-file <абс. путь>/scripts/demo_posts.php create`
    (демо-записи по рубрикам главной), посмотреть главную, запись, рубрику на 375 и 1280, затем обязательно
    `… demo_posts.php delete` — до check_site.py.

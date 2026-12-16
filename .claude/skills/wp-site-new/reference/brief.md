@@ -92,9 +92,12 @@ provse-news не открывать как референс. Не перенос
 - Сборки нет. Не добавлять React, Vue, Next.js, Tailwind, npm, webpack, Sass, page builder.
 - Редактор блоков для тела записей и страниц включён. Тема рисует каркас, тело — `the_content()`.
 - **Rank Math** (`seo-by-rank-math`) стоит на каждом сайте — раздел «SEO» ниже. Нет его на разведке — Claude ставит
-  сам после принятия плана: `wpx.ps1 -Site <сайт> plugin install seo-by-rank-math --activate`, затем `rewrite flush`
+  сам после принятия плана: `wpx.ps1 -Site <сайт> plugin install seo-by-rank-math --activate`,
+  `option update rank_math_registration_skip 1`, затем `rewrite flush`
   (постоянное разрешение человека, скачивание с wordpress.org). Другие плагины Claude не ставит. Мастер настройки,
   аккаунт Rank Math и подключение Google — за человеком. Метатег keywords не добавлять.
+  `rank_math_registration_skip` — то же, что кнопка «Пропустить» на шаге подключения аккаунта (аккаунт не создаётся);
+  без этой опции плагин активен, но на сайте нет ни разметки, ни `sitemap_index.xml`. Сказать о ней в итоге и README.
 
 style.css: Theme Name, Description, Version 1.0.0, Requires at least: 6.4, Requires PHP: 8.2, Text Domain.
 
