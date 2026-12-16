@@ -1,0 +1,13 @@
+/*
+Theme Name: Пит-лейн
+Description: Motorsport news theme for the fictional Pit Lane desk.
+Version: 1.0.4
+Requires at least: 6.4
+Requires PHP: 8.2
+Text Domain: autosportua-theme
+*/
+
+/* Base tokens live in assets/css/main.css. */
+body {
+	margin: 0;
+}

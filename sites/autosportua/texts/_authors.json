@@ -1,0 +1,34 @@
+[
+  {
+    "login": "mark-levin",
+    "display_name": "Марк Левин",
+    "first_name": "Марк",
+    "last_name": "Левин",
+    "description": "Пишет о «Формуле-1», ралли и гонках на выносливость. Любит разбирать, как резина и стратегия меняют ход гонки.",
+    "categories": ["formula-1", "ralli", "kuzovnye-gonki"]
+  },
+  {
+    "login": "sofya-kravchuk",
+    "display_name": "Софья Кравчук",
+    "first_name": "Софья",
+    "last_name": "Кравчук",
+    "description": "Следит за боксами, судейскими решениями и регламентом. Ведёт «Формулу-1», кузовные гонки и ралли.",
+    "categories": ["formula-1", "kuzovnye-gonki", "ralli"]
+  },
+  {
+    "login": "ilya-borzov",
+    "display_name": "Илья Борзов",
+    "first_name": "Илья",
+    "last_name": "Борзов",
+    "description": "Пишет о мотоциклах, картинге и «Формуле-1», особенно о мокрой трассе и о том, что творится с шинами.",
+    "categories": ["motosport", "karting", "formula-1"]
+  },
+  {
+    "login": "anna-rebrova",
+    "display_name": "Анна Реброва",
+    "first_name": "Анна",
+    "last_name": "Реброва",
+    "description": "Ведёт ралли, мотокросс и юниорский картинг. Объясняет правила так, чтобы они были понятны с трибуны.",
+    "categories": ["ralli", "motosport", "karting"]
+  }
+]

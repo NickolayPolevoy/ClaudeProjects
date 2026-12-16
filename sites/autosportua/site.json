@@ -1,0 +1,29 @@
+{
+  "site": "autosportua",
+  "local_path": "E:\\LocalWP_SitesTemp\\autosportua",
+  "domain": "autosportua.local",
+  "theme": "autosportua-theme",
+  "language": "ru",
+  "region": "UA",
+  "locale": "ru-RU",
+  "timezone": "Europe/Kyiv",
+  "content": "starter",
+  "home": "feed",
+  "comments": false,
+  "default_category": {
+    "slug": "raznoe",
+    "name": "Разное"
+  },
+  "privacy_page": "politika-konfidentsialnosti",
+  "home_description": "Свежие новости автоспорта: Формула-1, ралли, мотоспорт, кузовные гонки и картинг. Результаты, анализ и репортажи редакции «Пит-лейн».",
+  "rank_math": {
+    "titles": {
+      "404_title": "Страница не найдена %sep% %sitename%",
+      "search_title": "Поиск: %search_query% %page% %sep% %sitename%"
+    }
+  },
+  "images": {
+    "provider": "cursor",
+    "style": "реалистичный репортажный фотокадр гонки: одна машина, мотоцикл или карт крупно, естественный свет, без надписей, логотипов и узнаваемых лиц"
+  }
+}
