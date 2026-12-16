@@ -1,0 +1,40 @@
+title: Privacy Policy
+slug: privacy-policy
+type: page
+order: 3
+excerpt: What information this site does and does not collect about readers: no accounts, no comments, no advertising and no analytics.
+alt: A small closed wooden box with a brass hook latch on a dark green surface
+---
+This policy describes what happens to information about you when you read Sonnet Wood. It reflects how the site works today.
+
+## What we do not collect
+
+Readers cannot create accounts, post comments or fill in forms here. We do not run advertising, analytics or tracking scripts, and the site does not set cookies for readers. Fonts come from your own device, so reading a page does not call outside font services. We do not sell or share personal information.
+
+## Server logs
+
+Like most websites, the server that delivers these pages may record technical details of each request: your IP address, browser type, the page asked for and the time. This information is used to keep the site running and to protect it from abuse. It is kept by the hosting provider under its own retention settings.
+
+## Search
+
+When you search the site, your search words are part of the page address, so they may appear in server logs and in your own browser history.
+
+## Links and embedded content
+
+Articles may link to other websites, and some pages may later include content embedded from another service. Those services receive your request directly and follow their own privacy policies.
+
+## If you write to us
+
+If we publish a contact address and you write to it, we use your message and address to answer you and to deal with the matter you raised.
+
+## Staff accounts
+
+People who publish on the site sign in to it. Signing in sets cookies that keep them logged in. This does not apply to readers.
+
+## Your choices and children
+
+Depending on where you live, for example in California, you may have rights to ask what personal information is held about you and to have it deleted. You can make such a request through the details on the [Contact](/contact/) page. The site is not directed at children under 13.
+
+## Changes
+
+If the way the site works changes, for instance if we add analytics or a newsletter, this page will be updated to say so.

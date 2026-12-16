@@ -1,0 +1,88 @@
+{
+  "site": "sonnet-woodnet",
+  "local_path": "E:\\LocalWP_SitesTemp\\sonnet-woodnet",
+  "domain": "sonnet-wood.net.local",
+  "theme": "sonnet-wood",
+  "title": "Sonnet Wood",
+  "language": "en",
+  "region": "US",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "admin_language": false,
+  "content": "starter",
+  "home": "feed",
+  "comments": false,
+  "default_category": {
+    "slug": "notes",
+    "name": "Notes"
+  },
+  "privacy_page": "privacy-policy",
+  "design": {
+    "method": "reference",
+    "site_type": "медиа о культуре изделий из дерева, лента из трёх рубрик",
+    "reference": {
+      "url": "https://www.dezeen.com/architecture/",
+      "take": [
+        "structure",
+        "home_grid",
+        "typography"
+      ],
+      "notes": "Взяли принципы: крупный логотип слева сверху и поиск справа; навигация полосой между линейками; заголовок раздела под жирной чертой; асимметричная сетка «широкая колонка с крупной карточкой + узкая с двумя малыми + боковой рейл»; карточка «картинка → метка → заголовок гротеском»; статья «широкий герой → колонка с автором и датой, текст по центру, рейл справа, затем Read next»; подвал на светлой плашке с колонками; пара «гротеск для заголовков + текстовая антиква» на системных шрифтах. Своё: палитра (орех, ясень, хвоя, вишня), однострочный логотип в антикве со знаком годовых колец, черта раздела с «ласточкиным хвостом», анонс у крупной карточки. Не брали: чёрно-белую палитру, двухстрочный логотип, выпадающие списки разделов, рекламу, подкаст-виджет, рассылку, шеринг, комментарии, стиль фотографий, тексты и CSS."
+    },
+    "mockup": "a"
+  },
+  "tagline": "The culture of things made from wood",
+  "home_description": "Essays and guides on wooden objects, craft and timber: how things are made, why their forms work, and how to live with them for decades.",
+  "palette": {
+    "paper": "#F7F6F2",
+    "plaque": "#ECE8DF",
+    "ink": "#1D1712",
+    "muted": "#6B625A",
+    "line": "#DDD8CF",
+    "pine": "#1E5B45",
+    "cherry": "#A4461F"
+  },
+  "menus": {
+    "primary": {
+      "name": "Header",
+      "items": [
+        "cat:objects",
+        "cat:craft",
+        "cat:materials",
+        "page:about"
+      ]
+    },
+    "footer": {
+      "name": "Footer",
+      "items": [
+        "page:about",
+        "page:contact",
+        "page:privacy-policy"
+      ]
+    },
+    "home_sections": {
+      "name": "Home sections",
+      "items": [
+        "cat:objects",
+        "cat:craft",
+        "cat:materials",
+        "page:about"
+      ]
+    }
+  },
+  "images": {
+    "provider": "cursor",
+    "style": "realistic editorial still-life photograph, one wooden subject large in frame on a plain matte surface, visible grain, tool marks and end grain, shallow depth of field, calm uncluttered background",
+    "palette": [
+      "#F7F6F2",
+      "#ECE8DF",
+      "#1D1712",
+      "#8A5A34",
+      "#C99A6B",
+      "#1E5B45",
+      "#A4461F"
+    ],
+    "light": "low afternoon daylight from a window on the left, one long soft-edged shadow to the right",
+    "avoid": "logos, brands, recognizable people or faces, any text or lettering, glossy studio reflections"
+  }
+}

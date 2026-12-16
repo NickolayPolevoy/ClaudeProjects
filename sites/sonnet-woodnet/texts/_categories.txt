@@ -1,0 +1,11 @@
+slug: objects
+name: Objects
+description: Spoons, chairs, bowls and other everyday things in wood: what each shape is for and why it has lasted.
+
+slug: craft
+name: Craft
+description: How wooden things are put together, shaped and finished: joints, tools and surfaces, explained from the workbench.
+
+slug: materials
+name: Materials
+description: Species, grain and moisture: how wood behaves, how to choose a board and how to live with a material that keeps moving.

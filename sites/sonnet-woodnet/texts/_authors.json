@@ -1,0 +1,50 @@
+[
+  {
+    "login": "june-halloran",
+    "display_name": "June Halloran",
+    "first_name": "June",
+    "last_name": "Halloran",
+    "description": "June Halloran writes about the wooden things people use every day and what their shapes are for.",
+    "categories": ["objects"]
+  },
+  {
+    "login": "silas-verrill",
+    "display_name": "Silas Verrill",
+    "first_name": "Silas",
+    "last_name": "Verrill",
+    "description": "Silas Verrill covers chairs, vessels and other household pieces, with an eye on how they wear over the years.",
+    "categories": ["objects"]
+  },
+  {
+    "login": "tessa-lindqvist",
+    "display_name": "Tessa Lindqvist",
+    "first_name": "Tessa",
+    "last_name": "Lindqvist",
+    "description": "Tessa Lindqvist explains joints and hand tools for readers who like to know why a thing holds together.",
+    "categories": ["craft"]
+  },
+  {
+    "login": "marcus-oyelaran",
+    "display_name": "Marcus Oyelaran",
+    "first_name": "Marcus",
+    "last_name": "Oyelaran",
+    "description": "Marcus Oyelaran writes about surfaces, finishes and the small repairs that keep wooden things in service.",
+    "categories": ["craft"]
+  },
+  {
+    "login": "nora-pellingham",
+    "display_name": "Nora Pellingham",
+    "first_name": "Nora",
+    "last_name": "Pellingham",
+    "description": "Nora Pellingham writes about timber and the way it behaves once it is inside a house.",
+    "categories": ["materials"]
+  },
+  {
+    "login": "owen-trask",
+    "display_name": "Owen Trask",
+    "first_name": "Owen",
+    "last_name": "Trask",
+    "description": "Owen Trask follows American hardwoods from the log to the board and explains how to choose between them.",
+    "categories": ["materials"]
+  }
+]

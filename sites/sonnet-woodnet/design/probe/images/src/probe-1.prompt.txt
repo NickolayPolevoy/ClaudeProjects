@@ -1,0 +1,8 @@
+Article: What a Wooden Spoon Can Teach You About Design
+Style: realistic editorial still-life photograph, one wooden subject large in frame on a plain matte surface, visible grain, tool marks and end grain, shallow depth of field, calm uncluttered background
+Palette: #F7F6F2, #ECE8DF, #1D1712, #8A5A34, #C99A6B, #1E5B45, #A4461F
+Light: low afternoon daylight from a window on the left, one long soft-edged shadow to the right
+Scene: A single hand-carved wooden cooking spoon in cherry wood lying diagonally on a matte pine-green linen surface, seen from slightly above. The bowl of the spoon shows curved grain and faint knife facets, the edge is worn smooth and a little darker from use. Two thin curled wood shavings lie beside the handle.
+Composition: landscape 1536x1024. Keep the main subject in the central band: top and bottom ~8% will be cropped to 16:9.
+Do not draw: logos, brands, recognizable people or faces, any text or lettering, glossy studio reflections; any text, letters, numbers, logos, watermarks, signatures, real people, brand products.
+Alt (en): A hand-carved cherry spoon with visible knife marks on a dark green linen cloth

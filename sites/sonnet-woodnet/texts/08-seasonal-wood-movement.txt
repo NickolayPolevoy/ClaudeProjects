@@ -1,0 +1,36 @@
+title: Why Wood Moves With the Seasons
+slug: seasonal-wood-movement
+type: post
+category: materials
+author: nora-pellingham
+date: 2026-11-20 10:00:00
+excerpt: Drawers that stick in July and gaps that open in January are the same thing at work. Here is how to plan for a material that moves.
+alt: The end of an oak top with a breadboard end held by two dark square pegs, by a rainy window
+---
+A drawer that glides all winter and jams in July is not broken. A thin gap that opens along a tabletop in January and closes by summer is not a mistake either. Wood takes up moisture from humid air and gives it back to dry air, and it changes size as it does.
+
+## Humidity sets the size
+
+A board in your house slowly settles to a moisture level that matches the air around it. In much of the United States that means a wide yearly swing. Heated indoor air in winter can be very dry, while a humid summer pushes the other way. The wood follows, weeks behind the weather.
+
+## Not the same in every direction
+
+The change is lopsided. Along the length of the board it is tiny. Across the width it is significant, and it is roughly twice as large around the rings as it is toward the center of the tree. A wide, flatsawn oak top can easily differ by a quarter inch or more between seasons. A quartersawn one of the same width moves much less, which you can spot by [reading the end grain](/how-to-read-end-grain/).
+
+## Designing for it
+
+No finish stops this. A film slows the exchange of moisture, so finishing all sides evenly helps a board stay flat, but it does not freeze the size. Good furniture leaves room:
+
+- A frame-and-panel door holds a loose panel in grooves, free to grow and shrink.
+- Tabletops are fixed to their bases with fasteners that can slide.
+- A breadboard end, the strip across the end of a top, is glued only near the middle and pinned through slotted holes elsewhere.
+
+That last one is why the end strip and the top often do not line up exactly. In a dry month the top is narrower than the strip; in a wet one it is wider.
+
+Joints where the grain runs the same way, such as a [dovetail corner](/what-a-dovetail-does/), move together and stay sound.
+
+## What you can do at home
+
+Aim for steady conditions rather than perfect ones. Many woodworkers try to keep indoor relative humidity somewhere around 30 to 50 percent. A humidifier in winter and a dehumidifier or air conditioning in summer will narrow the swing, which helps floors and instruments as much as furniture.
+
+Keep pieces away from radiators, heat vents and hard afternoon sun. When new lumber or a new piece arrives, give it time to adjust before you judge it. And if a drawer sticks in August, wait before you plane it: what you shave off then may show as a loose fit in February.

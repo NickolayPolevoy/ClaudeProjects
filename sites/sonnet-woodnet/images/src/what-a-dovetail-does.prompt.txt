@@ -1,0 +1,8 @@
+Article: What a Dovetail Joint Actually Does
+Style: realistic editorial still-life photograph, one wooden subject large in frame on a plain matte surface, visible grain, tool marks and end grain, shallow depth of field, calm uncluttered background
+Palette: #F7F6F2, #ECE8DF, #1D1712, #8A5A34, #C99A6B, #1E5B45, #A4461F
+Light: low afternoon daylight from a window on the left, one long soft-edged shadow to the right
+Scene: Extreme close-up of one closed, fully assembled corner of a plain oak drawer resting on a workbench, seen straight at the side face. Along the corner runs a single vertical column of three large trapezoid-shaped end-grain patches (the dovetail tails), each clearly wider at the outer edge of the corner than at the inner end, slightly darker than the surrounding face grain and fitted tight with no gaps. No loose pieces, no holes, no slots. A wooden marking gauge lies out of focus in the background.
+Composition: landscape 1536x1024. Keep the main subject in the central band: top and bottom ~8% will be cropped to 16:9.
+Do not draw: logos, brands, recognizable people or faces, any text or lettering, glossy studio reflections; any text, letters, numbers, logos, watermarks, signatures, real people, brand products.
+Alt (en): A closed corner joint with three flared dovetail tails in end grain, a marking gauge behind

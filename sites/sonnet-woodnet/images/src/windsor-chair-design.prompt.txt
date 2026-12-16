@@ -1,0 +1,8 @@
+Article: Why the Windsor Chair Still Works
+Style: realistic editorial still-life photograph, one wooden subject large in frame on a plain matte surface, visible grain, tool marks and end grain, shallow depth of field, calm uncluttered background
+Palette: #F7F6F2, #ECE8DF, #1D1712, #8A5A34, #C99A6B, #1E5B45, #A4461F
+Light: low afternoon daylight from a window on the left, one long soft-edged shadow to the right
+Scene: One traditional Windsor chair with a bow back and many slender spindles, painted a worn deep pine green with bare wood showing at the seat edge. It stands alone on a wide-plank wooden floor against an off-white limewashed wall, seen in three-quarter view at seat height, the whole chair inside the central band of the frame.
+Composition: landscape 1536x1024. Keep the main subject in the central band: top and bottom ~8% will be cropped to 16:9.
+Do not draw: logos, brands, recognizable people or faces, any text or lettering, glossy studio reflections; any text, letters, numbers, logos, watermarks, signatures, real people, brand products.
+Alt (en): A green-painted Windsor chair with a bow back and slender spindles on a plank floor by a pale wall

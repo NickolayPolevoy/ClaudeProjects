@@ -1,12 +1,12 @@
 {
   "stamped": "2026-12-16",
-  "commit": "cbe4cf8",
-  "fingerprint": "df013bcc",
+  "commit": "8132a7a",
+  "fingerprint": "dfcbf0fc",
   "sources": {
     ".claude/skills/wp-site-content/scripts/check_content.py": "777501b07c6be129",
-    ".claude/skills/wp-site-content/scripts/import.php": "10b817f0b1f77875",
+    ".claude/skills/wp-site-content/scripts/import.php": "f4ff5a4212bbcd91",
     ".claude/skills/wp-site-content/scripts/wpx.ps1": "2174b4fa50a79d46",
-    ".claude/skills/wp-site-content/SKILL.md": "3b9c56250da8d1bc",
+    ".claude/skills/wp-site-content/SKILL.md": "20787d3663bdb028",
     ".claude/skills/wp-site-images/scripts/contact_sheet.py": "005a65f846dc42f1",
     ".claude/skills/wp-site-images/scripts/fit_cursor.py": "8624d7d47a5b3053",
     ".claude/skills/wp-site-images/scripts/gen_images.py": "1934353ac5e68511",
@@ -14,17 +14,17 @@
     ".claude/skills/wp-site-images/scripts/render_svg.py": "749a5f6da8b5f616",
     ".claude/skills/wp-site-images/SKILL.md": "1b3e58ed67fa30ef",
     ".claude/skills/wp-site-new/reference/brief.md": "fec4830ec2eb1c2c",
-    ".claude/skills/wp-site-new/reference/intake.md": "e0f2765953f26947",
-    ".claude/skills/wp-site-new/reference/lessons.md": "1998ea0b5a09a466",
+    ".claude/skills/wp-site-new/reference/intake.md": "fd7bf1145150b9c4",
+    ".claude/skills/wp-site-new/reference/lessons.md": "836290f2710e5e3b",
     ".claude/skills/wp-site-new/scripts/check_site.py": "d073a73b30addbae",
     ".claude/skills/wp-site-new/scripts/demo_posts.php": "1c927c967432c79b",
     ".claude/skills/wp-site-new/scripts/shot_html.py": "6970da1c5d11fb45",
-    ".claude/skills/wp-site-new/SKILL.md": "fe7a2a41ebd7c2ff",
+    ".claude/skills/wp-site-new/SKILL.md": "9f7777c8e97db266",
     "CLAUDE.md": "1ccb947ca5ee5e1d",
-    "docs/FAQ.md": "cd61f753070f7686"
+    "docs/FAQ.md": "da238fa67194fcad"
   },
   "diagrams": {
     "pipeline-simple.html": "8ed256303a674d9d",
-    "pipeline-detailed.html": "e7d8e882af393a81"
+    "pipeline-detailed.html": "47ddd0392a8e9693"
   }
 }

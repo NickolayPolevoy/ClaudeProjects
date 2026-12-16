@@ -157,6 +157,7 @@
     <div class="ar"></div>
     <div class="st"><h4><span class="no">6</span>Макет <small>(если заказан)</small></h4>
       <p>Самодостаточный HTML: шапка, главная, фрагмент статьи, подвал, мобильный вид 390 px; токены в <b>:root</b> → потом main.css. Показ в панели, снимок себе.</p>
+      <p>Один вариант + cursor: промпты проб сразу, остановка общая.</p>
       <div class="io"><span class="f">design/mockup-a|b.html</span><span class="s">shot_html.py</span></div></div>
     <div class="ar"></div>
     <div class="st h"><h4><span class="no">?</span>Выбирает макет</h4>
@@ -177,13 +178,14 @@
     <div class="ar"></div>
     <div class="st next"><h4><span class="no">8</span>Контент → <span style="color:var(--claude)">wp-site-content</span></h4>
       <p><b>starter:</b> рубрики, авторы, записи (по N), страницы, меню, политика конфиденциальности.</p>
-      <p><b>empty:</b> рубрики с описаниями, служебные страницы, меню, иконка; без авторов и записей.</p></div>
+      <p><b>empty:</b> рубрики с описаниями, служебные страницы, меню, иконка; без авторов и записей.</p>
+      <p><b>До импорта</b> — Hello world, Sample Page, черновик политики в корзину.</p></div>
   </div>
 
   <div class="lane-t">Запуск, проверка, итог</div>
   <div class="flow">
     <div class="st wpst"><h4><span class="no">9</span>Активация</h4>
-      <p>theme activate; Hello world, Sample Page, черновик политики — в корзину. Язык админки — только если «да».</p>
+      <p>theme activate. Язык админки — только если «да».</p>
       <div class="io"><span class="s">wpx.ps1 theme activate</span><span class="s">language core install</span></div></div>
     <div class="ar"></div>
     <div class="st wpst" style="flex-grow:2.2"><h4><span class="no">10</span>Проверка</h4>
@@ -248,7 +250,7 @@
     <div class="ar"></div>
     <div class="st wpst" style="flex-grow:1.9"><h4><span class="no">8</span>Импорт в WordPress</h4>
       <p>Новые материалы, авторы, рубрики, меню, картинки в медиатеку. <b>update</b> — переписать заголовок, анонс, текст, порядок у загруженных; <b>images</b> — заменить изменившиеся миниатюры.</p>
-      <p>Из site.json: timezone, comments, default_category, privacy_page, home_description; Rank Math — общие настройки из скрипта + site.json → rank_math, заголовки вкладок, иконка как превью и логотип.</p>
+      <p>Из site.json: title, tagline (название и описание сайта), timezone, comments, default_category, privacy_page, home_description; Rank Math — общие настройки из скрипта + site.json → rank_math, заголовки вкладок, иконка как превью и логотип.</p>
       <div class="io"><span class="s">wpx.ps1 eval-file import.php &lt;сайт&gt; [update] [images] --user=1</span></div></div>
     <div class="ar"></div>
     <div class="st wpst"><h4><span class="no">9</span>Проверка на сайте</h4>

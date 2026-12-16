@@ -1,0 +1,22 @@
+title: Contact
+slug: contact
+type: page
+order: 2
+excerpt: How to reach Sonnet Wood, follow new articles by RSS and tell us about a correction or a subject you want covered.
+alt: A shallow wooden tray holding blank envelopes and a pencil on a pale table
+---
+Our current contact details are listed at the bottom of every page, under Follow. If you only see the RSS feed there, we have not opened a public inbox or social accounts yet.
+
+## Following new articles
+
+The RSS feed carries every new story. Add its link to any feed reader and you will see new pieces as they are published, without an account or an email address.
+
+## Corrections
+
+Wood is a subject full of exceptions. When a contact address is listed, please tell us if something here is wrong or unclear. Include the title of the article and the sentence you mean, and if you can, say what your own experience has been.
+
+## Subjects and submissions
+
+We are glad to hear about an object, a technique or a species you would like us to look at. Please do not send original photographs or manuscripts unless we have agreed on it first, since we cannot promise to return or publish them.
+
+For how we handle information about visitors, see the [privacy policy](/privacy-policy/). For who writes these pages, see [About](/about/).

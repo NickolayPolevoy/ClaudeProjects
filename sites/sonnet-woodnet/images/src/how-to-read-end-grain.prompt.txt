@@ -1,0 +1,8 @@
+Article: How to Read End Grain
+Style: realistic editorial still-life photograph, one wooden subject large in frame on a plain matte surface, visible grain, tool marks and end grain, shallow depth of field, calm uncluttered background
+Palette: #F7F6F2, #ECE8DF, #1D1712, #8A5A34, #C99A6B, #1E5B45, #A4461F
+Light: low afternoon daylight from a window on the left, one long soft-edged shadow to the right
+Scene: A close view of the freshly planed end of a thick oak block standing on a pale limewashed workbench, filling the middle of the frame. The end face shows clear annual rings, thin medullary rays crossing them and open pores, with a small radial crack near one corner. A hand plane rests out of focus behind the block.
+Composition: landscape 1536x1024. Keep the main subject in the central band: top and bottom ~8% will be cropped to 16:9.
+Do not draw: logos, brands, recognizable people or faces, any text or lettering, glossy studio reflections; any text, letters, numbers, logos, watermarks, signatures, real people, brand products.
+Alt (en): The planed end of an oak block with annual rings, rays and a small split, a hand plane behind it

@@ -1,0 +1,8 @@
+Article: About
+Style: realistic editorial still-life photograph, one wooden subject large in frame on a plain matte surface, visible grain, tool marks and end grain, shallow depth of field, calm uncluttered background
+Palette: #F7F6F2, #ECE8DF, #1D1712, #8A5A34, #C99A6B, #1E5B45, #A4461F
+Light: low afternoon daylight from a window on the left, one long soft-edged shadow to the right
+Scene: A wide view of a tidy old workbench against a pale wall: a wooden hand plane, a row of chisels, a round wooden mallet and a small stack of boards, morning light raking across the bench top. No people.
+Composition: landscape 1536x1024. Keep the main subject in the central band: top and bottom ~8% will be cropped to 16:9.
+Do not draw: logos, brands, recognizable people or faces, any text or lettering, glossy studio reflections; any text, letters, numbers, logos, watermarks, signatures, real people, brand products.
+Alt (en): A wooden hand plane, chisels, a round mallet and stacked boards on a workbench in morning light

@@ -7,6 +7,7 @@
  *
  * Что делает:
  *  - часовой пояс сайта из site.json → timezone (timezone_string), если поле есть;
+ *  - название сайта из site.json → title (название, изменённое в админке, вернётся к файлу);
  *  - рубрики из texts/_categories.txt (создать или обновить имя/описание);
  *  - авторов из texts/_authors.json (пользователи с ролью author);
  *  - записи и страницы из texts/NN-*.txt; дата в будущем → статус «Запланировано» (future);
@@ -183,6 +184,14 @@ if ( '' !== $tz ) {
 		update_option( 'timezone_string', $tz ); // gmt_offset ядро само выводит из timezone_string.
 		WP_CLI::log( "часовой пояс: $tz" );
 	}
+}
+
+// 0a. Название сайта из site.json → title. До записей: по длине «заголовок — название» решается rank_math_title.
+// WordPress хранит название с HTML-сущностями (& → &amp;), поэтому сравнивается раскодированное.
+$site_title = trim( (string) ( $manifest['title'] ?? '' ) );
+if ( '' !== $site_title && wp_specialchars_decode( (string) get_option( 'blogname' ), ENT_QUOTES ) !== $site_title ) {
+	update_option( 'blogname', $site_title );
+	WP_CLI::log( "название сайта: $site_title" );
 }
 
 // 1. Рубрики.

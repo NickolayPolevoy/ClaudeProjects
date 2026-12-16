@@ -1,0 +1,40 @@
+title: How to Read End Grain
+slug: how-to-read-end-grain
+type: post
+category: materials
+author: nora-pellingham
+date: 2026-12-12 10:00:00
+excerpt: The end of a board shows how the tree grew and how the piece is likely to move. Here is what rings, rays and pores can tell you.
+alt: The planed end of an oak block with annual rings, rays and a small split, a hand plane behind it
+---
+The end of a board is its most honest face. The wide surface can be flattering, but the cut end shows how the tree grew, how the board was sawn and how it is likely to behave. It takes a few seconds to look, and it is worth doing before you buy a single piece of lumber.
+
+## Rings: one season at a time
+
+Each annual ring has two parts. The wood laid down in spring is paler and more open; the summer wood is darker and denser. Widely spaced rings mean the tree grew quickly, tight rings mean it grew slowly. Neither is automatically better, but a board with even spacing tends to plane and finish more predictably than one that swings from broad bands to fine ones.
+
+## Pores and rays
+
+Look closely, ideally with a cheap hand lens. In oak and ash, large pores line up in rows along each spring band. These are called ring-porous woods, and they give the bold grain you can see from across a room. In maple, cherry, birch and beech the pores are small and scattered fairly evenly, which is why those woods look calm and finish smoothly.
+
+Rays are the thin lines that cross the rings from the center outward. In oak they are wide and obvious, and when a board is cut along them they appear on the face as shimmering flecks.
+
+## The angle of the rings
+
+Now check how the rings meet the wide face of the board:
+
+- Nearly parallel to the face: flatsawn. It shows arches and cathedral patterns, and it moves the most across its width.
+- Roughly 30 to 60 degrees: riftsawn. The face shows straight, narrow lines.
+- Close to upright: quartersawn. It is the steadiest of the three and, in oak, shows the ray flecks.
+
+Follow the curve of the rings to work out where the center of the log was. As a flatsawn board dries, its edges tend to pull away from that center, leaving the side toward the bark hollow. If you glue several boards into a top, knowing which way each wants to cup helps you plan the order.
+
+## Warning signs
+
+A small split starting at the end may run farther than it looks, so plan to cut it off. The pith, the soft dot at the very center of the tree, is a frequent source of cracks; boards that contain it deserve suspicion.
+
+## What the end cannot tell you
+
+End grain will not give you the moisture content. A board can look perfect and still be too wet for indoor furniture. That takes a moisture meter and some understanding of [how wood moves with the seasons](/seasonal-wood-movement/). If you are choosing between species rather than boards, start with our comparison of [walnut, cherry and maple](/walnut-cherry-maple/).
+
+Lumberyard ends are often painted or sealed to slow drying. Ask before trimming a sliver, and if you can't, read the rings at any fresh crosscut.

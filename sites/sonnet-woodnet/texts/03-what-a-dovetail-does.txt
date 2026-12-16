@@ -1,0 +1,34 @@
+title: What a Dovetail Joint Actually Does
+slug: what-a-dovetail-does
+type: post
+category: craft
+author: tessa-lindqvist
+date: 2026-12-09 09:30:00
+excerpt: The flared tail is not decoration. It locks a corner in one direction, so a drawer front survives years of being pulled open.
+alt: A closed corner joint with three flared dovetail tails in end grain, a marking gauge behind
+---
+Few details get admired as much as the dovetail, and few are as misunderstood. It is often treated as a badge of quality, something to show off on the corner of a box. It does have that effect, but the shape exists because it solves a plain mechanical problem.
+
+## One direction it will not give
+
+A dovetail corner has two parts. One board ends in tails, wedge-shaped fingers that get wider toward their tips. The other has pins, which fill the spaces between them. Once assembled, the tails can slide out the way they went in and no other way. Pull in any other direction and wood would have to crush or break.
+
+A drawer shows the idea perfectly. Every time you open it, you pull the front away from the sides. A well-made drawer has the tails on the sides and the pins on the front, so the pull drives the joint tighter against itself instead of relying on glue or nails.
+
+## Glue still matters
+
+Between each pin and tail the fibers of both boards meet side by side, which is the arrangement that glue holds best. A plain butt joint at a corner puts end grain against long grain and bonds poorly. The dovetail trades one weak surface for several strong ones.
+
+It also lets the two boards move together. The fibers run the same way all around the box, so when the humidity changes, both sides of the corner swell and shrink across the same direction. That is why old chests with dovetailed corners can stay tight through decades of [seasonal wood movement](/seasonal-wood-movement/).
+
+## Slope, spacing and style
+
+The angle of the tail is a compromise. Too steep, and the fragile tips can break off. Too shallow, and the tail can pull out. Many woodworkers use a ratio of about 1:6 for softwoods and 1:8 for hardwoods, though the joint is forgiving between those figures.
+
+There are variations. Through dovetails show on both faces. Half-blind dovetails hide the ends on one face, which is why you find them on drawer fronts. Router jigs cut evenly spaced joints quickly; hand work often has very narrow pins, something a standard router bit cannot easily do.
+
+## What it cannot fix
+
+A dovetail does not rescue bad stock. If the boards are cupped, wet or split at the ends, the corner will show it. It helps to [read the end grain](/how-to-read-end-grain/) before cutting and to orient the boards so they cup toward each other, not apart.
+
+Next time you open a drawer in an old piece of furniture, look at the corner. Small irregularities often mean someone sawed it by hand. What matters more is that the joint is snug, the shoulders close without gaps and the tails face the right way. Those three things tell you the maker understood what the joint was for.

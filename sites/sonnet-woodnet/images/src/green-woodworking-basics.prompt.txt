@@ -1,0 +1,8 @@
+Article: Green Woodworking: Shaping Wood Before It Dries
+Style: realistic editorial still-life photograph, one wooden subject large in frame on a plain matte surface, visible grain, tool marks and end grain, shallow depth of field, calm uncluttered background
+Palette: #F7F6F2, #ECE8DF, #1D1712, #8A5A34, #C99A6B, #1E5B45, #A4461F
+Light: low afternoon daylight from a window on the left, one long soft-edged shadow to the right
+Scene: A freshly split half-log with bright pale moist wood standing on a mossy chopping stump outdoors, a small carving hatchet with a wooden handle resting with its edge in the stump, long pale curled shavings around it. Soft out-of-focus green garden background.
+Composition: landscape 1536x1024. Keep the main subject in the central band: top and bottom ~8% will be cropped to 16:9.
+Do not draw: logos, brands, recognizable people or faces, any text or lettering, glossy studio reflections; any text, letters, numbers, logos, watermarks, signatures, real people, brand products.
+Alt (en): A split log section, a hatchet and pale curled shavings on a mossy stump outdoors
