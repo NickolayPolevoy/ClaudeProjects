@@ -1,0 +1,8 @@
+Article: Оливкова олія: як читати етикетку
+Style: lively editorial food illustration in gouache and coloured pencil: real, tactile ingredients and dishes drawn with visible brush strokes and grain, slightly playful hand-drawn outlines, generous flat background, small loose details such as crumbs, steam, drops and herb leaves
+Palette: #F3F5EE, #2A1630, #B1134F, #F2B705, #1E6B45, #D96B27
+Light: warm soft daylight from the upper left, short soft shadows
+Scene: A dark green glass bottle of olive oil with a blank label, a shallow bowl of golden-green oil, a branch with olives and leaves, a torn slice of crusty bread with a few salt flakes, on a pale linen cloth.
+Composition: landscape 1536x1024. Keep the main subject in the central band: top and bottom ~8% will be cropped to 16:9.
+Do not draw: brand names, packaging logos, recognisable people, long readable text, photo-realistic rendering; any text, letters, numbers, logos, watermarks, signatures, real people, brand products.
+Alt (украинский): Темна пляшка оливкової олії, мисочка з олією, оливки на гілці та скибка хліба

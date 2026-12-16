@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="uk-UA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonnet Cooking — макет «Ринок і емаль»</title>
+<style>
+:root {
+  --paper: #F3F5EE;
+  --ink: #2A1630;
+  --ink-soft: #5B4860;
+  --beet: #B1134F;
+  --saffron: #F2B705;
+  --herb: #1E6B45;
+  --enamel: #FFFFFF;
+  --line: #D9DDCF;
+  --font-head: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --font-body: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --fs-hero: clamp(1.9rem, 4.2vw, 3.1rem);
+  --fs-h2: clamp(1.5rem, 2.6vw, 2.1rem);
+  --fs-h3: 1.3rem;
+  --wrap: 1160px;
+  --gap: 28px;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.6 var(--font-body); }
+h1, h2, h3, .brand { font-family: var(--font-head); line-height: 1.15; margin: 0; }
+a { color: inherit; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+.note { font: 600 .75rem/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); padding: 22px 24px 10px; text-align: center; }
+
+/* шапка */
+.top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding-top: 22px; padding-bottom: 14px; }
+.search { justify-self: start; border: 2px solid var(--ink); border-radius: 999px; background: transparent; padding: 7px 16px; font: 600 .9rem var(--font-body); color: var(--ink); }
+.brand { font-size: 2.1rem; font-weight: 700; text-align: center; text-decoration: none; }
+.brand b { color: var(--beet); }
+.brand small { display: block; font: 400 .85rem/1.4 var(--font-body); color: var(--ink-soft); }
+.lang { justify-self: end; display: inline-flex; background: var(--enamel); border: 2px solid var(--ink); border-radius: 999px; padding: 3px; }
+.lang a { text-decoration: none; font: 700 .8rem/1 var(--font-body); letter-spacing: .06em; padding: 8px 12px; border-radius: 999px; }
+.lang a[aria-current] { background: var(--ink); color: var(--paper); }
+.nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 30px; padding: 12px 24px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); font-weight: 600; }
+.nav a { text-decoration: none; }
+.nav a:first-child { color: var(--beet); }
+
+/* ценник */
+.tag { display: inline-block; position: relative; font: 700 .72rem/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; padding: 7px 12px 7px 22px; background: var(--saffron); color: var(--ink); border-radius: 4px 8px 8px 4px; }
+.tag::before { content: ""; position: absolute; left: 8px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--paper); }
+.tag--beet { background: var(--beet); color: #fff; }
+.tag--herb { background: var(--herb); color: #fff; }
+
+/* картинка: плашка-заглушка, поверх неё проба cursor */
+.ph { position: relative; aspect-ratio: 16/9; border-radius: var(--radius); overflow: hidden; display: flex; align-items: flex-end; padding: 10px 14px; font-size: .75rem; }
+.ph--1 { background: radial-gradient(circle at 50% 48%, #F2B705 0 9%, #B1134F 10% 36%, #2A1630 37% 41%, #E4E9DA 42%); }
+.ph--2 { background: radial-gradient(circle at 46% 52%, #F2B705 0 16%, #1E6B45 17% 30%, #7C1442 31%); color: #fff; }
+.ph--3 { background: linear-gradient(135deg, #1E6B45, #3F8A5F); color: #fff; }
+.ph--4 { background: linear-gradient(135deg, #D96B27, #F2B705); }
+.ph.p1 { background: url("probe/images/probe-1.jpg") center/cover, radial-gradient(circle at 50% 48%, #F2B705 0 9%, #B1134F 10% 36%, #2A1630 37% 41%, #E4E9DA 42%); }
+.ph.p2 { background: url("probe/images/probe-2.jpg") center/cover, radial-gradient(circle at 46% 52%, #F2B705 0 16%, #1E6B45 17% 30%, #7C1442 31%); }
+
+/* лид */
+.lead { position: relative; margin: 30px auto 56px; }
+.lead .ph { aspect-ratio: 21/10; border-radius: 22px; }
+.lead-card { position: relative; margin: -86px 0 0 auto; margin-right: 40px; max-width: 620px; background: var(--enamel); border: 2px solid var(--ink); border-radius: var(--radius); padding: 24px 28px; box-shadow: 8px 8px 0 var(--ink); }
+.lead-card h2 { font-size: var(--fs-hero); margin: 12px 0 10px; }
+.lead-card p { margin: 0; color: var(--ink-soft); }
+.by { font-size: .88rem; color: var(--ink-soft); margin-top: 12px; }
+
+.sec { padding: 30px 0 46px; border-top: 2px solid var(--ink); }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.sec-head h2 { font-size: var(--fs-h2); }
+.sec-head a { font-weight: 600; color: var(--beet); white-space: nowrap; }
+
+/* раскладка 1: индекс-список */
+.index { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--gap); }
+.index li { display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: center; padding: 16px 0; border-top: 1px dashed var(--ink-soft); }
+.index .ph { aspect-ratio: 1; border-radius: 50%; }
+.index h3 { font-size: 1.15rem; }
+.index p { margin: 4px 0 0; font-size: .92rem; color: var(--ink-soft); }
+
+/* раскладка 2: высокие карточки */
+.tall { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+.tall article { background: var(--enamel); border-radius: 120px 120px var(--radius) var(--radius); padding: 12px 12px 22px; border: 2px solid var(--ink); }
+.tall .ph { aspect-ratio: 4/5; border-radius: 108px 108px 8px 8px; }
+.tall h3 { font-size: var(--fs-h3); margin: 16px 8px 6px; }
+.tall p { margin: 0 8px; font-size: .95rem; color: var(--ink-soft); }
+
+/* раскладка 3: крупные ряды на цвете */
+.rows article { display: grid; grid-template-columns: 5fr 6fr; gap: var(--gap); align-items: center; margin-bottom: 22px; background: var(--ink); color: var(--paper); border-radius: 20px; padding: 16px; }
+.rows article:nth-child(even) .ph { order: 2; }
+.rows h3 { font-size: 1.6rem; margin-top: 12px; }
+.rows p { color: #D8CCDB; }
+
+/* статья */
+.post { max-width: 760px; margin: 0 auto; }
+.post h1 { font-size: var(--fs-hero); margin: 16px 0; }
+.post .ph { margin: 22px 0; border-radius: 20px; }
+.post .first { font-size: 1.25rem; }
+.post h2 { font-size: var(--fs-h2); margin: 30px 0 10px; }
+.ingredients { background: var(--enamel); border: 2px solid var(--ink); border-radius: var(--radius); padding: 18px 22px 18px 40px; }
+.ingredients li::marker { color: var(--beet); }
+blockquote { margin: 26px 0; padding: 4px 0 4px 22px; border-left: 6px solid var(--saffron); font: italic 1.3rem/1.45 var(--font-head); }
+.switch-note { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; background: var(--saffron); border-radius: var(--radius); padding: 18px 22px; margin: 30px 0 18px; font-weight: 600; }
+.switch-note a { background: var(--ink); color: var(--paper); text-decoration: none; border-radius: 999px; padding: 10px 18px; }
+.author { display: flex; gap: 16px; border: 1px solid var(--line); background: var(--enamel); border-radius: var(--radius); padding: 18px; margin-bottom: 46px; }
+.author i { flex: 0 0 56px; height: 56px; border-radius: 50%; background: var(--herb); color: #fff; font: 700 1.5rem/56px var(--font-head); text-align: center; font-style: normal; }
+.author p { margin: 4px 0 0; color: var(--ink-soft); font-size: .95rem; }
+
+.foot { background: var(--ink); color: var(--paper); padding: 40px 0; text-align: center; }
+.foot .brand { color: var(--paper); font-size: 1.6rem; }
+.foot .brand b { color: var(--saffron); }
+.foot nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 26px; margin-top: 16px; }
+
+.phone { width: 390px; margin: 0 auto 50px; border: 10px solid #111; border-radius: 40px; overflow: hidden; background: var(--paper); }
+.phone .top { grid-template-columns: auto 1fr auto; padding: 18px 14px 12px; }
+.phone .brand { font-size: 1.3rem; }
+.phone .brand small { display: none; }
+.burger { border: 2px solid var(--ink); background: none; border-radius: 10px; width: 40px; height: 36px; font-size: 1.1rem; color: var(--ink); }
+.phone .body { padding: 0 14px 18px; }
+.phone .lead-card { margin: -40px 10px 24px; padding: 18px; box-shadow: 5px 5px 0 var(--ink); }
+.phone .lead-card h2 { font-size: 1.5rem; }
+.phone .index { grid-template-columns: 1fr; }
+.phone .index li { grid-template-columns: 90px 1fr; }
+
+@media (max-width: 800px) {
+  .top { grid-template-columns: auto 1fr auto; }
+  .search { display: none; }
+  .brand { text-align: left; font-size: 1.4rem; }
+  .brand small { display: none; }
+  .index, .tall, .rows article { grid-template-columns: 1fr; }
+  .rows article:nth-child(even) .ph { order: 0; }
+  .lead-card { margin: -30px 12px 0; }
+}
+</style>
+</head>
+<body>
+
+<p class="note">Главная · компьютер</p>
+<header>
+  <div class="wrap top">
+    <button class="search" type="button">Пошук</button>
+    <a class="brand" href="#">Sonnet <b>Cooking</b><small>Кухні світу та прості рецепти</small></a>
+    <div class="lang" aria-label="Мова сайту"><a href="#" aria-current="true">УКР</a><a href="#">РУС</a></div>
+  </div>
+  <nav class="nav"><a href="#">Рецепти</a><a href="#">Кухні світу</a><a href="#">Екзотика</a><a href="#">Продукти</a><a href="#">Про проєкт</a></nav>
+</header>
+
+<main class="wrap">
+  <section class="lead">
+    <div class="ph ph--1 p1">проба cursor 1</div>
+    <div class="lead-card">
+      <span class="tag tag--beet">Рецепти</span>
+      <h2>Шакшука: яйця в томатному соусі за пів години</h2>
+      <p>Одна сковорода, прості продукти й соус, у який хочеться вмочати хліб.</p>
+      <p class="by">Дарина Коваленко · 14 грудня 2026</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>Рецепти</h2><a href="#">Усі рецепти →</a></div>
+    <ul class="index">
+      <li><div class="ph ph--4"></div><div><h3>Сирники, які не розпливаються</h3><p>Сухий сир, мінімум борошна й спокійний вогонь.</p></div></li>
+      <li><div class="ph ph--3"></div><div><h3>Гречка з грибами та цибулею</h3><p>Вечеря з того, що вже є на кухні.</p></div></li>
+      <li><div class="ph ph--1"></div><div><h3>Борщ без поспіху</h3><p>Базова каструля на всю родину.</p></div></li>
+      <li><div class="ph ph--2"></div><div><h3>Шоколадний мус із двох продуктів</h3><p>Десерт, який здається складним, але ним не є.</p></div></li>
+    </ul>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>Кухні світу</h2><a href="#">Уся рубрика →</a></div>
+    <div class="tall">
+      <article><div class="ph ph--3"></div><h3>Грузинський стіл: з чого почати</h3><p>Хачапурі, пхалі та правила щедрого застілля.</p></article>
+      <article><div class="ph ph--4"></div><h3>Даші — основа японської кухні</h3><p>Бульйон із двох інгредієнтів і чверть години.</p></article>
+      <article><div class="ph ph--1"></div><h3>Кукурудза, боби й чилі</h3><p>На чому тримається мексиканська кухня.</p></article>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>Екзотика</h2><a href="#">Уся рубрика →</a></div>
+    <div class="rows">
+      <article><div class="ph ph--2 p2">проба cursor 2</div><div><span class="tag">Екзотика</span><h3>Дуріан: чому «король фруктів» викликає суперечки</h3><p>Одні купують його ящиками, інші обходять десятою дорогою.</p></div></article>
+      <article><div class="ph ph--3"></div><div><span class="tag">Екзотика</span><h3>Натто: смак, до якого звикають не одразу</h3><p>Ферментовані боби, нитки й запах, про який попереджають.</p></div></article>
+    </div>
+  </section>
+</main>
+
+<p class="note">Стаття</p>
+<div class="wrap">
+  <article class="post">
+    <span class="tag tag--beet">Рецепти</span>
+    <h1>Шакшука: яйця в томатному соусі за пів години</h1>
+    <p class="by">Дарина Коваленко · 14 грудня 2026</p>
+    <div class="ph ph--1 p1">проба cursor 1</div>
+    <p class="first">Шакшука рятує ранок і вечерю однаково добре: вона готується в одній сковороді з того, що майже завжди є вдома.</p>
+    <h2>Інгредієнти</h2>
+    <ul class="ingredients"><li>4 яйця</li><li>400 г томатів</li><li>1 солодкий перець і 1 цибулина</li><li>зіра, паприка, сіль</li></ul>
+    <h2>Приготування</h2>
+    <p>Спершу повільно тушкуємо цибулю з перцем, потім додаємо томати й даємо соусу загуснути. Лише тоді робимо лунки для яєць.</p>
+    <blockquote>Яйця готові, коли білок схопився, а жовток ще хитається.</blockquote>
+    <div class="switch-note"><span>Цей рецепт є і російською</span><a href="#" lang="ru">Читать на русском →</a></div>
+    <div class="author"><i>Д</i><div><strong>Дарина Коваленко</strong><p>Пише про домашню кухню й рецепти, які виходять із першого разу.</p></div></div>
+  </article>
+</div>
+
+<footer class="foot">
+  <a class="brand" href="#">Sonnet <b>Cooking</b></a>
+  <nav><a href="#">Про проєкт</a><a href="#">Контакти</a><a href="#">Політика конфіденційності</a></nav>
+</footer>
+
+<p class="note">Телефон · 390 px</p>
+<div class="phone">
+  <div class="top">
+    <button class="burger" type="button" aria-label="Меню">☰</button>
+    <a class="brand" href="#">Sonnet <b>Cooking</b></a>
+    <div class="lang"><a href="#" aria-current="true">УКР</a><a href="#">РУС</a></div>
+  </div>
+  <div class="body">
+    <div class="ph ph--1 p1">проба cursor 1</div>
+    <div class="lead-card"><span class="tag tag--beet">Рецепти</span><h2>Шакшука за пів години</h2></div>
+    <ul class="index">
+      <li><div class="ph ph--4"></div><div><h3>Сирники, які не розпливаються</h3></div></li>
+      <li><div class="ph ph--3"></div><div><h3>Гречка з грибами та цибулею</h3></div></li>
+    </ul>
+  </div>
+</div>
+
+</body>
+</html>

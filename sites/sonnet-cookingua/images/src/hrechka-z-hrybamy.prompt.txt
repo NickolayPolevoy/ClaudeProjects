@@ -1,0 +1,8 @@
+Article: Гречка з грибами та карамелізованою цибулею
+Style: lively editorial food illustration in gouache and coloured pencil: real, tactile ingredients and dishes drawn with visible brush strokes and grain, slightly playful hand-drawn outlines, generous flat background, small loose details such as crumbs, steam, drops and herb leaves
+Palette: #F3F5EE, #2A1630, #B1134F, #F2B705, #1E6B45, #D96B27
+Light: warm soft daylight from the upper left, short soft shadows
+Scene: A round black skillet of buckwheat porridge mixed with sliced browned mushrooms and golden caramelised onion rings, sprigs of dill on top. A wooden spoon rests in it; two whole mushrooms and half an onion lie nearby on a herb-green surface, top view.
+Composition: landscape 1536x1024. Keep the main subject compact in the central square of the frame: the picture is also cropped to a circle or a tall card. Top and bottom ~8% will be cropped to 16:9.
+Do not draw: brand names, packaging logos, recognisable people, long readable text, photo-realistic rendering; any text, letters, numbers, logos, watermarks, signatures, real people, brand products.
+Alt (украинский): Глибока сковорода гречки з грибами та золотистою цибулею, поруч дерев'яна ложка і зелень

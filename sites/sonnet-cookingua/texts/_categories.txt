@@ -1,0 +1,39 @@
+slug: recipes
+name: Рецепти
+description: Прості покрокові рецепти: щоденні страви й дещо незвичне, без складної техніки та рідкісних продуктів.
+
+slug: world-cuisines
+name: Кухні світу
+description: Як готують і їдять у різних країнах: головні страви, інгредієнти та звички за столом.
+
+slug: exotic
+name: Екзотика
+description: Незвичні плоди, ферментовані продукти та інші знахідки, які в нас куштують рідко.
+
+slug: products
+name: Продукти
+description: Як вибирати, зберігати й використовувати те, з чого готується щоденна їжа.
+
+slug: recipes-ru
+lang: ru
+translation_of: recipes
+name: Рецепты
+description: Простые пошаговые рецепты: ежедневные блюда и кое-что необычное, без сложной техники и редких продуктов.
+
+slug: world-cuisines-ru
+lang: ru
+translation_of: world-cuisines
+name: Кухни мира
+description: Как готовят и едят в разных странах: главные блюда, ингредиенты и привычки за столом.
+
+slug: exotic-ru
+lang: ru
+translation_of: exotic
+name: Экзотика
+description: Необычные плоды, ферментированные продукты и другие находки, которые у нас пробуют редко.
+
+slug: products-ru
+lang: ru
+translation_of: products
+name: Продукты
+description: Как выбирать, хранить и использовать то, из чего готовится повседневная еда.

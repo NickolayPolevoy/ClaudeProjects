@@ -29,6 +29,13 @@
  *  - site.json → privacy_page (slug страницы) — в «Настройки → Конфиденциальность» (wp_page_for_privacy_policy);
  *  - Rank Math: картинка превью по умолчанию и логотип организации в JSON-LD, если не заданы, — иконка сайта
  *    (иначе у главной, рубрик и авторов нет og:image, а у Organization нет logo).
+ *
+ * Несколько языков (site.json → languages; Polylang, сначала i18n_setup.php):
+ *  - у перевода в texts/ и в _categories.txt поля lang: и translation_of: <slug оригинала>; type, category, author,
+ *    date и order перевод берёт у оригинала, картинку — тоже (копия вложения со своим alt);
+ *  - _authors.json → translations.<язык>.{display_name, description};
+ *  - site.json → translations.<язык>.{tagline, home_description, default_category, rank_math} — переводы строк;
+ *  - меню каждого языка строится из site.json → menus с переводами рубрик и страниц.
  */
 
 require_once ABSPATH . 'wp-admin/includes/media.php';
@@ -44,6 +51,14 @@ if ( ! is_dir( $texts_dir ) ) {
 	WP_CLI::error( "Нет папки $texts_dir" );
 }
 $manifest = is_readable( $site_dir . '/site.json' ) ? json_decode( file_get_contents( $site_dir . '/site.json' ), true ) : array();
+
+require_once __DIR__ . '/i18n.php';
+$lang_default = gdi_default_lang( $manifest ); // '' — сайт одноязычный.
+if ( '' !== $lang_default ) {
+	gdi_require_languages( $manifest );
+}
+$term_tr = array(); // slug рубрики-оригинала => язык => slug перевода.
+$post_tr = array(); // slug материала-оригинала => язык => slug перевода.
 
 // Rank Math стоит на каждом сайте и печатает всё SEO (тема только дополняет его, brief.md → «SEO»).
 // Настройки, одинаковые для всех сайтов; site.json → rank_math — только строки на языке сайта и переопределения.
@@ -205,6 +220,9 @@ if ( is_readable( $cat_file ) ) {
 			$c[ trim( $k ) ] = trim( $v );
 		}
 		$term = get_term_by( 'slug', $c['slug'], 'category' );
+		if ( ! empty( $c['translation_of'] ) ) {
+			$term_tr[ $c['translation_of'] ][ $c['lang'] ] = $c['slug'];
+		}
 		if ( $term ) {
 			wp_update_term( $term->term_id, 'category', array( 'name' => $c['name'], 'description' => $c['description'] ?? '' ) );
 			$cat_ids[ $c['slug'] ] = (int) $term->term_id;
@@ -216,7 +234,17 @@ if ( is_readable( $cat_file ) ) {
 			$cat_ids[ $c['slug'] ] = (int) $res['term_id'];
 			WP_CLI::log( "рубрика создана: {$c['slug']}" );
 		}
+		if ( '' !== $lang_default ) {
+			pll_set_term_language( $cat_ids[ $c['slug'] ], $c['lang'] ?? $lang_default );
+		}
 	}
+}
+foreach ( $term_tr as $original => $per_lang ) {
+	$group = array( $lang_default => $cat_ids[ $original ] );
+	foreach ( $per_lang as $lang => $slug ) {
+		$group[ $lang ] = $cat_ids[ $slug ];
+	}
+	pll_save_term_translations( $group );
 }
 
 // 1a. Стандартная рубрика: ядро создаёт её английской («Uncategorized»), на сайте она видна в адресах и архивах.
@@ -234,6 +262,9 @@ if ( ! empty( $default_cat['name'] ) ) {
 		);
 		WP_CLI::log( "стандартная рубрика: {$default_cat['name']}" );
 	}
+}
+if ( '' !== $lang_default ) {
+	gdi_translate_default_category( $manifest );
 }
 
 // 2. Авторы.
@@ -269,6 +300,11 @@ if ( is_readable( $auth_file ) ) {
 			}
 			WP_CLI::log( "автор создан: {$a['login']} #{$uid}" );
 		}
+		foreach ( (array) ( $a['translations'] ?? array() ) as $lang => $t ) {
+			// Имя переводит тема (мета display_name_<язык>), биографию — Polylang (description_<язык>).
+			update_user_meta( $uid, "display_name_$lang", wp_slash( $t['display_name'] ?? '' ) );
+			update_user_meta( $uid, "description_$lang", wp_slash( $t['description'] ?? '' ) );
+		}
 		$authors[ $a['login'] ] = (int) $uid;
 		foreach ( (array) ( $a['categories'] ?? array() ) as $cs ) {
 			$cat_authors[ $cs ][] = $a['login'];
@@ -281,8 +317,29 @@ $ids     = array();
 $missing = array();
 $counts = array( 'created' => 0, 'kept' => 0, 'updated' => 0, 'author_fixed' => 0, 'future' => 0, 'replaced' => 0 );
 $now     = current_time( 'timestamp' );
-foreach ( glob( $texts_dir . '/[0-9]*.txt' ) as $file ) {
-	$m    = gdi_parse( $file );
+$materials = array_map( 'gdi_parse', glob( $texts_dir . '/[0-9]*.txt' ) );
+if ( '' !== $lang_default ) {
+	$by_slug = array_column( $materials, null, 'slug' );
+	foreach ( $materials as &$item ) {
+		if ( empty( $item['translation_of'] ) ) {
+			$item['lang'] = $item['lang'] ?? $lang_default;
+			continue;
+		}
+		$source = $by_slug[ $item['translation_of'] ] ?? null;
+		if ( ! $source || empty( $item['lang'] ) ) {
+			WP_CLI::error( "{$item['slug']}: нет оригинала {$item['translation_of']} или поля lang" );
+		}
+		$item += array_intersect_key( $source, array_flip( array( 'type', 'author', 'date', 'order' ) ) );
+		if ( empty( $item['category'] ) && ! empty( $source['category'] ) ) {
+			$item['category'] = $term_tr[ $source['category'] ][ $item['lang'] ] ?? $source['category'];
+		}
+		$post_tr[ $item['translation_of'] ][ $item['lang'] ] = $item['slug'];
+	}
+	unset( $item );
+	// Оригиналы раньше переводов: переводу нужна уже загруженная картинка оригинала.
+	usort( $materials, fn( $a, $b ) => ( empty( $a['translation_of'] ) ? 0 : 1 ) <=> ( empty( $b['translation_of'] ) ? 0 : 1 ) );
+}
+foreach ( $materials as $m ) {
 	$type = $m['type'] ?? 'post';
 	$id   = gdi_find( $m['slug'], $type );
 
@@ -325,12 +382,15 @@ foreach ( glob( $texts_dir . '/[0-9]*.txt' ) as $file ) {
 		if ( ! empty( $m['tags'] ) ) {
 			$postarr['tags_input'] = array_map( 'trim', explode( ',', $m['tags'] ) );
 		}
-		$id = wp_insert_post( wp_slash( $postarr ), true );
+		$id = '' !== $lang_default ? pll_insert_post( wp_slash( $postarr ), $m['lang'] ) : wp_insert_post( wp_slash( $postarr ), true );
 		if ( is_wp_error( $id ) ) {
 			WP_CLI::error( $m['slug'] . ': ' . $id->get_error_message() );
 		}
 		++$counts['created'];
 		WP_CLI::log( "создано: {$type} {$m['slug']} #{$id} ({$status})" );
+		if ( '' !== $lang_default && 'post' === $type && ! empty( $m['category'] ) ) {
+			wp_set_post_categories( $id, array( $cat_ids[ $m['category'] ] ) ); // язык уже стоит — рубрика не подменится
+		}
 	} else {
 		++$counts['kept'];
 		if ( $update ) {
@@ -370,8 +430,18 @@ foreach ( glob( $texts_dir . '/[0-9]*.txt' ) as $file ) {
 		}
 	}
 
-	$src   = $images_dir . '/' . $m['slug'] . '.jpg';
 	$thumb = (int) get_post_thumbnail_id( $id );
+	if ( ! empty( $m['translation_of'] ) ) {
+		$source_thumb = (int) get_post_thumbnail_id( $ids[ $m['translation_of'] ] );
+		$att          = $source_thumb ? gdi_media_translation( $source_thumb, $m['lang'], $m['title'], $m['alt'] ?? '' ) : 0;
+		if ( ! $att ) {
+			$missing[] = $m['slug'];
+		} elseif ( $att !== $thumb ) {
+			set_post_thumbnail( $id, $att );
+		}
+		continue;
+	}
+	$src = $images_dir . '/' . $m['slug'] . '.jpg';
 	if ( ! $thumb ) {
 		if ( ! is_readable( $src ) ) {
 			$missing[] = $m['slug'];
@@ -383,6 +453,9 @@ foreach ( glob( $texts_dir . '/[0-9]*.txt' ) as $file ) {
 			continue;
 		}
 		update_post_meta( $att, '_gdi_source_md5', md5_file( $src ) );
+		if ( '' !== $lang_default ) {
+			pll_set_post_language( $att, $lang_default );
+		}
 		set_post_thumbnail( $id, $att );
 	} elseif ( $images && is_readable( $src ) ) {
 		// Замена картинки: файл в images/ изменился с прошлой загрузки.
@@ -400,6 +473,9 @@ foreach ( glob( $texts_dir . '/[0-9]*.txt' ) as $file ) {
 				continue;
 			}
 			update_post_meta( $att, '_gdi_source_md5', $hash );
+			if ( '' !== $lang_default ) {
+				pll_set_post_language( $att, $lang_default );
+			}
 			set_post_thumbnail( $id, $att );
 			++$counts['replaced'];
 			WP_CLI::log( "картинка заменена: {$m['slug']} #{$thumb} → #{$att}" );
@@ -415,6 +491,12 @@ foreach ( glob( $texts_dir . '/[0-9]*.txt' ) as $file ) {
 				)
 			);
 			if ( (int) wp_get_post_parent_id( $thumb ) === (int) $id && ! $elsewhere ) {
+				if ( '' !== $lang_default ) {
+					// Копии старой картинки на других языках: их материалы получат новую ниже.
+					foreach ( array_diff( pll_get_post_translations( $thumb ), array( $thumb ) ) as $copy ) {
+						wp_delete_attachment( $copy, true );
+					}
+				}
 				wp_delete_attachment( $thumb, true );
 			} else {
 				WP_CLI::warning( "{$m['slug']}: старое вложение #{$thumb} оставлено в медиабиблиотеке (не этого материала или используется ещё где-то)" );
@@ -423,10 +505,36 @@ foreach ( glob( $texts_dir . '/[0-9]*.txt' ) as $file ) {
 	}
 }
 
+// 3a. Связать переводы материалов между собой.
+foreach ( $post_tr as $original => $per_lang ) {
+	$group = array( $lang_default => $ids[ $original ] );
+	foreach ( $per_lang as $lang => $slug ) {
+		$group[ $lang ] = $ids[ $slug ];
+	}
+	pll_save_post_translations( $group );
+}
+
 // 4. Меню из site.json: "menus": { "primary": { "name": "Шапка", "items": ["cat:slug", "page:slug", "link:Подпись|https://..."] } }
 // Пункт с "-" в начале ("-cat:slug") — дочерний к ближайшему пункту верхнего уровня выше (подменю).
 $locations = get_theme_mod( 'nav_menu_locations', array() );
+$menu_specs = array(); // array( область, язык, {name, items} )
 foreach ( (array) ( $manifest['menus'] ?? array() ) as $location => $spec ) {
+	$menu_specs[] = array( $location, $lang_default, $spec );
+	foreach ( (array) ( $manifest['languages'] ?? array() ) as $language ) {
+		if ( $language['slug'] !== $lang_default ) {
+			$menu_specs[] = array(
+				$location,
+				$language['slug'],
+				array(
+					'name'  => $spec['name'] . ' (' . strtoupper( $language['slug'] ) . ')',
+					'items' => gdi_translated_menu_items( $spec['items'], $language['slug'], $term_tr, $post_tr ),
+				),
+			);
+		}
+	}
+}
+$menu_langs = array(); // область => язык => id меню
+foreach ( $menu_specs as [ $location, $menu_lang, $spec ] ) {
 	$menu    = wp_get_nav_menu_object( $spec['name'] );
 	$menu_id = $menu ? (int) $menu->term_id : (int) wp_create_nav_menu( $spec['name'] );
 	if ( ! wp_get_nav_menu_items( $menu_id ) ) {
@@ -471,10 +579,17 @@ foreach ( (array) ( $manifest['menus'] ?? array() ) as $location => $spec ) {
 		}
 		WP_CLI::log( "меню заполнено: {$spec['name']}" );
 	}
-	$locations[ $location ] = $menu_id;
+	if ( $menu_lang === $lang_default ) {
+		$locations[ $location ] = $menu_id;
+	}
+	$menu_langs[ $location ][ $menu_lang ] = $menu_id;
 }
 if ( ! empty( $manifest['menus'] ) ) {
-	set_theme_mod( 'nav_menu_locations', $locations );
+	// В админке Polylang отдаёт ещё и служебные ключи «область___язык» — их в настройки темы не пишем.
+	set_theme_mod( 'nav_menu_locations', array_filter( $locations, fn( $k ) => ! str_contains( $k, '___' ), ARRAY_FILTER_USE_KEY ) );
+	if ( '' !== $lang_default ) {
+		gdi_save_menu_languages( $menu_langs );
+	}
 }
 
 // 5. Описание и иконка сайта.
@@ -561,6 +676,12 @@ if ( $rank_math ) {
 		update_option( 'rank-math-options-titles', $titles );
 		WP_CLI::log( 'Rank Math: ' . implode( ', ', $changed ) . ' — иконка сайта' );
 	}
+}
+
+// 10. Переводы названия-описания и строк Rank Math — последними: любое следующее изменение опций Rank Math
+// заставляет Polylang переписать переводы и затирает их строками языка по умолчанию.
+if ( '' !== $lang_default ) {
+	gdi_translate_strings( $manifest, $rank_math );
 }
 
 WP_CLI::log( sprintf( 'создано %d, уже было %d (обновлено %d), автор исправлен у %d, запланировано %d, картинок заменено %d', $counts['created'], $counts['kept'], $counts['updated'], $counts['author_fixed'], $counts['future'], $counts['replaced'] ) );

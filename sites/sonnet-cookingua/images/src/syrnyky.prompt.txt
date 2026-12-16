@@ -1,0 +1,8 @@
+Article: Сирники, які не розпливаються на сковороді
+Style: lively editorial food illustration in gouache and coloured pencil: real, tactile ingredients and dishes drawn with visible brush strokes and grain, slightly playful hand-drawn outlines, generous flat background, small loose details such as crumbs, steam, drops and herb leaves
+Palette: #F3F5EE, #2A1630, #B1134F, #F2B705, #1E6B45, #D96B27
+Light: warm soft daylight from the upper left, short soft shadows
+Scene: A round ceramic plate with a stack of thick golden-brown cottage cheese pancakes, a spoonful of white sour cream on top, raspberries and blueberries around, a dusting of sugar. A small cup of tea and a folded striped napkin beside it, seen from a three-quarter angle.
+Composition: landscape 1536x1024. Keep the main subject compact in the central square of the frame: the picture is also cropped to a circle or a tall card. Top and bottom ~8% will be cropped to 16:9.
+Do not draw: brand names, packaging logos, recognisable people, long readable text, photo-realistic rendering; any text, letters, numbers, logos, watermarks, signatures, real people, brand products.
+Alt (украинский): Тарілка рум'яних сирників зі сметаною та ягодами, поруч чашка й серветка

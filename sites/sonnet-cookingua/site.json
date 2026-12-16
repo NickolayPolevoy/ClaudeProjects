@@ -1,0 +1,80 @@
+{
+  "site": "sonnet-cookingua",
+  "local_path": "E:\\LocalWP_SitesTemp\\sonnet-cookingua",
+  "domain": "sonnet-cookingua.local",
+  "theme": "sonnet-cookingua",
+  "title": "Sonnet Cooking",
+  "language": "uk",
+  "region": "UA",
+  "locale": "uk-UA",
+  "timezone": "Europe/Kyiv",
+  "admin_language": true,
+  "content": "starter",
+  "home": "feed",
+  "comments": false,
+  "default_category": {
+    "slug": "notes",
+    "name": "Нотатки"
+  },
+  "privacy_page": "privacy-policy",
+  "design": {
+    "method": "scratch",
+    "site_type": "медиа о еде, лента из четырёх рубрик; визуал «рынок и эмаль»",
+    "mockup": "a"
+  },
+  "languages": [
+    { "slug": "uk", "locale": "uk", "html": "uk-UA", "name": "Українська", "flag": "ua", "default": true },
+    { "slug": "ru", "locale": "ru_RU", "html": "ru-UA", "name": "Русский", "flag": "ru" }
+  ],
+  "tagline": "Кухні світу та прості рецепти",
+  "home_description": "Кухні світу, незвичні продукти та прості рецепти на щодень: що приготувати, як вибрати інгредієнти й чим здивувати гостей без зайвого клопоту.",
+  "rank_math": {
+    "titles": {
+      "404_title": "Сторінку не знайдено %sep% %sitename%",
+      "search_title": "Пошук: %search_query% %page% %sep% %sitename%"
+    }
+  },
+  "translations": {
+    "ru": {
+      "default_category": "Заметки",
+      "tagline": "Кухни мира и простые рецепты",
+      "home_description": "Кухни мира, необычные продукты и простые рецепты на каждый день: что приготовить, как выбрать ингредиенты и чем удивить гостей без лишних хлопот.",
+      "rank_math": {
+        "titles": {
+          "404_title": "Страница не найдена %sep% %sitename%",
+          "search_title": "Поиск: %search_query% %page% %sep% %sitename%"
+        }
+      }
+    }
+  },
+  "palette": {
+    "paper": "#F3F5EE",
+    "ink": "#2A1630",
+    "beet": "#B1134F",
+    "saffron": "#F2B705",
+    "herb": "#1E6B45",
+    "enamel": "#FFFFFF",
+    "line": "#D9DDCF"
+  },
+  "menus": {
+    "primary": {
+      "name": "Шапка",
+      "items": ["cat:recipes", "cat:world-cuisines", "cat:exotic", "cat:products", "page:about"]
+    },
+    "footer": {
+      "name": "Подвал",
+      "items": ["page:about", "page:contact", "page:privacy-policy"]
+    },
+    "home_sections": {
+      "name": "Секции главной",
+      "items": ["cat:recipes", "cat:world-cuisines", "cat:exotic", "cat:products", "page:about"]
+    }
+  },
+  "images": {
+    "provider": "cursor",
+    "style": "lively editorial food illustration in gouache and coloured pencil: real, tactile ingredients and dishes drawn with visible brush strokes and grain, slightly playful hand-drawn outlines, generous flat background, small loose details such as crumbs, steam, drops and herb leaves",
+    "palette": ["#F3F5EE", "#2A1630", "#B1134F", "#F2B705", "#1E6B45", "#D96B27"],
+    "light": "warm soft daylight from the upper left, short soft shadows",
+    "avoid": "brand names, packaging logos, recognisable people, long readable text, photo-realistic rendering"
+  }
+}

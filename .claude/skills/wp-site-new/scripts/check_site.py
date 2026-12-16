@@ -10,6 +10,8 @@ SEO на сайтах печатает Rank Math (стоит на каждом, 
 администратора: это значит, что 404 решили поздно и Rank Math успел посчитать своё), архив года — 301 на главную,
 адрес записи заглавными — 301, /wp-json/wp/v2/users и /author/<админ>/ — 404, админа нет в карте,
 lang, og:locale и inLanguage в JSON-LD.
+Несколько языков: --alt /ru/=ru-UA (можно повторять) — lang/og:locale/inLanguage и hreflang главной этого языка,
+/ru/page/2/ — 404, карта сайта содержит страницы этого языка.
 Код выхода 1, если есть замечания. Запросы без редиректов, браузер не нужен (на «настоящем» домене через hosts
 браузеры дают ERR_BLOCKED_BY_CLIENT, urllib — нет).
 """
@@ -56,6 +58,8 @@ def main():
     ap.add_argument("base")
     ap.add_argument("--admin", help="логин администратора (регистр не важен): его архив гостю должен быть 404")
     ap.add_argument("--lang", help="ожидаемый lang (site.json → locale), например ru-RU")
+    ap.add_argument("--alt", action="append", default=[], metavar="/ru/=ru-UA",
+                    help="главная другого языка и её ожидаемый lang (для сайта с несколькими языками)")
     a = ap.parse_args()
     base = a.base.rstrip("/")
 
@@ -175,6 +179,35 @@ def main():
         problems.append(f"inLanguage в JSON-LD {in_lang}, а не {a.lang} (фильтр rank_math/schema/language)")
     if re.search(r'rel=["\']next["\'][^>]*/page/2/|/page/2/["\'][^>]*rel=["\']next', b):
         problems.append('на главной rel="next" на /page/2/ (это 404)')
+
+    for spec in a.alt:
+        prefix, _, want = spec.partition("=")
+        prefix = "/" + prefix.strip("/") + "/"
+        st, b, _ = get(base + prefix)
+        if st != 200:
+            problems.append(f"{prefix}: {st}")
+            continue
+        got = re.search(r'<html[^>]*\blang="([^"]+)"', b)
+        got = got.group(1) if got else None
+        og = re.search(r'og:locale" content="([^"]+)"', b)
+        og = og.group(1) if og else None
+        in_alt = sorted(set(re.findall(r'"inLanguage":"([^"]+)"', b)))
+        print(f"{prefix}: lang {got}, og:locale {og}, inLanguage {', '.join(in_alt)}")
+        if want and (got != want or og != want.replace("-", "_") or in_alt != [want]):
+            problems.append(f"{prefix}: lang/og:locale/inLanguage не {want}")
+        for label, body in (("/", home_body), (prefix, b)):
+            tags = set(re.findall(r'hreflang="([^"]+)"', " ".join(re.findall(r'<link rel="alternate"[^>]*>', body))))
+            if len(tags - {"x-default"}) < 2:
+                problems.append(f"{label}: нет пары hreflang ({sorted(tags)})")
+        if not any(u.startswith(base + prefix) for u in urls):
+            problems.append(f"в карте сайта нет страниц {prefix}")
+        title = TITLE.search(b)
+        if title and html.unescape(title.group(1)).strip() == home_title:
+            problems.append(f"{prefix}: заголовок вкладки тот же, что у главной языка по умолчанию")
+        st = get(base + prefix + "page/2/")[0]
+        print(f"{prefix}page/2/: {st}")
+        if st != 404:
+            problems.append(f"{prefix}page/2/: {st}, ожидалось 404")
 
     for p in problems:
         print("ЗАМЕЧАНИЕ:", p)
