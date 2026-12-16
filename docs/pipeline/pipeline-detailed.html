@@ -229,7 +229,7 @@
       <div class="io"><span class="f">texts/_authors.json</span></div></div>
     <div class="ar"></div>
     <div class="st" style="flex-grow:1.5"><h4><span class="no">3</span>Тексты</h4>
-      <p>Файл на материал: шапка (title, seo_title, slug, type, category, author, date, tags, excerpt, alt, motif, order) + текст. Язык и реалии региона; 350–600 слов, анонс 120–160 знаков, вкладка ≤ 60; 1–3 ссылки на свои статьи.</p>
+      <p>Файл на материал: шапка (title, seo_title, slug, type, category, author, date, tags, excerpt, alt, motif, order) + текст. Язык и реалии региона; 350–600 слов, анонс 120–160 знаков, вкладка ≤ 60; 1–3 ссылки на свои статьи — только на вышедшие раньше.</p>
       <div class="io"><span class="f">texts/NN-&lt;slug&gt;.txt</span></div></div>
     <div class="ar"></div>
     <div class="st"><h4><span class="no">4</span>Даты</h4>
@@ -242,7 +242,7 @@
       <p>_site-icon, если её ещё нет (тот же скилл).</p></div>
     <div class="ar"></div>
     <div class="st"><h4><span class="no">7</span>Проверка текстов</h4>
-      <p>Код 1 — ошибки (поля, длина, ссылка в несуществующий slug, нет картинки). Предупреждения разобрать.</p>
+      <p>Код 1 — ошибки (поля, длина, ссылка в несуществующий slug, нет картинки). Предупреждения разобрать (в т. ч. ссылка на запись, что выйдет позже; &lt; 3 опубликованных в рубрике).</p>
       <div class="io"><span class="s">check_content.py sites/&lt;сайт&gt;</span></div></div>
     <div class="ar"></div>
     <div class="st wpst" style="flex-grow:1.9"><h4><span class="no">8</span>Импорт в WordPress</h4>

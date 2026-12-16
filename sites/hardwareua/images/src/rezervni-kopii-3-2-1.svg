@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7F4EE"/>
+      <stop offset="1" stop-color="#ECE6DA"/>
+    </linearGradient>
+    <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4A3DA6"/>
+      <stop offset="1" stop-color="#2C2370"/>
+    </linearGradient>
+    <g id="folder">
+      <path d="M0 0 H62 L78 20 H160 V128 H0 Z" fill="#C4571F" stroke="#1E1C1A" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M0 40 H160 V128 H0 Z" fill="#F0B48C" stroke="#1E1C1A" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="20" y="10" width="110" height="40" fill="#FBFAF6" stroke="#1E1C1A" stroke-width="2"/>
+      <path d="M0 40 H160 V128 H0 Z" fill="#F0B48C" stroke="#1E1C1A" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <ellipse cx="800" cy="640" rx="700" ry="220" fill="#E2DDD2" opacity="0.55"/>
+
+  <!-- мідні доріжки -->
+  <g fill="none" stroke="#C4571F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M610 460 H700 V630 H760"/>
+    <path d="M980 630 H1060 V440 H1200 V390"/>
+    <path d="M420 300 V200 H1060 V260"/>
+  </g>
+  <g fill="#C4571F" stroke="#1E1C1A" stroke-width="3">
+    <circle cx="700" cy="630" r="11"/>
+    <circle cx="1060" cy="440" r="11"/>
+    <circle cx="420" cy="200" r="11"/>
+    <circle cx="1060" cy="200" r="11"/>
+  </g>
+
+  <!-- ноутбук -->
+  <ellipse cx="410" cy="672" rx="300" ry="26" fill="#1E1C1A" opacity="0.12"/>
+  <rect x="200" y="300" width="420" height="300" rx="16" fill="#1E1C1A"/>
+  <rect x="220" y="320" width="380" height="260" rx="8" fill="url(#chip)"/>
+  <path d="M150 600 H670 L720 650 H100 Z" fill="#E2DDD2" stroke="#1E1C1A" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="360" y="612" width="100" height="10" rx="5" fill="#1E1C1A" opacity="0.25"/>
+  <use href="#folder" transform="translate(330 380)"/>
+
+  <!-- зовнішній диск -->
+  <ellipse cx="870" cy="732" rx="150" ry="20" fill="#1E1C1A" opacity="0.12"/>
+  <rect x="760" y="560" width="220" height="160" rx="22" fill="url(#chip)" stroke="#1E1C1A" stroke-width="4"/>
+  <circle cx="950" cy="690" r="8" fill="#F0B48C"/>
+  <rect x="780" y="580" width="180" height="12" rx="6" fill="#7D72C9" opacity="0.6"/>
+  <use href="#folder" transform="translate(800 440) scale(0.88)"/>
+
+  <!-- хмара -->
+  <g fill="none" stroke="#1E1C1A" stroke-width="8">
+    <circle cx="1120" cy="320" r="60"/>
+    <circle cx="1210" cy="270" r="95"/>
+    <circle cx="1320" cy="310" r="70"/>
+    <rect x="1120" y="300" width="200" height="80"/>
+  </g>
+  <g fill="#FBFAF6">
+    <circle cx="1120" cy="320" r="60"/>
+    <circle cx="1210" cy="270" r="95"/>
+    <circle cx="1320" cy="310" r="70"/>
+    <rect x="1120" y="300" width="200" height="80"/>
+  </g>
+  <ellipse cx="1190" cy="220" rx="40" ry="14" fill="#E2DDD2"/>
+  <use href="#folder" transform="translate(1150 250) scale(0.82)"/>
+</svg>

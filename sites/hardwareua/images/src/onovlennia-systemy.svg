@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7F4EE"/>
+      <stop offset="1" stop-color="#ECE6DA"/>
+    </linearGradient>
+    <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4A3DA6"/>
+      <stop offset="1" stop-color="#2C2370"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <ellipse cx="800" cy="680" rx="700" ry="210" fill="#E2DDD2" opacity="0.6"/>
+
+  <!-- кабель до диска -->
+  <path d="M1080 650 C1160 650 1150 700 1210 700" fill="none" stroke="#1E1C1A" stroke-width="14" stroke-linecap="round"/>
+  <path d="M1080 650 C1160 650 1150 700 1210 700" fill="none" stroke="#C4571F" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- ноутбук -->
+  <ellipse cx="800" cy="726" rx="380" ry="28" fill="#1E1C1A" opacity="0.12"/>
+  <rect x="510" y="160" width="580" height="400" rx="20" fill="#1E1C1A"/>
+  <rect x="532" y="182" width="536" height="356" rx="8" fill="#FBFAF6"/>
+  <!-- кругова стрілка оновлення -->
+  <path d="M800 260 a100 100 0 1 1 -96 72" fill="none" stroke="#3B2F8F" stroke-width="30" stroke-linecap="round"/>
+  <path d="M668 300 L712 352 L740 286 Z" fill="#3B2F8F" stroke="#3B2F8F" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="800" cy="360" r="26" fill="#C4571F"/>
+  <rect x="640" y="490" width="320" height="16" rx="8" fill="#E2DDD2"/>
+  <rect x="640" y="490" width="210" height="16" rx="8" fill="#7D72C9"/>
+  <path d="M450 560 H1150 L1210 680 H390 Z" fill="#E2DDD2" stroke="#1E1C1A" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="700" y="640" width="200" height="24" rx="6" fill="#FBFAF6" stroke="#1E1C1A" stroke-width="2"/>
+  <g fill="#FBFAF6" stroke="#1E1C1A" stroke-width="2" opacity="0.9">
+    <path d="M480 576 H1120 L1136 606 H464 Z"/>
+  </g>
+
+  <!-- шестерні -->
+  <g transform="translate(300 600)">
+    <circle r="96" fill="none" stroke="#1E1C1A" stroke-width="40" stroke-dasharray="26 24"/>
+    <circle r="96" fill="none" stroke="#C4571F" stroke-width="32" stroke-dasharray="20 30" stroke-dashoffset="-3"/>
+    <circle r="88" fill="#C4571F" stroke="#1E1C1A" stroke-width="4"/>
+    <circle r="34" fill="#F4F1EA" stroke="#1E1C1A" stroke-width="4"/>
+  </g>
+  <g transform="translate(440 470)">
+    <circle r="56" fill="none" stroke="#1E1C1A" stroke-width="30" stroke-dasharray="18 17"/>
+    <circle r="56" fill="none" stroke="#F0B48C" stroke-width="24" stroke-dasharray="13 22" stroke-dashoffset="-2"/>
+    <circle r="50" fill="#F0B48C" stroke="#1E1C1A" stroke-width="4"/>
+    <circle r="18" fill="#F4F1EA" stroke="#1E1C1A" stroke-width="4"/>
+  </g>
+
+  <!-- зовнішній диск -->
+  <ellipse cx="1310" cy="762" rx="130" ry="16" fill="#1E1C1A" opacity="0.12"/>
+  <rect x="1200" y="640" width="220" height="110" rx="18" fill="url(#chip)" stroke="#1E1C1A" stroke-width="4"/>
+  <rect x="1220" y="656" width="180" height="10" rx="5" fill="#7D72C9" opacity="0.6"/>
+  <circle cx="1390" cy="728" r="8" fill="#F0B48C"/>
+</svg>

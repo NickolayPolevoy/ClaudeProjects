@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7F4EE"/>
+      <stop offset="1" stop-color="#ECE6DA"/>
+    </linearGradient>
+    <linearGradient id="bubble" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4A3DA6"/>
+      <stop offset="1" stop-color="#2C2370"/>
+    </linearGradient>
+    <g id="card">
+      <rect x="-30" y="-128" width="60" height="128" rx="7" fill="#FBFAF6" stroke="#1E1C1A" stroke-width="3"/>
+      <path d="M0 -84 l12 20 -12 20 -12 -20 z" fill="#C4571F"/>
+    </g>
+    <g id="card2">
+      <rect x="-30" y="-128" width="60" height="128" rx="7" fill="#FBFAF6" stroke="#1E1C1A" stroke-width="3"/>
+      <circle cx="0" cy="-64" r="13" fill="#7D72C9"/>
+    </g>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <ellipse cx="800" cy="640" rx="680" ry="230" fill="#E2DDD2" opacity="0.55"/>
+
+  <!-- бульбашка чат-бота -->
+  <rect x="400" y="560" width="600" height="200" rx="60" fill="#1E1C1A" opacity="0.1" transform="translate(22 18)"/>
+  <path d="M460 560 H940 a60 60 0 0 1 60 60 V700 a60 60 0 0 1 -60 60 H560 L470 820 L490 760 H460 a60 60 0 0 1 -60 -60 V620 a60 60 0 0 1 60 -60 Z" fill="url(#bubble)" stroke="#1E1C1A" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="#7D72C9">
+    <circle cx="620" cy="660" r="20"/>
+    <circle cx="700" cy="660" r="20"/>
+    <circle cx="780" cy="660" r="20"/>
+  </g>
+
+  <!-- хиткий будиночок із карт -->
+  <g transform="rotate(-4 700 560)">
+    <use href="#card" transform="translate(555 560) rotate(18)"/>
+    <use href="#card2" transform="translate(605 560) rotate(-18)"/>
+    <use href="#card2" transform="translate(695 560) rotate(18)"/>
+    <use href="#card" transform="translate(745 560) rotate(-18)"/>
+    <use href="#card" transform="translate(835 560) rotate(18)"/>
+    <use href="#card2" transform="translate(885 560) rotate(-18)"/>
+    <rect x="540" y="424" width="360" height="14" rx="5" fill="#F0B48C" stroke="#1E1C1A" stroke-width="3"/>
+    <use href="#card2" transform="translate(625 424) rotate(18)"/>
+    <use href="#card" transform="translate(675 424) rotate(-18)"/>
+    <use href="#card" transform="translate(765 424) rotate(18)"/>
+    <use href="#card2" transform="translate(815 424) rotate(-18)"/>
+    <rect x="610" y="288" width="220" height="14" rx="5" fill="#F0B48C" stroke="#1E1C1A" stroke-width="3"/>
+    <use href="#card" transform="translate(695 288) rotate(18)"/>
+    <use href="#card2" transform="translate(745 288) rotate(-22)"/>
+  </g>
+  <!-- карта, що падає -->
+  <use href="#card" transform="translate(990 380) rotate(52)"/>
+  <g stroke="#1E1C1A" stroke-width="3" stroke-linecap="round" opacity="0.5">
+    <path d="M960 250 q16 -20 32 0"/>
+    <path d="M1010 290 q14 -16 28 0"/>
+  </g>
+
+  <!-- лупа -->
+  <ellipse cx="1330" cy="740" rx="140" ry="18" fill="#1E1C1A" opacity="0.12"/>
+  <g transform="translate(1230 380) rotate(-35)">
+    <rect x="-24" y="140" width="48" height="240" rx="22" fill="#C4571F" stroke="#1E1C1A" stroke-width="4"/>
+    <rect x="-16" y="140" width="14" height="230" rx="7" fill="#F0B48C" opacity="0.6"/>
+    <rect x="-30" y="122" width="60" height="34" rx="8" fill="#7D72C9" stroke="#1E1C1A" stroke-width="4"/>
+    <circle cx="0" cy="0" r="128" fill="#FBFAF6" fill-opacity="0.55" stroke="#1E1C1A" stroke-width="18"/>
+    <circle cx="0" cy="0" r="128" fill="none" stroke="#3B2F8F" stroke-width="9"/>
+    <path d="M-70 -50 a90 90 0 0 1 60 -45" fill="none" stroke="#FBFAF6" stroke-width="12" stroke-linecap="round"/>
+  </g>
+</svg>

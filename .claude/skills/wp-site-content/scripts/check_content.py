@@ -3,6 +3,7 @@
 Запуск: python check_content.py <sites/<сайт>> [--min-words 200]
 Порог слов — нижняя граница против «одной фразы»; для новых статей цель 350–600 слов.
 Выход с кодом 1, если есть ошибки. Предупреждения не блокируют.
+«Сейчас» для запланированных записей — время в site.json → timezone (если оно известно Python), иначе локальное.
 """
 import argparse
 import json
@@ -38,11 +39,19 @@ def main():
     texts, images = site / "texts", site / "images"
     errors, warns = [], []
 
-    lang, provider = "ru", "svg"
+    lang, provider, tz = "ru", "svg", None
     if (site / "site.json").exists():
         manifest = json.loads((site / "site.json").read_text(encoding="utf-8"))
         lang = manifest.get("language", "ru")
         provider = manifest.get("images", {}).get("provider", "svg")
+        tz = manifest.get("timezone")
+    now = datetime.now()
+    if tz:
+        try:
+            from zoneinfo import ZoneInfo
+            now = datetime.now(ZoneInfo(tz)).replace(tzinfo=None)
+        except Exception:
+            pass
 
     cats = set(re.findall(r"^slug: (.+)$", (texts / "_categories.txt").read_text(encoding="utf-8"), re.M)) \
         if (texts / "_categories.txt").exists() else set()
@@ -51,6 +60,8 @@ def main():
         authors = {x["login"]: x for x in json.loads((texts / "_authors.json").read_text(encoding="utf-8"))}
 
     slugs, motifs, per_cat, links = {}, {}, {}, {}
+    dates = {}        # slug -> дата публикации; запись с датой в будущем импорт сделает «Запланировано»
+    future_cat = {}   # рубрика -> даты запланированных записей
     for f in sorted(texts.glob("[0-9]*.txt")):
         meta, body = parse(f)
         if meta is None:
@@ -96,12 +107,15 @@ def main():
                 elif cat not in authors[au].get("categories", []):
                     warns.append(f"{f.name}: автор {au} не закреплён за рубрикой {cat}")
             try:
-                datetime.strptime(meta.get("date", ""), "%Y-%m-%d %H:%M:%S")
+                when = datetime.strptime(meta.get("date", ""), "%Y-%m-%d %H:%M:%S")
+                dates[slug] = when
+                if when > now:
+                    future_cat.setdefault(cat, []).append(when)
             except ValueError:
                 errors.append(f"{f.name}: дата не в формате YYYY-MM-DD HH:MM:SS")
 
         found = LINK.findall(body)
-        links[f.name] = (kind, [href for _, href in found])
+        links[f.name] = (kind, [href for _, href in found], slug)
         body = LINK.sub(r"\1", body)
         words = len(re.findall(r"\w+", body))
         min_words = a.min_words if kind == "post" else a.min_words // 2
@@ -135,22 +149,35 @@ def main():
                 errors.append(f"{f.name}: картинка {w}x{h}, нужно от 1200 по широкой стороне")
 
     # Ссылки [подпись](/slug/) и [подпись](/category/<рубрика>/) должны вести на существующие материалы.
-    for name, (kind, hrefs) in links.items():
+    # Ссылка на запланированную запись из материала, который выходит раньше неё, до её даты ведёт на 404.
+    for name, (kind, hrefs, own) in links.items():
         internal = [h for h in hrefs if h.startswith("/")]
         for h in internal:
             parts = [x for x in h.split("#")[0].split("?")[0].split("/") if x]
             ok = (len(parts) == 1 and parts[0] in slugs) or (len(parts) == 2 and parts[0] == "category" and parts[1] in cats) or not parts
             if not ok:
                 errors.append(f"{name}: ссылка {h} никуда не ведёт (нет такого slug/рубрики)")
+            elif len(parts) == 1 and parts[0] in dates and dates[parts[0]] > now:
+                target = dates[parts[0]]
+                if dates.get(own, now) < target:
+                    warns.append(f"{name}: ссылка {h} на запланированную запись ({target:%d.%m %H:%M}) — до её выхода это 404; "
+                                 f"убрать и дописать после выхода (импорт с update)")
         for h in hrefs:
             if not h.startswith(("/", "https://")):
                 errors.append(f"{name}: ссылка {h} — нужен путь от корня (/slug/) или https://")
         if kind == "post" and not internal:
             warns.append(f"{name}: нет ни одной ссылки на другие материалы сайта")
 
-    for cat in cats:
-        if per_cat.get(cat, 0) and per_cat[cat] < 3:
-            warns.append(f"рубрика {cat}: {per_cat[cat]} записи, на главной нужно от 3")
+    for cat in sorted(cats):
+        total = per_cat.get(cat, 0)
+        planned = sorted(future_cat.get(cat, []))
+        published = total - len(planned)
+        if total and published < 3:
+            msg = f"рубрика {cat}: опубликовано {published}, на главной нужно от 3"
+            if planned:
+                full = planned[2 - published] if len(planned) > 2 - published else None
+                msg += f"; запланировано ещё {len(planned)}" + (f", ряд заполнится {full:%d.%m}" if full else "")
+            warns.append(msg)
     if (site / "site.json").exists() and not (images / "_site-icon.png").exists():
         warns.append("нет images/_site-icon.png (скилл wp-site-images)")
 

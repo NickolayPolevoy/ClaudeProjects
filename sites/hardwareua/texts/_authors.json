@@ -1,0 +1,50 @@
+[
+  {
+    "login": "yarema-lisovyi",
+    "display_name": "Ярема Лісовий",
+    "first_name": "Ярема",
+    "last_name": "Лісовий",
+    "description": "Пояснює, як влаштовані мовні моделі й повсякденні застосунки, і перевіряє поради на власних пристроях.",
+    "categories": ["shtuchnyi-intelekt", "soft"]
+  },
+  {
+    "login": "solomiia-kravets",
+    "display_name": "Соломія Кравець",
+    "first_name": "Соломія",
+    "last_name": "Кравець",
+    "description": "Пише про те, як штучний інтелект і смартфони змінюють роботу, навчання та сімейні звички.",
+    "categories": ["shtuchnyi-intelekt", "suspilstvo"]
+  },
+  {
+    "login": "ostap-diachyshyn",
+    "display_name": "Остап Дячишин",
+    "first_name": "Остап",
+    "last_name": "Дячишин",
+    "description": "Розбирає техніку зсередини: акумулятори, процесори, енергетику і те, як наукові ідеї доходять до прилавка.",
+    "categories": ["zalizo", "nauka"]
+  },
+  {
+    "login": "myroslava-haiduk",
+    "display_name": "Мирослава Гайдук",
+    "first_name": "Мирослава",
+    "last_name": "Гайдук",
+    "description": "Пише про гаджети й захист акаунтів: як налаштувати пристрій так, щоб він довше служив і менше ризикував.",
+    "categories": ["zalizo", "bezpeka"]
+  },
+  {
+    "login": "danylo-prokopchuk",
+    "display_name": "Данило Прокопчук",
+    "first_name": "Данило",
+    "last_name": "Прокопчук",
+    "description": "Розповідає про сервіси, підписки й шахрайські схеми — з практичними кроками замість загальних застережень.",
+    "categories": ["soft", "bezpeka"]
+  },
+  {
+    "login": "veronika-savchyn",
+    "display_name": "Вероніка Савчин",
+    "first_name": "Вероніка",
+    "last_name": "Савчин",
+    "description": "Пише про науку, енергетику й цифрову державу: що вже працює, а що поки лишається обіцянкою.",
+    "categories": ["nauka", "suspilstvo"]
+  }
+]

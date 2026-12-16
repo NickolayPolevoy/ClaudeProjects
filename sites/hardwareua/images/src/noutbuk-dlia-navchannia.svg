@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7F4EE"/>
+      <stop offset="1" stop-color="#ECE6DA"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8A80D2"/>
+      <stop offset="1" stop-color="#4A3DA6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <path d="M0 660 H1600 V900 H0 Z" fill="#E2DDD2" opacity="0.7"/>
+  <line x1="0" y1="660" x2="1600" y2="660" stroke="#1E1C1A" stroke-width="3" opacity="0.25"/>
+
+  <!-- стос книжок -->
+  <ellipse cx="370" cy="726" rx="210" ry="20" fill="#1E1C1A" opacity="0.12"/>
+  <g stroke="#1E1C1A" stroke-width="4">
+    <rect x="190" y="630" width="360" height="80" rx="8" fill="#3B2F8F"/>
+    <rect x="210" y="550" width="320" height="80" rx="8" fill="#F0B48C"/>
+    <rect x="180" y="486" width="340" height="64" rx="8" fill="#C4571F"/>
+    <rect x="226" y="420" width="290" height="66" rx="8" fill="#7D72C9"/>
+  </g>
+  <g fill="#FBFAF6">
+    <rect x="530" y="640" width="12" height="62"/>
+    <rect x="512" y="560" width="12" height="62"/>
+    <rect x="500" y="494" width="12" height="48"/>
+    <rect x="496" y="428" width="12" height="50"/>
+  </g>
+  <g stroke="#FBFAF6" stroke-width="5" opacity="0.6">
+    <line x1="230" y1="650" x2="230" y2="690"/>
+    <line x1="250" y1="570" x2="250" y2="610"/>
+    <line x1="220" y1="500" x2="220" y2="536"/>
+    <line x1="266" y1="436" x2="266" y2="470"/>
+  </g>
+
+  <!-- ноутбук -->
+  <ellipse cx="900" cy="736" rx="330" ry="24" fill="#1E1C1A" opacity="0.12"/>
+  <path d="M700 640 L760 240 L1150 240 L1110 640 Z" fill="#1E1C1A" stroke="#1E1C1A" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M722 622 L776 258 L1132 258 L1094 622 Z" fill="url(#screen)"/>
+  <path d="M790 280 L980 280 L860 520 L760 520 Z" fill="#FBFAF6" opacity="0.15"/>
+  <g fill="#FBFAF6" opacity="0.75">
+    <rect x="820" y="320" width="200" height="18" rx="9"/>
+    <rect x="812" y="356" width="250" height="12" rx="6"/>
+    <rect x="806" y="382" width="230" height="12" rx="6"/>
+  </g>
+  <path d="M660 640 H1150 L1200 700 H620 Z" fill="#FBFAF6" stroke="#1E1C1A" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="840" y="668" width="140" height="12" rx="6" fill="#E2DDD2" stroke="#1E1C1A" stroke-width="2"/>
+  <!-- мідний кабель із порту -->
+  <rect x="1162" y="672" width="26" height="14" rx="4" fill="#1E1C1A"/>
+  <path d="M1188 679 C1260 680 1240 780 1330 790 C1420 800 1460 760 1560 770" fill="none" stroke="#1E1C1A" stroke-width="14" stroke-linecap="round"/>
+  <path d="M1188 679 C1260 680 1240 780 1330 790 C1420 800 1460 760 1560 770" fill="none" stroke="#C4571F" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- рюкзак -->
+  <ellipse cx="1350" cy="680" rx="150" ry="18" fill="#1E1C1A" opacity="0.12"/>
+  <path d="M1300 300 a50 50 0 0 1 100 0" fill="none" stroke="#1E1C1A" stroke-width="18"/>
+  <path d="M1300 300 a50 50 0 0 1 100 0" fill="none" stroke="#C4571F" stroke-width="10"/>
+  <rect x="1230" y="290" width="240" height="380" rx="70" fill="#C4571F" stroke="#1E1C1A" stroke-width="5"/>
+  <path d="M1230 380 a120 90 0 0 1 240 0" fill="#F0B48C" stroke="#1E1C1A" stroke-width="4"/>
+  <rect x="1270" y="480" width="160" height="140" rx="30" fill="#F0B48C" stroke="#1E1C1A" stroke-width="4"/>
+  <path d="M1290 520 H1410" stroke="#1E1C1A" stroke-width="4" stroke-dasharray="10 6"/>
+  <rect x="1338" y="506" width="24" height="30" rx="5" fill="#3B2F8F" stroke="#1E1C1A" stroke-width="3"/>
+</svg>

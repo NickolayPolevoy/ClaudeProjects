@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7F4EE"/>
+      <stop offset="1" stop-color="#ECE6DA"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4A3DA6"/>
+      <stop offset="1" stop-color="#2C2370"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <ellipse cx="800" cy="620" rx="680" ry="230" fill="#E2DDD2" opacity="0.55"/>
+
+  <!-- замок -->
+  <ellipse cx="350" cy="742" rx="150" ry="22" fill="#1E1C1A" opacity="0.12"/>
+  <path d="M270 560 V470 a80 80 0 0 1 160 0 V560" fill="none" stroke="#1E1C1A" stroke-width="34" stroke-linecap="round"/>
+  <path d="M270 560 V470 a80 80 0 0 1 160 0 V560" fill="none" stroke="#E2DDD2" stroke-width="22" stroke-linecap="round"/>
+  <rect x="230" y="540" width="240" height="190" rx="22" fill="#C4571F" stroke="#1E1C1A" stroke-width="4"/>
+  <rect x="230" y="540" width="240" height="40" rx="18" fill="#F0B48C" opacity="0.5"/>
+  <circle cx="350" cy="620" r="20" fill="#1E1C1A"/>
+  <path d="M342 630 h16 l6 50 h-28 z" fill="#1E1C1A"/>
+
+  <!-- смартфон -->
+  <path d="M560 160 h330 a44 44 0 0 1 44 44 v540 a44 44 0 0 1 -44 44 h-330 z" fill="#1E1C1A" opacity="0.1" transform="translate(24 20)"/>
+  <rect x="560" y="140" width="330" height="620" rx="44" fill="url(#body)" stroke="#1E1C1A" stroke-width="4"/>
+  <rect x="584" y="180" width="282" height="540" rx="24" fill="#FBFAF6"/>
+  <rect x="690" y="156" width="70" height="10" rx="5" fill="#1E1C1A"/>
+  <!-- щит на екрані -->
+  <path d="M725 260 l60 22 v44 c0 40 -28 62 -60 76 c-32 -14 -60 -36 -60 -76 v-44 z" fill="#7D72C9" stroke="#1E1C1A" stroke-width="3"/>
+  <path d="M700 330 l18 18 34 -38" fill="none" stroke="#FBFAF6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- код -->
+  <g fill="#3B2F8F">
+    <circle cx="620" cy="480" r="17"/>
+    <circle cx="666" cy="480" r="17"/>
+    <circle cx="712" cy="480" r="17"/>
+    <circle cx="758" cy="480" r="17"/>
+    <circle cx="804" cy="480" r="17"/>
+    <circle cx="850" cy="480" r="17" fill="#C4571F"/>
+  </g>
+  <rect x="620" y="540" width="210" height="14" rx="7" fill="#E2DDD2"/>
+  <rect x="620" y="540" width="130" height="14" rx="7" fill="#C4571F"/>
+  <rect x="640" y="620" width="170" height="54" rx="27" fill="#3B2F8F"/>
+
+  <!-- апаратний ключ -->
+  <g transform="translate(1120 560) rotate(-18)">
+    <ellipse cx="30" cy="110" rx="190" ry="20" fill="#1E1C1A" opacity="0.12"/>
+    <rect x="140" y="-26" width="80" height="52" rx="6" fill="#E2DDD2" stroke="#1E1C1A" stroke-width="3"/>
+    <rect x="160" y="-12" width="14" height="10" fill="#1E1C1A" opacity="0.6"/>
+    <rect x="190" y="-12" width="14" height="10" fill="#1E1C1A" opacity="0.6"/>
+    <rect x="-110" y="-46" width="260" height="92" rx="30" fill="#FBFAF6" stroke="#1E1C1A" stroke-width="4"/>
+    <circle cx="50" cy="0" r="24" fill="#C4571F" stroke="#1E1C1A" stroke-width="3"/>
+    <circle cx="50" cy="0" r="10" fill="#F0B48C"/>
+    <circle cx="-74" cy="0" r="14" fill="none" stroke="#1E1C1A" stroke-width="4"/>
+    <circle cx="-150" cy="0" r="56" fill="none" stroke="#1E1C1A" stroke-width="18"/>
+    <circle cx="-150" cy="0" r="56" fill="none" stroke="#C4571F" stroke-width="11"/>
+  </g>
+</svg>

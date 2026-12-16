@@ -1,12 +1,12 @@
 {
   "stamped": "2026-12-16",
-  "commit": "1cbb771",
-  "fingerprint": "1d67f6d5",
+  "commit": "01f555c",
+  "fingerprint": "d142f49a",
   "sources": {
-    ".claude/skills/wp-site-content/scripts/check_content.py": "05093ca15d1059e1",
+    ".claude/skills/wp-site-content/scripts/check_content.py": "777501b07c6be129",
     ".claude/skills/wp-site-content/scripts/import.php": "4928b95ce6c8c5fa",
     ".claude/skills/wp-site-content/scripts/wpx.ps1": "2174b4fa50a79d46",
-    ".claude/skills/wp-site-content/SKILL.md": "d345fcdf43173329",
+    ".claude/skills/wp-site-content/SKILL.md": "0ca35ee68209cc23",
     ".claude/skills/wp-site-images/scripts/contact_sheet.py": "005a65f846dc42f1",
     ".claude/skills/wp-site-images/scripts/fit_cursor.py": "8624d7d47a5b3053",
     ".claude/skills/wp-site-images/scripts/gen_images.py": "1934353ac5e68511",
@@ -25,6 +25,6 @@
   },
   "diagrams": {
     "pipeline-simple.html": "3e2d280eed86e5bd",
-    "pipeline-detailed.html": "5d55e92b4ebff5ec"
+    "pipeline-detailed.html": "fff7481121c21546"
   }
 }

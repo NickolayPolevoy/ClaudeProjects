@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7F4EE"/>
+      <stop offset="1" stop-color="#ECE6DA"/>
+    </linearGradient>
+    <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4A3DA6"/>
+      <stop offset="1" stop-color="#2C2370"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F0B48C"/>
+      <stop offset="0.5" stop-color="#F7CFAE"/>
+      <stop offset="1" stop-color="#E39A68"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <ellipse cx="800" cy="800" rx="620" ry="120" fill="#E2DDD2" opacity="0.6"/>
+  <ellipse cx="830" cy="790" rx="260" ry="34" fill="#1E1C1A" opacity="0.1"/>
+
+  <!-- підвіс -->
+  <rect x="784" y="0" width="32" height="120" fill="#7D72C9" stroke="#1E1C1A" stroke-width="3"/>
+
+  <!-- трубки між дисками -->
+  <g fill="url(#gold)" stroke="#1E1C1A" stroke-width="3">
+    <rect x="583" y="150" width="16" height="150"/>
+    <rect x="693" y="150" width="16" height="150"/>
+    <rect x="891" y="150" width="16" height="150"/>
+    <rect x="1001" y="150" width="16" height="150"/>
+    <rect x="633" y="300" width="14" height="140"/>
+    <rect x="743" y="300" width="14" height="140"/>
+    <rect x="853" y="300" width="14" height="140"/>
+    <rect x="953" y="300" width="14" height="140"/>
+    <rect x="683" y="440" width="12" height="130"/>
+    <rect x="794" y="440" width="12" height="130"/>
+    <rect x="905" y="440" width="12" height="130"/>
+    <rect x="792" y="570" width="16" height="80"/>
+  </g>
+  <!-- спіральні кабелі -->
+  <g fill="none" stroke="#C4571F" stroke-width="6" stroke-linecap="round">
+    <path d="M520 170 C470 200 560 225 510 250 C460 275 550 290 545 300"/>
+    <path d="M1080 170 C1130 200 1040 225 1090 250 C1140 275 1050 290 1055 300"/>
+    <path d="M985 320 C1030 350 960 380 1000 410 C1030 430 990 440 985 440"/>
+  </g>
+  <g fill="none" stroke="#3B2F8F" stroke-width="4" stroke-linecap="round">
+    <path d="M610 455 C580 490 640 510 610 545 C590 565 630 570 640 570"/>
+  </g>
+
+  <!-- диски -->
+  <g stroke="#1E1C1A" stroke-width="3">
+    <ellipse cx="800" cy="170" rx="330" ry="46" fill="#C4571F"/>
+    <ellipse cx="800" cy="150" rx="330" ry="46" fill="url(#gold)"/>
+    <ellipse cx="800" cy="316" rx="270" ry="38" fill="#C4571F"/>
+    <ellipse cx="800" cy="300" rx="270" ry="38" fill="url(#gold)"/>
+    <ellipse cx="800" cy="454" rx="215" ry="32" fill="#C4571F"/>
+    <ellipse cx="800" cy="440" rx="215" ry="32" fill="url(#gold)"/>
+    <ellipse cx="800" cy="582" rx="160" ry="26" fill="#C4571F"/>
+    <ellipse cx="800" cy="570" rx="160" ry="26" fill="url(#gold)"/>
+  </g>
+  <g fill="#FBFAF6" opacity="0.7">
+    <ellipse cx="660" cy="140" rx="70" ry="10"/>
+    <ellipse cx="690" cy="292" rx="55" ry="8"/>
+    <ellipse cx="715" cy="433" rx="40" ry="6"/>
+  </g>
+
+  <!-- квантовий чип -->
+  <g fill="#C4571F" stroke="#1E1C1A" stroke-width="2">
+    <rect x="726" y="668" width="22" height="10" rx="2"/>
+    <rect x="726" y="696" width="22" height="10" rx="2"/>
+    <rect x="726" y="724" width="22" height="10" rx="2"/>
+    <rect x="852" y="668" width="22" height="10" rx="2"/>
+    <rect x="852" y="696" width="22" height="10" rx="2"/>
+    <rect x="852" y="724" width="22" height="10" rx="2"/>
+  </g>
+  <rect x="740" y="646" width="120" height="110" rx="12" fill="url(#chip)" stroke="#1E1C1A" stroke-width="4"/>
+  <g fill="#F0B48C">
+    <circle cx="775" cy="682" r="9"/>
+    <circle cx="825" cy="682" r="9"/>
+    <circle cx="775" cy="722" r="9"/>
+    <circle cx="825" cy="722" r="9"/>
+  </g>
+  <g stroke="#7D72C9" stroke-width="3">
+    <line x1="784" y1="682" x2="816" y2="682"/>
+    <line x1="775" y1="691" x2="775" y2="713"/>
+    <line x1="825" y1="691" x2="825" y2="713"/>
+    <line x1="784" y1="722" x2="816" y2="722"/>
+  </g>
+
+  <!-- іскри -->
+  <g fill="#7D72C9">
+    <path d="M1240 420 l8 22 22 8 -22 8 -8 22 -8 -22 -22 -8 22 -8 z"/>
+    <path d="M360 360 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6 z"/>
+    <path d="M1180 620 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5 z"/>
+  </g>
+</svg>
