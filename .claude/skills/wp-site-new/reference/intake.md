@@ -116,6 +116,7 @@
 - `design.method`: `scratch` | `reference`; `reference` и `mockup` — только если были.
 - `images` — формат скилла `wp-site-images`, не менять (на полях style, palette, light, avoid держится промпт cursor).
 - Рядом, не из анкеты, а из карты темы: `comments` (true|false), `default_category` ({slug, name}),
-  `privacy_page` (slug) — их применяет импорт `wp-site-content`.
+  `privacy_page` (slug), `rank_math` (только `titles.404_title` / `titles.search_title` на языке сайта и
+  переопределения общих настроек) — их применяет импорт `wp-site-content`.
 - `tagline` — чтобы «название — слоган» было не длиннее 60 знаков (заголовок вкладки главной и H1, brief.md →
-  «SEO-минимум»); развёрнутое описание — в `home_description` (120–160).
+  «SEO»); развёрнутое описание — в `home_description` (120–160).

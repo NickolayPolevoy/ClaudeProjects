@@ -164,3 +164,17 @@
   ядро создаёт `wp-content/upgrade/index.php` — это его рабочая папка, не мусор от Claude.
 - Снимки панели в мобильной эмуляции на этот раз приходили (в musicworldua — нет): если не приходят, headless Edge.
 - Sitka (Windows) — книжная антиква с хорошей кириллицей без веб-шрифтов; Segoe UI — для подписей.
+
+## Rank Math — единственный SEO-слой (2026-12-16)
+
+Rank Math стоял на всех трёх сайтах, а тема всё равно писала свой полный SEO-вывод (JSON-LD, OG, canonical,
+description, заголовки, robots) и молчала при плагине. Проверка шла дважды: с плагином и без
+(`deactivate` → `rewrite flush` → check → `activate` → `flush`). Выключенный плагин давал пустую карту и устаревший
+кэш, а проверялся код, который на живом сайте не работает. Правила в брифе, импорте и FAQ тоже были двойными. FAQ
+советовал описание главной в Customizer и поле `seo_title`, а при Rank Math они ни на что не влияют.
+Решение: Rank Math ставится на каждый сайт (Claude — WP-CLI, если его нет), тема только дополняет его (brief.md → «SEO»),
+общие настройки Rank Math — в `import.php`, в `site.json → rank_math` только строки на языке сайта, `check_site.py`
+требует Rank Math. Запасной код в трёх готовых темах оставлен: при плагине он не работает.
+- Rank Math строит `inLanguage` в JSON-LD из локали админки: musicworldua — `en-US` при `ru-RU`, hardwareua — `uk` при `uk-UA`.
+  Фильтр `rank_math/schema/language`; `check_site.py` теперь сверяет `inLanguage` с `--lang`.
+- Логотипа у Organization в его JSON-LD не было (мастер не проходили) — импорт ставит иконку в `knowledgegraph_logo`.

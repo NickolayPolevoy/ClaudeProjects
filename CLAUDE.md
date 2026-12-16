@@ -24,6 +24,8 @@
 - В E:\LocalWP_SitesTemp писать только внутрь папки названного сайта: junction темы, uploads через WP-CLI, база через WP-CLI.
   Ядро, wp-config.php, conf/ и logs/ Local, чужие сайты — не трогать. Никаких заметок, скриптов, CLAUDE.md в LocalWP.
 - autosportua, gothemdaily, firstsitecopytest и зеркало provse-news — отрицательные примеры, не открывать как референс.
+- Rank Math стоит на каждом сайте (нет — Claude ставит его через WP-CLI); SEO-вывод только его, тема его дополняет
+  (brief.md скилла wp-site-new → «SEO»). Проверка SEO — с включённым плагином, второй прогон без него не делать.
 - WP-CLI запускать только через `.claude/skills/wp-site-content/scripts/wpx.ps1 -Site <сайт> <аргументы wp>`.
   Аргументы с запятыми брать в одинарные кавычки: `'--fields=ID,post_name'`.
 - Перед удалением сайта в Local сначала удалить junction темы (`cmd /c rmdir <путь к junction>`), иначе Local может стереть файлы репозитория.

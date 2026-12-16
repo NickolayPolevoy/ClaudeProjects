@@ -114,7 +114,7 @@
 <!-- ===================== wp-site-new ===================== -->
 <div class="panel">
   <div class="ph"><span class="tag">/wp-site-new</span><h2>Новый сайт (режим NEW)</h2>
-    <span class="what">своя классическая тема, каркас, SEO-минимум, стартовый контент или пустой сайт · EXTEND — внизу</span></div>
+    <span class="what">своя классическая тема, каркас, SEO через Rank Math, стартовый контент или пустой сайт · EXTEND — внизу</span></div>
 
   <div class="lane-t">Plan mode: только чтение</div>
   <div class="flow">
@@ -125,7 +125,7 @@
     <div class="ar"></div>
     <div class="st"><h4><span class="no">1</span>Разведка</h4>
       <p>Сайт есть в Local? Нет папки, тематики, slug или режима — один вопрос и стоп.</p>
-      <p>Тема <b>&lt;slug&gt;</b> уже есть → NEW стоп. Что в базе, стоит ли SEO-плагин. Свободна ли <b>sites/&lt;сайт&gt;/</b>.</p>
+      <p>Тема <b>&lt;slug&gt;</b> уже есть → NEW стоп. Что в базе, стоит ли Rank Math (нет → поставить после плана). Свободна ли <b>sites/&lt;сайт&gt;/</b>.</p>
       <div class="io"><span class="w">app\.envrc</span><span class="w">wp-config.php</span><span class="s">wpx.ps1 post/theme/plugin list</span></div></div>
     <div class="ar"></div>
     <div class="st" style="flex-grow:1.5"><h4><span class="no">2</span>Анкета: 2 раунда AskUserQuestion</h4>
@@ -150,8 +150,9 @@
 
   <div class="lane-t">После принятия плана: сборка</div>
   <div class="flow">
-    <div class="st"><h4><span class="no">5</span>Паспорт сайта</h4>
-      <p>local_path, domain, theme, language, region, locale, timezone, content, home, design, home_description, rank_math, comments, default_category, privacy_page, palette, menus, images, icon (pixel).</p>
+    <div class="st"><h4><span class="no">5</span>Rank Math · паспорт сайта</h4>
+      <p>Нет Rank Math — <b>plugin install seo-by-rank-math --activate</b> + rewrite flush.</p>
+      <p>local_path, domain, theme, language, region, locale, timezone, content, home, design, home_description, rank_math (только 404/поиск на языке сайта), comments, default_category, privacy_page, palette, menus, images, icon (pixel).</p>
       <div class="io"><span class="f">sites/&lt;сайт&gt;/site.json</span></div></div>
     <div class="ar"></div>
     <div class="st"><h4><span class="no">6</span>Макет <small>(если заказан)</small></h4>
@@ -171,7 +172,7 @@
     <div class="ar"></div>
     <div class="st" style="flex-grow:1.6"><h4><span class="no">7</span>Тема + junction</h4>
       <p>Тема по макету, <b>php -l</b>, screenshot.png 1200x900. Junction в Local — изменения видны сразу.</p>
-      <p><b>SEO-минимум сразу:</b> JSON-LD, Open Graph, canonical, описания, вкладка ≤ 60, один H1, noindex архивов по датам, alt из медиатеки, 301 с заглавных, закрытые логины, чистый head. Язык разметки из locale. Пустые состояния.</p>
+      <p><b>SEO печатает Rank Math, тема дополняет:</b> 404 в pre_handle_404, фильтры og:locale, inLanguage, rel=next; один H1, alt из медиатеки, 301 с заглавных, закрытые логины, чистый head. Своих JSON-LD, OG, canonical нет. Пустые состояния.</p>
       <div class="io"><span class="f">sites/&lt;сайт&gt;/theme/</span><span class="w">themes/&lt;slug&gt; → junction</span></div></div>
     <div class="ar"></div>
     <div class="st next"><h4><span class="no">8</span>Контент → <span style="color:var(--claude)">wp-site-content</span></h4>
@@ -187,7 +188,7 @@
     <div class="ar"></div>
     <div class="st wpst" style="flex-grow:2.2"><h4><span class="no">10</span>Проверка</h4>
       <p>Браузер: главная, запись (у пустого — пустая рубрика), страница, рубрика, автор, поиск с результатом и без, 404; ширина 375 и 1280; Tab / skip-link, меню, Escape; консоль. Пустой сайт — ещё и с демо-записями (create → смотреть → delete).</p>
-      <p>Customizer (временный email → подвал → убрать), шорткод через eval-file под гостем и админом, grep темы, в Local нет лишних файлов. SEO по всей карте сайта; с SEO-плагином — второй прогон без него.</p>
+      <p>Customizer (временный email → подвал → убрать), шорткод через eval-file под гостем и админом, grep темы, в Local нет лишних файлов. SEO по всей карте Rank Math — один прогон, плагин не выключать.</p>
       <div class="io"><span class="s">demo_posts.php create|delete</span><span class="s">check_site.py &lt;адрес&gt; --admin --lang</span><span class="x">встроенный браузер</span><span class="x">headless Edge</span></div></div>
     <div class="ar"></div>
     <div class="st"><h4><span class="no">11</span>README сайта</h4>
@@ -247,7 +248,7 @@
     <div class="ar"></div>
     <div class="st wpst" style="flex-grow:1.9"><h4><span class="no">8</span>Импорт в WordPress</h4>
       <p>Новые материалы, авторы, рубрики, меню, картинки в медиатеку. <b>update</b> — переписать заголовок, анонс, текст, порядок у загруженных; <b>images</b> — заменить изменившиеся миниатюры.</p>
-      <p>Из site.json: timezone, comments, default_category, privacy_page, home_description; при активном Rank Math — его настройки и заголовки.</p>
+      <p>Из site.json: timezone, comments, default_category, privacy_page, home_description; Rank Math — общие настройки из скрипта + site.json → rank_math, заголовки вкладок, иконка как превью и логотип.</p>
       <div class="io"><span class="s">wpx.ps1 eval-file import.php &lt;сайт&gt; [update] [images] --user=1</span></div></div>
     <div class="ar"></div>
     <div class="st wpst"><h4><span class="no">9</span>Проверка на сайте</h4>
@@ -355,10 +356,10 @@
     <ul>
       <li><b>/wp-site-new режим EXTEND</b>: без анкеты; тема в sites/&lt;сайт&gt;/theme (если только в Local — перенести и поставить junction)</li>
       <li>правки по brief.md → «Режим EXTEND», Version +патч, дизайн не менять без просьбы</li>
-      <li>правки SEO-аудита — в теме и в texts/, затем импорт с <b>update</b></li>
+      <li>правки SEO-аудита — в site.json → rank_math, дополнениях темы и texts/, затем импорт с <b>update</b></li>
       <li>повторить проверки шага 10, README → «История», правки скиллов</li>
       <li><b>/seo audit</b> локальной копии — сначала только отчёт</li>
-      <li>Rank Math ставит человек; импорт переносит site.json → rank_math</li>
+      <li>Rank Math на каждом сайте (ставит Claude); импорт настраивает его</li>
     </ul></div>
 
   <div class="panel"><h3>Правила (CLAUDE.md)</h3>

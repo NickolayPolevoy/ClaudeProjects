@@ -16,19 +16,18 @@
  *  - у существующих материалов по умолчанию сверяет только автора (тексты не переписывает);
  *    с аргументом update после пути — ещё и заголовок, анонс, текст и порядок (дата, статус и картинка не меняются);
  *  - ссылки в тексте: [подпись](/slug/) — внутренняя (от корня сайта), [подпись](https://…) — внешняя;
- *  - поле seo_title: — короткий заголовок вкладки (мета seo_title, её читает тема), при каждом импорте;
- *  - site.json → home_description — описание главной для поисковиков (theme_mod home_description);
- *  - если активен Rank Math: site.json → rank_math.{titles,general,sitemap} — в его настройки
- *    (rank-math-options-<группа>), home_description — в его описание главной, а короткий заголовок вкладки
- *    (seo_title или title, если «заголовок — сайт» длиннее 60) — в поле rank_math_title записи.
- *    Уже заполненное rank_math_title (например, из админки) перезаписывается только с аргументом update;
- *    в конце сбрасывает кэш карт сайта Rank Math;
+ *  - SEO — Rank Math (стоит на каждом сайте; нет — предупреждение, SEO-часть пропускается):
+ *    настройки по умолчанию ($rm_defaults ниже) + site.json → rank_math.{titles,general,sitemap} поверх них —
+ *    в его опции rank-math-options-<группа>; site.json → home_description — в его описание главной;
+ *    короткий заголовок вкладки (seo_title: из texts/ или title, если «заголовок — сайт» длиннее 60) — в поле
+ *    rank_math_title записи. Уже заполненное rank_math_title (например, из админки) перезаписывается только
+ *    с аргументом update; в конце сбрасывает кэш карт сайта Rank Math;
  *  - меню из site.json и назначение на области; описание сайта; иконку сайта из images/_site-icon.png;
  *  - site.json → default_category {slug, name} — переименовать стандартную рубрику, пока она «Uncategorized»;
  *  - site.json → comments (true|false) — default_comment_status и default_ping_status для новых записей;
  *  - site.json → privacy_page (slug страницы) — в «Настройки → Конфиденциальность» (wp_page_for_privacy_policy);
- *  - если активен Rank Math и у него не задана картинка превью по умолчанию — ставит иконку сайта
- *    (иначе у главной, рубрик и авторов нет og:image).
+ *  - Rank Math: картинка превью по умолчанию и логотип организации в JSON-LD, если не заданы, — иконка сайта
+ *    (иначе у главной, рубрик и авторов нет og:image, а у Organization нет logo).
  */
 
 require_once ABSPATH . 'wp-admin/includes/media.php';
@@ -44,6 +43,24 @@ if ( ! is_dir( $texts_dir ) ) {
 	WP_CLI::error( "Нет папки $texts_dir" );
 }
 $manifest = is_readable( $site_dir . '/site.json' ) ? json_decode( file_get_contents( $site_dir . '/site.json' ), true ) : array();
+
+// Rank Math стоит на каждом сайте и печатает всё SEO (тема только дополняет его, brief.md → «SEO»).
+// Настройки, одинаковые для всех сайтов; site.json → rank_math — только строки на языке сайта и переопределения.
+$rank_math   = defined( 'RANK_MATH_VERSION' );
+$rm_defaults = array(
+	'titles'  => array(
+		'title_separator'              => '—',
+		'author_custom_robots'         => 'off', // авторы в индексе и в карте сайта (по умолчанию он их закрывает)
+		'author_archive_description'   => '%user_description%',
+		'pt_page_default_rich_snippet' => 'off', // служебные страницы — не Article
+		'noindex_empty_taxonomies'     => 'on',  // пустая рубрика (пустой сайт) — noindex, follow
+	),
+	'general' => array( 'breadcrumbs' => 'on' ), // без этого в разметке нет BreadcrumbList
+	'sitemap' => array( 'exclude_roles' => array( 'contributor', 'subscriber', 'administrator' ) ), // логин админа не в карте
+);
+if ( ! $rank_math ) {
+	WP_CLI::warning( 'Rank Math не активен: SEO-настройки и заголовки вкладок не перенесены. Поставить: wpx.ps1 -Site <сайт> plugin install seo-by-rank-math --activate, затем rewrite flush и повторить импорт.' );
+}
 
 function gdi_parse( $file ) {
 	$raw = str_replace( "\r\n", "\n", file_get_contents( $file ) );
@@ -253,8 +270,7 @@ if ( is_readable( $auth_file ) ) {
 // 3. Записи и страницы.
 $ids     = array();
 $missing = array();
-$rank_math = defined( 'RANK_MATH_VERSION' );
-$counts  = array( 'created' => 0, 'kept' => 0, 'updated' => 0, 'author_fixed' => 0, 'future' => 0, 'replaced' => 0 );
+$counts = array( 'created' => 0, 'kept' => 0, 'updated' => 0, 'author_fixed' => 0, 'future' => 0, 'replaced' => 0 );
 $now     = current_time( 'timestamp' );
 foreach ( glob( $texts_dir . '/[0-9]*.txt' ) as $file ) {
 	$m    = gdi_parse( $file );
@@ -329,12 +345,8 @@ foreach ( glob( $texts_dir . '/[0-9]*.txt' ) as $file ) {
 		}
 	}
 	$ids[ $m['slug'] ] = $id;
-	if ( ! empty( $m['seo_title'] ) && get_post_meta( $id, 'seo_title', true ) !== $m['seo_title'] ) {
-		update_post_meta( $id, 'seo_title', $m['seo_title'] );
-		WP_CLI::log( "seo_title: {$m['slug']}" );
-	}
 	if ( $rank_math ) {
-		// Как тема без плагина: короткий заголовок вкладки, без названия сайта, если вместе длиннее 60.
+		// Короткий заголовок вкладки (seo_title: из texts/), без названия сайта, если вместе длиннее 60.
 		$tab  = $m['seo_title'] ?? $m['title'];
 		$want = '';
 		if ( mb_strlen( $tab . ' — ' . get_bloginfo( 'name' ) ) > 60 ) {
@@ -460,13 +472,13 @@ if ( ! empty( $manifest['menus'] ) ) {
 if ( ! empty( $manifest['tagline'] ) ) {
 	update_option( 'blogdescription', $manifest['tagline'] );
 }
-if ( ! empty( $manifest['home_description'] ) ) {
-	set_theme_mod( 'home_description', $manifest['home_description'] );
-}
 
-// 6. Rank Math: настройки из site.json → rank_math (ключи — как в его опциях) и описание главной.
+// 6. Rank Math: настройки по умолчанию + site.json → rank_math поверх (ключи — как в его опциях), описание главной.
 if ( $rank_math ) {
-	$groups = (array) ( $manifest['rank_math'] ?? array() );
+	$groups = $rm_defaults;
+	foreach ( (array) ( $manifest['rank_math'] ?? array() ) as $group => $values ) {
+		$groups[ $group ] = array_merge( $groups[ $group ] ?? array(), (array) $values );
+	}
 	if ( ! empty( $manifest['home_description'] ) ) {
 		$groups['titles']['homepage_description'] = $manifest['home_description'];
 	}
@@ -522,16 +534,23 @@ if ( ! empty( $manifest['privacy_page'] ) ) {
 	}
 }
 
-// 9. Rank Math: без картинки по умолчанию у главной, рубрик и авторов нет og:image. Заданную человеком не трогаем.
+// 9. Rank Math: без картинки по умолчанию у главной, рубрик и авторов нет og:image, без логотипа у Organization
+// в JSON-LD нет logo. Пустые — иконка сайта; заданные человеком не трогаем.
 if ( $rank_math ) {
 	$titles  = (array) get_option( 'rank-math-options-titles', array() );
 	$icon_id = (int) get_option( 'site_icon' );
 	$src     = $icon_id ? wp_get_attachment_image_src( $icon_id, 'full' ) : false;
-	if ( empty( $titles['open_graph_image'] ) && $src ) {
-		$titles['open_graph_image']    = $src[0];
-		$titles['open_graph_image_id'] = $icon_id;
+	$changed = array();
+	foreach ( array( 'open_graph_image' => 'картинка превью по умолчанию', 'knowledgegraph_logo' => 'логотип организации' ) as $key => $label ) {
+		if ( empty( $titles[ $key ] ) && $src ) {
+			$titles[ $key ]         = $src[0];
+			$titles[ $key . '_id' ] = $icon_id;
+			$changed[]              = $label;
+		}
+	}
+	if ( $changed ) {
 		update_option( 'rank-math-options-titles', $titles );
-		WP_CLI::log( 'Rank Math: картинка превью по умолчанию — иконка сайта' );
+		WP_CLI::log( 'Rank Math: ' . implode( ', ', $changed ) . ' — иконка сайта' );
 	}
 }
 

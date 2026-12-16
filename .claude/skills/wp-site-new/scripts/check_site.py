@@ -1,13 +1,15 @@
 """Проверка SEO и гигиены собранного сайта: обход всех URL из карты сайта (brief.md → «Готово», пункт SEO).
 
-Запуск: python -X utf8 check_site.py <адрес сайта> [--sitemap /sitemap_index.xml] [--admin <логин>] [--lang ru-RU]
+Запуск: python -X utf8 check_site.py <адрес сайта> [--admin <логин>] [--lang ru-RU]
 
-Карта сайта по умолчанию: /sitemap_index.xml (Rank Math), если он отвечает 200, иначе /wp-sitemap.xml (ядро).
-По каждой странице: код 200, один JSON-LD и он разбирается, og:title и og:image, один canonical, meta description
+SEO на сайтах печатает Rank Math (стоит на каждом, brief.md → «SEO»): нет его метки в <head> главной или его карты
+/sitemap_index.xml — одно замечание и выход, остальное без него не проверяется.
+По каждой странице карты: код 200, один JSON-LD и он разбирается, og:title и og:image, один canonical, meta description
 (разные у разных страниц), заголовок вкладки ≤ 60, один H1, нет PHP Warning/Notice, generator и эмодзи.
 Затем: внутренние ссылки без 404, /page/2/ и /?author=1 — 404 (у 404 нет robots index, заголовка главной и имени
-администратора: это значит, что 404 решили поздно и SEO-плагин успел посчитать своё), архив года — noindex (ядро) или 301 (Rank Math),
-адрес записи заглавными — 301, /wp-json/wp/v2/users и /author/<админ>/ — 404, админа нет в карте, lang и og:locale.
+администратора: это значит, что 404 решили поздно и Rank Math успел посчитать своё), архив года — 301 на главную,
+адрес записи заглавными — 301, /wp-json/wp/v2/users и /author/<админ>/ — 404, админа нет в карте,
+lang, og:locale и inLanguage в JSON-LD.
 Код выхода 1, если есть замечания. Запросы без редиректов, браузер не нужен (на «настоящем» домене через hosts
 браузеры дают ERR_BLOCKED_BY_CLIENT, urllib — нет).
 """
@@ -52,22 +54,24 @@ def locs(url):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("base")
-    ap.add_argument("--sitemap")
     ap.add_argument("--admin", help="логин администратора (регистр не важен): его архив гостю должен быть 404")
     ap.add_argument("--lang", help="ожидаемый lang (site.json → locale), например ru-RU")
     a = ap.parse_args()
     base = a.base.rstrip("/")
 
-    sitemap = a.sitemap
-    if not sitemap:
-        sitemap = "/sitemap_index.xml" if get(base + "/sitemap_index.xml")[0] == 200 else "/wp-sitemap.xml"
+    sitemap = "/sitemap_index.xml"
+    home_body = get(base + "/")[1]
+    if "rank-math" not in home_body or get(base + sitemap)[0] != 200:
+        print("ЗАМЕЧАНИЕ: Rank Math не активен (нет его разметки на главной или /sitemap_index.xml). Поставить: "
+              "wpx.ps1 -Site <сайт> plugin install seo-by-rank-math --activate, rewrite flush, импорт wp-site-content.")
+        sys.exit(1)
     urls = []
     for sm in locs(base + sitemap):
         urls += locs(sm) if sm.endswith(".xml") else [sm]
     urls = list(dict.fromkeys(urls))  # Rank Math может перечислить главную дважды
     print(f"карта сайта {sitemap}: {len(urls)} адресов")
     if not urls:
-        print("ЗАМЕЧАНИЕ: карта пустая (после включения/выключения SEO-плагина — wpx … rewrite flush)")
+        print("ЗАМЕЧАНИЕ: карта пустая (после установки Rank Math — wpx … rewrite flush)")
 
     problems, descs, links = [], {}, set()
     for u in urls:
@@ -134,7 +138,7 @@ def main():
         checks.append((f"/author/{admin_slug}/", {404}))
         if any(f"/author/{admin_slug}/" in u for u in urls):
             problems.append("администратор в карте сайта")
-    home_title = TITLE.search(get(base + "/")[1])
+    home_title = TITLE.search(home_body)
     home_title = html.unescape(home_title.group(1)).strip() if home_title else ""
     for path, want in checks:
         st, b, _ = get(base + path)
@@ -142,7 +146,7 @@ def main():
         if st not in want:
             problems.append(f"{path}: {st}, ожидалось {sorted(want)}")
         if st == 404 and "<html" in b:
-            # 404 решают в pre_handle_404: в template_redirect поздно — SEO-плагин уже посчитал заголовок и robots.
+            # 404 решают в pre_handle_404: в template_redirect поздно — Rank Math уже посчитал заголовок и robots.
             t = TITLE.search(b)
             t = html.unescape(t.group(1)).strip() if t else ""
             r = re.search(r"<meta name=['\"]robots['\"] content=['\"]([^'\"]*)", b)
@@ -153,18 +157,21 @@ def main():
             if a.admin and re.search(re.escape(a.admin), t, re.I):
                 problems.append(f"{path}: у 404 в заголовке имя администратора: {t}")
     st, b, h = get(f"{base}/{year}/")
-    robots = re.search(r"<meta name=['\"]robots['\"] content=['\"]([^'\"]*)", b)
-    print(f"/{year}/: {st} {h.get('Location', '')} {robots.group(1) if robots else ''}")
-    if st == 200 and not (robots and "noindex" in robots.group(1)):
-        problems.append(f"/{year}/ индексируется")
+    print(f"/{year}/: {st} {h.get('Location', '')}")
+    if st != 301:  # архивы по датам Rank Math отключает редиректом на главную
+        problems.append(f"/{year}/: {st}, ожидалось 301 (Rank Math → Заголовки и мета → Разное: архивы по датам)")
 
-    _, b, _ = get(base + "/")
+    b = home_body
     lang = re.search(r'<html[^>]*\blang="([^"]+)"', b)
     og_locale = re.search(r'og:locale" content="([^"]+)"', b)
     lang, og_locale = (lang.group(1) if lang else None), (og_locale.group(1) if og_locale else None)
-    print(f"lang: {lang}, og:locale: {og_locale}")
+    # inLanguage Rank Math берёт из локали админки — тема поправляет фильтром rank_math/schema/language.
+    in_lang = sorted(set(re.findall(r'"inLanguage":"([^"]+)"', b)))
+    print(f"lang: {lang}, og:locale: {og_locale}, inLanguage: {', '.join(in_lang)}")
     if a.lang and (lang != a.lang or og_locale != a.lang.replace("-", "_")):
         problems.append(f"lang/og:locale не {a.lang}")
+    if a.lang and in_lang != [a.lang]:
+        problems.append(f"inLanguage в JSON-LD {in_lang}, а не {a.lang} (фильтр rank_math/schema/language)")
     if re.search(r'rel=["\']next["\'][^>]*/page/2/|/page/2/["\'][^>]*rel=["\']next', b):
         problems.append('на главной rel="next" на /page/2/ (это 404)')
 

@@ -414,8 +414,8 @@ function musicworldua_short_title_parts( array $parts ): array {
 add_filter( 'document_title_parts', 'musicworldua_short_title_parts', 20 );
 
 /*
- * Поправки для Rank Math (тема ему уступает, но эти две вещи плагин берёт не оттуда):
- * - og:locale он строит из локали админки (en_US), а не из языка сайта;
+ * Поправки для Rank Math (тема ему уступает, но эти вещи плагин берёт не оттуда):
+ * - og:locale и inLanguage в JSON-LD он строит из локали админки (en_US / en-US), а не из языка сайта;
  * - на главной из секций он ставит rel="next" на /page/2/, а этот адрес — 404.
  */
 function musicworldua_rank_math_og_locale(): string {
@@ -427,3 +427,8 @@ function musicworldua_rank_math_no_adjacent_on_front( $disable ) {
 	return ( is_front_page() && is_home() ) ? true : $disable;
 }
 add_filter( 'rank_math/frontend/disable_adjacent_rel_links', 'musicworldua_rank_math_no_adjacent_on_front' );
+
+function musicworldua_rank_math_schema_language(): string {
+	return (string) apply_filters( 'musicworldua_html_lang', 'ru-RU' );
+}
+add_filter( 'rank_math/schema/language', 'musicworldua_rank_math_schema_language' );
