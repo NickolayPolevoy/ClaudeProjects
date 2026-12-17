@@ -1,0 +1,8 @@
+Article: Valkyries: From the Battlefield to the Opera House
+Style: museum-lit photograph of a single ancient artefact, large in frame on a deep indigo backdrop, raking light that shows patina, cracks and tool marks, shallow depth of field, calm uncluttered background
+Palette: #151A2E, #1F3466, #F4EEE1, #B4482D, #2B7A74, #C9A24A, #7A8CB8
+Light: one low raking light from the upper left, soft long shadow to the right, faint cool fill from the right
+Scene: A single small tarnished silver pendant, about the size of a thumbnail, shaped like a standing figure in a long robe holding out a drinking horn. It rests on a rough dark blue slate slab with its thin chain loosely curled beside it. The figure is simple and worn, with soft edges, no detailed face.
+Composition: landscape 1536x1024. Keep the main subject in the central band: top and bottom ~8% will be cropped to 16:9.
+Do not draw: logos, brands, recognizable people or faces, any text or lettering, museum labels, glass reflections, fantasy monsters; any text, letters, numbers, logos, watermarks, signatures, real people, brand products.
+Alt (en): A small tarnished silver pendant of a robed figure holding a drinking horn, resting on dark blue stone

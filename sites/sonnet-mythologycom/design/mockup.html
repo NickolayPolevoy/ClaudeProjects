@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonnet Mythology — mockup A (flagship home)</title>
+<style>
+:root {
+  --paper: #F4EEE1;
+  --plaque: #E9E0CC;
+  --ink: #151A2E;
+  --lapis: #1F3466;
+  --muted: #5E6073;
+  --line: #D9CFB8;
+  --terracotta: #B4482D;
+  --verdigris: #2B7A74;
+  --gold: #8A6212;
+  --gold-bright: #C9A24A;
+  --serif: "Sitka Heading", "Sitka Text", "Palatino Linotype", Palatino, Georgia, serif;
+  --text: "Sitka Text", "Palatino Linotype", Palatino, Georgia, serif;
+  --ui: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --meander: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpath d='M0 10h24M18 10V2H6v5h6' fill='none' stroke='%23B4482D' stroke-width='1.4'/%3E%3C/svg%3E");
+  --meander-gold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpath d='M0 10h24M18 10V2H6v5h6' fill='none' stroke='%23C9A24A' stroke-width='1.4'/%3E%3C/svg%3E");
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #d8d0bd; color: var(--ink); font: 17px/1.6 var(--text); }
+a { color: inherit; }
+.sheet { max-width: 1240px; margin: 0 auto 48px; background: var(--paper); box-shadow: 0 2px 24px rgba(21,26,46,.15); }
+.note { max-width: 1240px; margin: 0 auto; padding: 14px 20px; font: 600 12px/1 var(--ui); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.wrap { padding: 0 40px; }
+
+/* header */
+.hd { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 40px 16px; }
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; font: 600 26px/1 var(--serif); letter-spacing: .005em; }
+.logo svg { width: 34px; height: 34px; flex: none; }
+.logo small { display: block; font: 600 10px/1 var(--ui); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin-top: 5px; }
+.nav { display: flex; align-items: center; gap: 26px; font: 600 12.5px/1 var(--ui); letter-spacing: .1em; text-transform: uppercase; }
+.nav a { text-decoration: none; padding: 8px 0; border-bottom: 2px solid transparent; }
+.nav a:hover { border-color: var(--terracotta); }
+.nav .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; }
+.search { width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; background: none; }
+.meander { height: 12px; background: var(--meander) repeat-x 0 0 / 24px 12px; opacity: .75; }
+
+/* home */
+.intro { padding: 30px 40px 6px; }
+.intro h1 { margin: 0; font: 400 21px/1.35 var(--serif); color: var(--muted); }
+.intro h1 b { color: var(--ink); font-weight: 600; }
+.flag { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); gap: 44px; padding: 22px 40px 40px; }
+.ph { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: linear-gradient(135deg, #2a3f78, #151A2E); display: flex; align-items: flex-end; }
+.ph span { position: relative; z-index: 0; padding: 10px 14px; font: 600 11px/1.3 var(--ui); letter-spacing: .08em; text-transform: uppercase; color: rgba(244,238,225,.65); }
+.ph::after { content: ""; position: absolute; inset: 0; background: var(--img) center / cover no-repeat; z-index: 1; }
+.tag { display: inline-flex; align-items: center; gap: 8px; font: 700 11.5px/1 var(--ui); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+.tag::before { content: ""; width: 9px; height: 9px; background: currentColor; transform: rotate(45deg); }
+.t-mis { color: var(--terracotta); } .t-re { color: var(--verdigris); } .t-dis { color: var(--gold); }
+.tag em { font-style: normal; font-weight: 600; letter-spacing: .06em; color: var(--muted); text-transform: none; }
+.flag__main .tag { margin: 18px 0 10px; }
+.flag__main h2 { margin: 0 0 12px; font: 600 clamp(32px, 4.2vw, 48px)/1.08 var(--serif); letter-spacing: -.005em; }
+.flag__main h2 a { text-decoration: none; }
+.flag__main h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: var(--terracotta); }
+.flag__main p { margin: 0 0 14px; font-size: 19px; color: #2b3045; max-width: 62ch; }
+.by { font: 13px/1.4 var(--ui); color: var(--muted); }
+.by b { color: var(--ink); font-weight: 600; }
+
+.latest { border-left: 1px solid var(--line); padding-left: 40px; }
+.latest h3 { margin: 0 0 6px; font: 700 12px/1 var(--ui); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 12px; }
+.latest h3::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.latest ol { list-style: none; margin: 0; padding: 0; counter-reset: n; }
+.latest li { display: grid; grid-template-columns: 92px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.latest li:last-child { border-bottom: 0; }
+.latest .ph { aspect-ratio: 4 / 3; }
+.latest .ph span { display: none; }
+.latest .tag { font-size: 10.5px; margin-bottom: 6px; }
+.latest .tag::before { width: 7px; height: 7px; }
+.latest h4 { margin: 0 0 4px; font: 600 18px/1.22 var(--serif); }
+.latest h4 a { text-decoration: none; }
+.latest h4 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.latest .by { font-size: 12px; }
+.ph.g1 { background: linear-gradient(135deg, #2B7A74, #153b3c); }
+.ph.g2 { background: linear-gradient(135deg, #8A6212, #3a2a08); }
+.ph.g3 { background: linear-gradient(135deg, #B4482D, #4a1d12); }
+.ph.g4 { background: linear-gradient(135deg, #3d4f86, #151A2E); }
+.ph.g5 { background: linear-gradient(135deg, #5E6073, #232638); }
+
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 0 40px 52px; }
+.tile { background: var(--plaque); border-top: 4px solid var(--c); padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 10px; }
+.tile h3 { margin: 0; font: 600 26px/1.1 var(--serif); }
+.tile h3 a { text-decoration: none; }
+.tile p { margin: 0; font-size: 15.5px; line-height: 1.5; color: #3a3f55; }
+.tile .count { font: 700 11px/1 var(--ui); letter-spacing: .16em; text-transform: uppercase; color: var(--c); }
+.tile .new { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); font: 13.5px/1.35 var(--ui); color: var(--muted); }
+.tile .new a { display: block; margin-top: 4px; font: 600 17px/1.25 var(--serif); color: var(--ink); text-decoration: none; }
+.tile .new a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.sec-title { padding: 0 40px 14px; font: 700 12px/1 var(--ui); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 12px; }
+.sec-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+/* article fragment */
+.art { border-top: 1px solid var(--line); padding: 44px 40px 56px; }
+.art__in { max-width: 720px; margin: 0 auto; }
+.art h1 { margin: 12px 0 14px; font: 600 clamp(34px, 4vw, 46px)/1.1 var(--serif); }
+.art .by { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+.av { width: 38px; height: 38px; border-radius: 50%; background: var(--lapis); color: var(--paper); display: grid; place-items: center; font: 600 15px/1 var(--serif); flex: none; }
+.art .ph { margin: 0 -60px 28px; }
+.art .lead { font-size: 21px; line-height: 1.55; color: #262b41; }
+.art h2 { margin: 30px 0 8px; font: 600 28px/1.15 var(--serif); }
+.art blockquote { margin: 24px 0; padding: 4px 0 4px 22px; border-left: 3px solid var(--terracotta); font: italic 21px/1.5 var(--serif); color: #2b3045; }
+.author { display: flex; gap: 16px; margin-top: 34px; padding: 20px; background: var(--plaque); }
+.author h4 { margin: 0 0 4px; font: 700 12px/1 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.author p { margin: 0; font-size: 15.5px; line-height: 1.5; }
+
+/* footer */
+.ft { background: var(--ink); color: #d8d4c6; margin-top: 0; }
+.ft .meander { background-image: var(--meander-gold); opacity: .8; }
+.ft__in { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; padding: 36px 40px 28px; }
+.ft b { display: block; margin-bottom: 10px; font: 700 11.5px/1 var(--ui); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-bright); }
+.ft p, .ft li { margin: 0 0 6px; font-size: 15px; line-height: 1.5; }
+.ft ul { list-style: none; margin: 0; padding: 0; }
+.ft a { text-decoration: none; } .ft a:hover { text-decoration: underline; }
+.ft .logo { color: var(--paper); margin-bottom: 12px; }
+.ft .logo small { color: #a9a79b; }
+.ft__bar { padding: 14px 40px 20px; border-top: 1px solid rgba(244,238,225,.14); font: 12.5px/1.4 var(--ui); color: #a9a79b; }
+
+/* mobile frame */
+.mob { display: flex; gap: 28px; justify-content: center; padding: 32px 20px 48px; background: #cfc6b0; }
+.phone { width: 390px; background: var(--paper); border: 1px solid #9c957f; box-shadow: 0 2px 18px rgba(21,26,46,.2); overflow: hidden; }
+.phone .hd { padding: 14px 16px 12px; gap: 10px; }
+.phone .logo { font-size: 21px; } .phone .logo svg { width: 28px; height: 28px; }
+.phone .burger { width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; }
+.phone .intro { padding: 20px 16px 0; } .phone .intro h1 { font-size: 17px; }
+.phone .flag { grid-template-columns: 1fr; gap: 26px; padding: 18px 16px 28px; }
+.phone .flag__main h2 { font-size: 32px; } .phone .flag__main p { font-size: 17px; }
+.phone .latest { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 20px; }
+.phone .tiles { grid-template-columns: 1fr; padding: 0 16px 32px; gap: 16px; }
+.phone .sec-title { padding: 0 16px 12px; }
+.mob .cap { font: 600 11px/1 var(--ui); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+
+@media (max-width: 1040px) {
+  .flag { grid-template-columns: 1fr; }
+  .latest { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 22px; }
+  .tiles { grid-template-columns: 1fr; }
+  .nav { gap: 16px; }
+}
+</style>
+</head>
+<body>
+<div class="note">Mockup A · Sonnet Mythology · desktop 1280 — flagship home, article, footer; mobile frame below</div>
+
+<div class="sheet">
+  <!-- header -->
+  <header>
+    <div class="hd">
+      <a class="logo" href="#">
+        <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="#1F3466"/><path d="M5 25h24M24 25V9H10v10h9" fill="none" stroke="#C9A24A" stroke-width="2.2"/></svg>
+        <span>Sonnet Mythology<small>Myths · misreadings · evidence</small></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#"><span class="dot" style="background:var(--terracotta)"></span>Misconceptions</a>
+        <a href="#"><span class="dot" style="background:var(--verdigris)"></span>Rethought</a>
+        <a href="#"><span class="dot" style="background:var(--gold)"></span>Still Disputed</a>
+        <a href="#">About</a>
+        <button class="search" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#151A2E" stroke-width="1.6"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg></button>
+      </nav>
+    </div>
+    <div class="meander"></div>
+  </header>
+
+  <!-- home: flagship -->
+  <div class="intro"><h1><b>Sonnet Mythology</b> — essays on myths from many cultures: what stuck, what scholars rethought, what is still disputed.</h1></div>
+
+  <section class="flag">
+    <article class="flag__main">
+      <div class="ph" style="--img:url(probe/images/probe-1.jpg)"><span>cursor probe 1 · Pandora's jar</span></div>
+      <a class="tag t-mis" href="#">Misconceptions <em>· Greek</em></a>
+      <h2><a href="#">Pandora's "Box" Was Really a Jar, and a Renaissance Scholar Changed It</a></h2>
+      <p>The famous box never existed in the oldest tellings. How one word in a sixteenth-century translation reshaped a myth, and what the original storage jar was for.</p>
+      <div class="by"><b>Iris Calloway</b> · Dec 14, 2026</div>
+    </article>
+
+    <aside class="latest" aria-label="Latest">
+      <h3>Latest</h3>
+      <ol>
+        <li>
+          <div class="ph" style="--img:url(probe/images/probe-2.jpg)"><span></span></div>
+          <div><a class="tag t-mis" href="#">Misconceptions</a>
+            <h4><a href="#">Did Vikings Really Wear Horned Helmets?</a></h4>
+            <div class="by">Dec 11, 2026</div></div>
+        </li>
+        <li>
+          <div class="ph g1"><span></span></div>
+          <div><a class="tag t-re" href="#">Rethought</a>
+            <h4><a href="#">The Amazons and the Women Buried With Weapons</a></h4>
+            <div class="by">Dec 9, 2026</div></div>
+        </li>
+        <li>
+          <div class="ph g2"><span></span></div>
+          <div><a class="tag t-dis" href="#">Still Disputed</a>
+            <h4><a href="#">Atlantis: Why the Search Keeps Moving</a></h4>
+            <div class="by">Dec 6, 2026</div></div>
+        </li>
+        <li>
+          <div class="ph g3"><span></span></div>
+          <div><a class="tag t-mis" href="#">Misconceptions</a>
+            <h4><a href="#">The "Book of the Dead" Was Never One Book</a></h4>
+            <div class="by">Dec 3, 2026</div></div>
+        </li>
+        <li>
+          <div class="ph g4"><span></span></div>
+          <div><a class="tag t-re" href="#">Rethought</a>
+            <h4><a href="#">Valkyries: From the Battlefield to the Opera House</a></h4>
+            <div class="by">Nov 30, 2026</div></div>
+        </li>
+      </ol>
+    </aside>
+  </section>
+
+  <div class="sec-title">Three ways in</div>
+  <section class="tiles">
+    <article class="tile" style="--c:var(--terracotta)">
+      <span class="count">3 essays</span>
+      <h3><a href="#">Misconceptions</a></h3>
+      <p>The versions of old stories everyone knows, and the small mistakes, translations and costumes that created them.</p>
+      <div class="new">Newest<a href="#">Pandora's "Box" Was Really a Jar</a></div>
+    </article>
+    <article class="tile" style="--c:var(--verdigris)">
+      <span class="count">3 essays</span>
+      <h3><a href="#">Rethought</a></h3>
+      <p>Where archaeology, texts and new readings have changed what we say a myth meant, and who told it.</p>
+      <div class="new">Newest<a href="#">The Amazons and the Women Buried With Weapons</a></div>
+    </article>
+    <article class="tile" style="--c:var(--gold)">
+      <span class="count">3 essays</span>
+      <h3><a href="#">Still Disputed</a></h3>
+      <p>Questions scholars have not settled, laid out with the evidence on each side and what remains unexplained.</p>
+      <div class="new">Newest<a href="#">Atlantis: Why the Search Keeps Moving</a></div>
+    </article>
+  </section>
+
+  <!-- article fragment -->
+  <section class="art">
+    <div class="art__in">
+      <a class="tag t-mis" href="#">Misconceptions <em>· Greek</em></a>
+      <h1>Pandora's "Box" Was Really a Jar</h1>
+      <div class="by"><span class="av">I</span><span><b>Iris Calloway</b><br>Dec 14, 2026</span></div>
+      <div class="ph" style="--img:url(probe/images/probe-1.jpg)"><span>cursor probe 1 · Pandora's jar</span></div>
+      <p class="lead">Ask anyone to picture Pandora and they will see a box with a lid that should never have been opened. The oldest surviving tellings describe something plainer and more domestic: a large clay storage jar.</p>
+      <h2>Where the box came from</h2>
+      <p>In Hesiod's poems the vessel is a <i>pithos</i>, the kind of tall jar used to store grain, oil and wine. A sixteenth-century translator rendered the word with a Latin term that meant a small box, and the image stuck as the story was retold in art and verse.</p>
+      <blockquote>A jar holds a household's supplies; a box hides a secret. The change in the object changed the moral of the story.</blockquote>
+      <h2>What scholars say now</h2>
+      <p>Specialists still debate what the jar stood for, and the myth reads differently depending on which ancient source you follow.</p>
+      <div class="author"><span class="av">I</span><div><h4>About the author</h4><p>Iris Calloway writes about Greek myth and the stories that grew around it. A fictional byline; see the About page.</p></div></div>
+    </div>
+  </section>
+
+  <!-- footer -->
+  <footer class="ft">
+    <div class="meander"></div>
+    <div class="ft__in">
+      <div>
+        <a class="logo" href="#"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="#1F3466"/><path d="M5 25h24M24 25V9H10v10h9" fill="none" stroke="#C9A24A" stroke-width="2.2"/></svg><span>Sonnet Mythology<small>Myths · misreadings · evidence</small></span></a>
+        <p>Essays on myths from many cultures and what we can and cannot say about them.</p>
+      </div>
+      <div><b>Read</b><ul><li><a href="#">Misconceptions</a></li><li><a href="#">Rethought</a></li><li><a href="#">Still Disputed</a></li></ul></div>
+      <div><b>Site</b><ul><li><a href="#">About</a></li><li><a href="#">Contact</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">RSS</a></li></ul></div>
+    </div>
+    <div class="ft__bar">© 2026 Sonnet Mythology</div>
+  </footer>
+</div>
+
+<!-- mobile frame -->
+<div class="note" style="margin-top:28px">Mobile · 390 px</div>
+<div class="mob">
+  <div class="phone">
+    <header>
+      <div class="hd">
+        <a class="logo" href="#"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="#1F3466"/><path d="M5 25h24M24 25V9H10v10h9" fill="none" stroke="#C9A24A" stroke-width="2.2"/></svg><span>Sonnet Mythology</span></a>
+        <div style="display:flex;gap:8px"><span class="burger"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#151A2E" stroke-width="1.6"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg></span><span class="burger"><svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="#151A2E" stroke-width="1.6"><path d="M0 2h16M0 7h16M0 12h16"/></svg></span></div>
+      </div>
+      <div class="meander"></div>
+    </header>
+    <div class="intro"><h1><b>Sonnet Mythology</b> — essays on myths from many cultures: what stuck, what scholars rethought, what is still disputed.</h1></div>
+    <section class="flag">
+      <article class="flag__main">
+        <div class="ph" style="--img:url(probe/images/probe-1.jpg)"><span>cursor probe 1</span></div>
+        <a class="tag t-mis" href="#">Misconceptions <em>· Greek</em></a>
+        <h2><a href="#">Pandora's "Box" Was Really a Jar</a></h2>
+        <p>The famous box never existed in the oldest tellings. How one word in a translation reshaped a myth.</p>
+        <div class="by"><b>Iris Calloway</b> · Dec 14, 2026</div>
+      </article>
+      <aside class="latest">
+        <h3>Latest</h3>
+        <ol>
+          <li><div class="ph" style="--img:url(probe/images/probe-2.jpg)"><span></span></div><div><a class="tag t-mis" href="#">Misconceptions</a><h4><a href="#">Did Vikings Really Wear Horned Helmets?</a></h4><div class="by">Dec 11, 2026</div></div></li>
+          <li><div class="ph g1"><span></span></div><div><a class="tag t-re" href="#">Rethought</a><h4><a href="#">The Amazons and the Women Buried With Weapons</a></h4><div class="by">Dec 9, 2026</div></div></li>
+          <li><div class="ph g2"><span></span></div><div><a class="tag t-dis" href="#">Still Disputed</a><h4><a href="#">Atlantis: Why the Search Keeps Moving</a></h4><div class="by">Dec 6, 2026</div></div></li>
+        </ol>
+      </aside>
+    </section>
+    <div class="sec-title">Three ways in</div>
+    <section class="tiles">
+      <article class="tile" style="--c:var(--terracotta)"><span class="count">3 essays</span><h3><a href="#">Misconceptions</a></h3><p>The versions of old stories everyone knows, and how they began.</p></article>
+      <article class="tile" style="--c:var(--verdigris)"><span class="count">3 essays</span><h3><a href="#">Rethought</a></h3><p>Where new evidence changed what a myth meant.</p></article>
+    </section>
+  </div>
+</div>
+</body>
+</html>

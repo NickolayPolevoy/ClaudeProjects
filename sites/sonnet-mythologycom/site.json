@@ -1,0 +1,82 @@
+{
+  "site": "sonnet-mythologycom",
+  "local_path": "E:\\LocalWP_SitesTemp\\sonnet-mythologycom",
+  "domain": "sonnet-mythologycom.local",
+  "theme": "sonnet-mythology",
+  "title": "Sonnet Mythology",
+  "language": "en",
+  "region": "US",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "admin_language": false,
+  "content": "starter",
+  "home": "feed",
+  "home_layout": "flagship",
+  "comments": false,
+  "default_category": {
+    "slug": "notes",
+    "name": "Notes"
+  },
+  "privacy_page": "privacy-policy",
+  "design": {
+    "method": "scratch",
+    "site_type": "медиа о мифологии разных культур: заблуждения, пересмотры, споры; главная — флагман и список последних",
+    "mockup": "a"
+  },
+  "tagline": "Myths, misreadings and what we know",
+  "home_description": "Essays on myths from many cultures: the misconceptions that stuck, what scholars have rethought, and what is still disputed.",
+  "palette": {
+    "paper": "#F4EEE1",
+    "plaque": "#E9E0CC",
+    "ink": "#151A2E",
+    "lapis": "#1F3466",
+    "muted": "#5E6073",
+    "line": "#D9CFB8",
+    "terracotta": "#B4482D",
+    "verdigris": "#2B7A74",
+    "gold": "#8A6212"
+  },
+  "menus": {
+    "primary": {
+      "name": "Header",
+      "items": [
+        "cat:misconceptions",
+        "cat:rethought",
+        "cat:disputed",
+        "page:about"
+      ]
+    },
+    "footer": {
+      "name": "Footer",
+      "items": [
+        "page:about",
+        "page:contact",
+        "page:privacy-policy"
+      ]
+    },
+    "home_sections": {
+      "name": "Home sections",
+      "items": [
+        "cat:misconceptions",
+        "cat:rethought",
+        "cat:disputed",
+        "page:about"
+      ]
+    }
+  },
+  "images": {
+    "provider": "cursor",
+    "style": "museum-lit photograph of a single ancient artefact, large in frame on a deep indigo backdrop, raking light that shows patina, cracks and tool marks, shallow depth of field, calm uncluttered background",
+    "palette": [
+      "#151A2E",
+      "#1F3466",
+      "#F4EEE1",
+      "#B4482D",
+      "#2B7A74",
+      "#C9A24A",
+      "#7A8CB8"
+    ],
+    "light": "one low raking light from the upper left, soft long shadow to the right, faint cool fill from the right",
+    "avoid": "logos, brands, recognizable people or faces, any text or lettering, museum labels, glass reflections, fantasy monsters"
+  }
+}

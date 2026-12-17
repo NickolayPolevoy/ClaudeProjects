@@ -1,0 +1,11 @@
+slug: misconceptions
+name: Misconceptions
+description: The versions of old stories everyone knows, and the small mistakes, translations and costumes that created them.
+
+slug: rethought
+name: Rethought
+description: Where archaeology, texts and new readings have changed what we say a myth meant, and who told it.
+
+slug: disputed
+name: Still Disputed
+description: Questions scholars have not settled, laid out with the evidence on each side and what remains unexplained.

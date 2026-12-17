@@ -1,0 +1,8 @@
+Article: Troy: What the Evidence Does and Doesn't Show
+Style: museum-lit photograph of a single ancient artefact, large in frame on a deep indigo backdrop, raking light that shows patina, cracks and tool marks, shallow depth of field, calm uncluttered background
+Palette: #151A2E, #1F3466, #F4EEE1, #B4482D, #2B7A74, #C9A24A, #7A8CB8
+Light: one low raking light from the upper left, soft long shadow to the right, faint cool fill from the right
+Scene: A cracked, fire-blackened sun-dried clay brick lies in the foreground, with a corroded green-brown bronze spearhead beside it, on a matte dark indigo surface. Faint soot streaks, small chips and a fine crack across the brick. No ruins, no walls, no figures.
+Composition: landscape 1536x1024. Keep the main subject in the central band: top and bottom ~8% will be cropped to 16:9.
+Do not draw: logos, brands, recognizable people or faces, any text or lettering, museum labels, glass reflections, fantasy monsters; any text, letters, numbers, logos, watermarks, signatures, real people, brand products.
+Alt (en): A cracked, fire-blackened clay brick beside a corroded bronze spearhead on a dark blue surface

@@ -1,0 +1,31 @@
+title: Troy: What the Evidence Does and Doesn't Show
+slug: troy
+type: post
+category: disputed
+author: corin-vasey
+date: 2026-11-26 10:00:00
+tags: Greek, Homer, archaeology
+excerpt: Troy was a real place, and a city there burned. Whether anything like Homer's ten-year war happened is another question, and scholars still disagree.
+alt: A cracked, fire-blackened clay brick beside a corroded bronze spearhead on a dark blue surface
+---
+Troy is the rare myth that has an address. A mound called Hisarlik in northwestern Turkey is widely accepted as the site, and excavations there have shown a long-lived city. That is where the certainty ends.
+
+## The place
+
+The mound was identified as Troy in the nineteenth century, a conclusion pushed by the British resident Frank Calvert and made famous by the German businessman Heinrich Schliemann, who dug there in the 1870s. Schliemann's excavation was crude, and he cut through layers that mattered. The gold he called "the treasure of Priam" is now known to come from a settlement over a thousand years older than any Trojan War.
+
+Later archaeologists found a sequence of cities built one on another, labeled Troy I through Troy IX. The layers of the late Bronze Age, around the thirteenth and twelfth centuries BCE, are the ones that matter for the legend. One of them was destroyed by fire around 1180 BCE, though the cause is not clear. It could have been war, but earthquakes and accidents burn cities too.
+
+## What the texts add
+
+Hittite records from the Bronze Age mention a western land called Wilusa and a people called the Ahhiyawa, and many scholars think these may correspond to Ilios, Homer's other name for Troy, and to Greeks. The match is plausible but disputed, and the tablets do not describe a great siege.
+
+Homer's Iliad was composed several centuries after the supposed events, in a tradition of oral poetry. It describes the equipment and customs of various periods, not one. It also leaves out famous episodes, including the wooden horse, which comes from later poems.
+
+## The argument
+
+In the 1990s and 2000s the excavator Manfred Korfmann argued that Troy was much larger than once thought, with a lower town and defensive ditches, and a major trading center. His critics, notably the historian Frank Kolb, said the evidence for the large city was thin. The disagreement became a public debate in Germany and is not fully resolved.
+
+The cautious summary is something like this. A real city stood at the site and flourished in the late Bronze Age. A real conflict, or several, involving that city could have lingered in memory. Whether the Greeks as a group attacked it, and for ten years, cannot be shown.
+
+The method here is much the same as for [Atlantis](/atlantis/): a text of uncertain age sits beside a physical site that fits some details. Another myth touching the epic is [the Amazons](/amazons-warrior-women/), who show up as allies of the city in later poems.

@@ -1,0 +1,50 @@
+[
+  {
+    "login": "iris-calloway",
+    "display_name": "Iris Calloway",
+    "first_name": "Iris",
+    "last_name": "Calloway",
+    "description": "Iris Calloway writes about Greek and Egyptian myth and the stories that grew up around the original texts.",
+    "categories": ["misconceptions"]
+  },
+  {
+    "login": "tobias-renwick",
+    "display_name": "Tobias Renwick",
+    "first_name": "Tobias",
+    "last_name": "Renwick",
+    "description": "Tobias Renwick traces how popular images of Norse and northern myth were made, often long after the sagas.",
+    "categories": ["misconceptions"]
+  },
+  {
+    "login": "maren-ashgrove",
+    "display_name": "Maren Ashgrove",
+    "first_name": "Maren",
+    "last_name": "Ashgrove",
+    "description": "Maren Ashgrove follows what graves, objects and old poems say about the warriors of myth.",
+    "categories": ["rethought"]
+  },
+  {
+    "login": "dara-whitlock",
+    "display_name": "Dara Whitlock",
+    "first_name": "Dara",
+    "last_name": "Whitlock",
+    "description": "Dara Whitlock writes about the Americas and how stories of encounter were shaped by those who retold them.",
+    "categories": ["rethought"]
+  },
+  {
+    "login": "corin-vasey",
+    "display_name": "Corin Vasey",
+    "first_name": "Corin",
+    "last_name": "Vasey",
+    "description": "Corin Vasey sets out open questions about lost places and ancient wars, with the evidence on each side.",
+    "categories": ["disputed"]
+  },
+  {
+    "login": "nell-ardmore",
+    "display_name": "Nell Ardmore",
+    "first_name": "Nell",
+    "last_name": "Ardmore",
+    "description": "Nell Ardmore looks at monsters, bones and the long argument over whether nature inspired folklore.",
+    "categories": ["disputed"]
+  }
+]

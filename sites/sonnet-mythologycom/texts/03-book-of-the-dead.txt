@@ -1,0 +1,32 @@
+title: The "Egyptian Book of the Dead" Was Never One Book
+seo_title: The "Book of the Dead" Was Never One Book
+slug: book-of-the-dead
+type: post
+category: misconceptions
+author: iris-calloway
+date: 2026-12-05 10:00:00
+tags: Egyptian, papyrus, funerary texts
+excerpt: The ancient Egyptians had no single book of the dead. A modern title covers a changing set of spells, copied on papyrus for individual people.
+alt: A partly unrolled papyrus scroll painted with red and black bands and symbol-like marks, on a dark blue surface
+---
+The name sounds like a title on a library shelf: one volume, one text, carried into the tomb as a guide to the afterlife. The reality was looser, and the name itself is modern.
+
+## A title given afterward
+
+The Egyptians called the texts something closer to "spells for going out by day." The label "Book of the Dead" is usually traced to the German Egyptologist Karl Richard Lepsius, who published a long papyrus in 1842 under a German title meaning "death book." The name stuck for a whole genre of ancient material, and the singular makes it seem like a standard work.
+
+## A collection, not an edition
+
+What we call the Book of the Dead is a body of roughly two hundred spells, such as spells for passing hazards, for knowing the names of gates, for not being separated from one's heart. No papyrus holds all of them. Each one contains a selection, in a different order, often with different illustrations. Scribes wrote them for particular people, and a papyrus could be prepared in advance with blank spaces where the owner's name was added later.
+
+The tradition developed from earlier funerary writing. The Pyramid Texts, carved in royal pyramids more than four thousand years ago, were meant for kings. Later spells were painted on coffins in the Middle Kingdom, and by about 1550 BCE, in the New Kingdom, they began to appear on papyrus for officials and their families. Only in the Saite period, centuries later, was a fairly fixed order established.
+
+## Not a manual to read
+
+The spells were written to be placed with the dead, and many were probably recited in the funeral rites as well. The most famous scene, the weighing of the heart against a feather, illustrates one spell, number 125 in the modern numbering. It is a vivid scene, but it is one scene among many, and not every papyrus includes it.
+
+Treating the collection as a single bible makes the afterlife sound more uniform than it was. Different people had different spells, and the afterlife was imagined in several overlapping ways.
+
+## Why it matters
+
+The error is small but it affects how the material is read. It is not scripture, and not a guide that every Egyptian followed the same way. Like [the box that Pandora never opened](/pandoras-jar/), it is a case where a later title shaped what readers expected to find. More such cases are gathered under [Misconceptions](/category/misconceptions/).

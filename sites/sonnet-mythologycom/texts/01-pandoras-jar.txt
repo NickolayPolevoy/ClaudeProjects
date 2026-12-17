@@ -1,0 +1,31 @@
+title: Pandora's "Box" Was Really a Jar
+slug: pandoras-jar
+type: post
+category: misconceptions
+author: iris-calloway
+date: 2026-12-15 10:00:00
+tags: Greek, Hesiod, translation
+excerpt: The famous box is absent from the oldest tellings. How one word in a sixteenth-century text changed a Greek myth, and what the original jar was for.
+alt: A weathered terracotta storage jar with a cracked clay lid on a dark blue surface
+---
+Ask anyone to picture Pandora and they will see a box with a lid that should never have been lifted. The oldest surviving tellings describe something plainer and more domestic: a large clay storage jar.
+
+## What Hesiod actually wrote
+
+The earliest versions come from the Greek poet Hesiod, who composed around 700 BCE. In his Theogony and Works and Days the gods, angry that Prometheus stole fire for humans, order the craftsman god Hephaestus to shape the first woman from earth and water. Each god adds a gift, which is one reading of her name, "all-gifted." She is sent to Prometheus's slow-witted brother, who accepts her.
+
+In Works and Days the trouble comes from a vessel. Before this, the poem says, people lived without toil or sickness. Then the woman removes the lid of a great jar, the Greek word is pithos, and the hardships and diseases fly out. Only Hope stays inside, caught under the rim.
+
+A pithos was the kind of tall jar buried in the floor of a storeroom to hold grain, oil or wine. It was not an ornament and it was not a hiding place for secrets. It was where a household kept what it needed to survive the winter.
+
+## How the jar became a box
+
+The change is usually credited to the Dutch scholar Erasmus, who in the early sixteenth century retold the story in Latin and used a word that means a small box. Why he did it is not known. One suggestion is that he mixed Pandora up with a different myth, the tale of Psyche, which features a box. Whatever the reason, the new image spread through translations and paintings, and by the nineteenth century the "box" was simply the way the story went.
+
+The difference matters. A box suggests a hidden curse, a forbidden object with a warning on it. A jar suggests the ordinary stock of a house, and the story becomes about how the goods of life come mixed with misery.
+
+## What is still open
+
+Scholars do not agree on what Hope is doing at the bottom of the jar. Is it a comfort, kept in reserve for humans? Or is it one more evil, a false expectation that keeps people striving to no purpose? Both readings have defenders, and the Greek word for hope can mean expectation of good or of harm.
+
+So the corrected image is only a first step. The jar is easy to establish from the text. What Pandora's story is meant to teach is still being argued, much as the war behind the epics is in [the long debate over Troy](/troy/). For more cases where a later image replaced the older text, browse [Misconceptions](/category/misconceptions/).

@@ -1,0 +1,22 @@
+title: Contact
+slug: contact
+type: page
+order: 2
+excerpt: How to reach Sonnet Mythology, follow new essays by RSS and tell us about a correction or a myth you would like us to look at.
+alt: A shallow clay dish holding a few blank papyrus strips and a reed pen on a dark blue surface
+---
+Our current contact details are listed at the bottom of every page, under Follow. If you only see the RSS feed there, we have not opened a public inbox or social accounts yet.
+
+## Following new essays
+
+The RSS feed carries every new essay. Add its link to any feed reader and you will see new pieces as they are published, without an account or an email address.
+
+## Corrections
+
+The study of myth is full of exceptions and revisions. When a contact address is listed, please tell us if something here is wrong or unclear. Include the title of the essay and the sentence you mean, and, if you can, the source you rely on.
+
+## Myths and suggestions
+
+We are glad to hear about a story, a misunderstanding or a debate you would like us to cover. Please do not send manuscripts or original images unless we have agreed on it first, since we cannot promise to return or publish them.
+
+For how we handle information about visitors, see the [privacy policy](/privacy-policy/). For who writes these pages, see [About](/about/).

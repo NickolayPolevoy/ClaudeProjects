@@ -1,0 +1,8 @@
+Article: Dragons and Fossils: Did Bones Inspire the Monsters?
+Style: museum-lit photograph of a single ancient artefact, large in frame on a deep indigo backdrop, raking light that shows patina, cracks and tool marks, shallow depth of field, calm uncluttered background
+Palette: #151A2E, #1F3466, #F4EEE1, #B4482D, #2B7A74, #C9A24A, #7A8CB8
+Light: one low raking light from the upper left, soft long shadow to the right, faint cool fill from the right
+Scene: A large fossilised vertebra, dark brown and mineralised with fine cracks, lies beside a long curved fossil tooth on a matte dark indigo surface. Traces of pale rock matrix still cling to the bone. Two objects only, no skeleton, no creature.
+Composition: landscape 1536x1024. Keep the main subject in the central band: top and bottom ~8% will be cropped to 16:9.
+Do not draw: logos, brands, recognizable people or faces, any text or lettering, museum labels, glass reflections, fantasy monsters; any text, letters, numbers, logos, watermarks, signatures, real people, brand products.
+Alt (en): A large fossilized vertebra and a curved tooth of dark mineralized bone on a dark blue surface

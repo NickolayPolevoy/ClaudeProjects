@@ -167,6 +167,8 @@ def main():
             errors.append(f"{f.name}: {words} слов, нужно от {min_words}")
         elif kind == "post" and words < TARGET_WORDS:
             warns.append(f"{f.name}: {words} слов, цель от {TARGET_WORDS}")
+        if "*" in body:
+            warns.append(f"{f.name}: в тексте есть «*» — импорт не делает курсив и жирный, звёздочки попадут на сайт")
         if kind == "post" and "\n## " not in "\n" + body:
             errors.append(f"{f.name}: нет подзаголовка ##")
         if STOP.search(body + meta.get("excerpt", "")):

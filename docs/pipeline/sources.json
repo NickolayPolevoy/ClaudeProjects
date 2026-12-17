@@ -1,34 +1,34 @@
 {
   "stamped": "2026-12-17",
-  "commit": "ff2aa6a",
-  "fingerprint": "2c17439c",
+  "commit": "540efb5",
+  "fingerprint": "4058eb85",
   "sources": {
-    ".claude/skills/wp-site-content/scripts/check_content.py": "7edb295d49124aea",
+    ".claude/skills/wp-site-content/scripts/check_content.py": "48113a9a8d3433dd",
     ".claude/skills/wp-site-content/scripts/i18n.php": "f49940b0d8c3c20f",
     ".claude/skills/wp-site-content/scripts/i18n_setup.php": "2b2962103872bed2",
     ".claude/skills/wp-site-content/scripts/import.php": "ebeb3a988cca0426",
     ".claude/skills/wp-site-content/scripts/wpx.ps1": "2174b4fa50a79d46",
-    ".claude/skills/wp-site-content/SKILL.md": "2bef925f1b9ed65b",
+    ".claude/skills/wp-site-content/SKILL.md": "064e57b4a1d84c43",
     ".claude/skills/wp-site-images/scripts/contact_sheet.py": "005a65f846dc42f1",
     ".claude/skills/wp-site-images/scripts/fit_cursor.py": "8624d7d47a5b3053",
     ".claude/skills/wp-site-images/scripts/gen_images.py": "1934353ac5e68511",
     ".claude/skills/wp-site-images/scripts/make_icon_pixel.py": "9b9b7dc87266070b",
     ".claude/skills/wp-site-images/scripts/render_svg.py": "749a5f6da8b5f616",
     ".claude/skills/wp-site-images/SKILL.md": "1b3e58ed67fa30ef",
-    ".claude/skills/wp-site-new/reference/brief.md": "f19216933cadcee7",
-    ".claude/skills/wp-site-new/reference/intake.md": "ffcc2bff99689131",
-    ".claude/skills/wp-site-new/reference/lessons.md": "a4b49694a3fc4ef4",
+    ".claude/skills/wp-site-new/reference/brief.md": "10521a2f1ad88404",
+    ".claude/skills/wp-site-new/reference/intake.md": "cb1efd373a5dcf1d",
+    ".claude/skills/wp-site-new/reference/lessons.md": "45a9b09d8bb01ed6",
     ".claude/skills/wp-site-new/scripts/build_mo.php": "ea37e3e709135e54",
     ".claude/skills/wp-site-new/scripts/check_site.py": "faea5127e0644013",
     ".claude/skills/wp-site-new/scripts/demo_posts.php": "1c927c967432c79b",
     ".claude/skills/wp-site-new/scripts/shot_html.py": "6970da1c5d11fb45",
     ".claude/skills/wp-site-new/scripts/snapshot.py": "80913629d8732dd4",
-    ".claude/skills/wp-site-new/SKILL.md": "0aaa80948fe68199",
+    ".claude/skills/wp-site-new/SKILL.md": "4e7f1c9a4ad6e838",
     "CLAUDE.md": "1ccb947ca5ee5e1d",
-    "docs/FAQ.md": "e960e4ab81cd9904"
+    "docs/FAQ.md": "8e341a5653062d2b"
   },
   "diagrams": {
     "pipeline-simple.html": "dde5fc2f9f76ac0c",
-    "pipeline-detailed.html": "fc2d53271922b532"
+    "pipeline-detailed.html": "fcc633124f772844"
   }
 }
