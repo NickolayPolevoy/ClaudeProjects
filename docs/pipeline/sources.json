@@ -1,7 +1,7 @@
 {
   "stamped": "2026-12-17",
-  "commit": "540efb5",
-  "fingerprint": "4058eb85",
+  "commit": "e961888",
+  "fingerprint": "433dc819",
   "sources": {
     ".claude/skills/wp-site-content/scripts/check_content.py": "48113a9a8d3433dd",
     ".claude/skills/wp-site-content/scripts/i18n.php": "f49940b0d8c3c20f",
@@ -15,20 +15,20 @@
     ".claude/skills/wp-site-images/scripts/make_icon_pixel.py": "9b9b7dc87266070b",
     ".claude/skills/wp-site-images/scripts/render_svg.py": "749a5f6da8b5f616",
     ".claude/skills/wp-site-images/SKILL.md": "1b3e58ed67fa30ef",
-    ".claude/skills/wp-site-new/reference/brief.md": "10521a2f1ad88404",
-    ".claude/skills/wp-site-new/reference/intake.md": "cb1efd373a5dcf1d",
-    ".claude/skills/wp-site-new/reference/lessons.md": "45a9b09d8bb01ed6",
+    ".claude/skills/wp-site-new/reference/brief.md": "928ef76769ee7b19",
+    ".claude/skills/wp-site-new/reference/intake.md": "f61e57408207f7a9",
+    ".claude/skills/wp-site-new/reference/lessons.md": "4dc1a19a893c7549",
     ".claude/skills/wp-site-new/scripts/build_mo.php": "ea37e3e709135e54",
-    ".claude/skills/wp-site-new/scripts/check_site.py": "faea5127e0644013",
+    ".claude/skills/wp-site-new/scripts/check_site.py": "42f70bd78c9fd446",
     ".claude/skills/wp-site-new/scripts/demo_posts.php": "1c927c967432c79b",
     ".claude/skills/wp-site-new/scripts/shot_html.py": "6970da1c5d11fb45",
     ".claude/skills/wp-site-new/scripts/snapshot.py": "80913629d8732dd4",
-    ".claude/skills/wp-site-new/SKILL.md": "4e7f1c9a4ad6e838",
+    ".claude/skills/wp-site-new/SKILL.md": "be08c531b2b7a2b0",
     "CLAUDE.md": "1ccb947ca5ee5e1d",
-    "docs/FAQ.md": "8e341a5653062d2b"
+    "docs/FAQ.md": "7f2822f7d7504199"
   },
   "diagrams": {
     "pipeline-simple.html": "dde5fc2f9f76ac0c",
-    "pipeline-detailed.html": "fcc633124f772844"
+    "pipeline-detailed.html": "873b2e0db00ba13b"
   }
 }

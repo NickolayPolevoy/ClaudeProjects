@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="uk-UA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>science.ua — макет A: гібрид</title>
+<style>
+:root{
+  --paper:#F3F6F7; --surface:#FFFFFF; --ink:#0D2233; --muted:#506478; --line:#D5DFE4; --hero:#0A1C2B;
+  --coral:#E4572E; --cyan:#1496B8; --green:#3E8E5A; --violet:#6B4FBB;
+  --coral-ink:#B63A18; --cyan-ink:#0A6C87; --green-ink:#2A6B40; --violet-ink:#5238A6;
+  --coral-tint:#FCE9E3; --cyan-tint:#DDF1F7; --green-tint:#E1F0E6; --violet-tint:#ECE7F8;
+  --serif:Georgia,Cambria,"Times New Roman",serif;
+  --ui:"Segoe UI",system-ui,-apple-system,sans-serif;
+  --label:Bahnschrift,"Segoe UI",system-ui,sans-serif;
+  --wrap:1180px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#c9d3d9;font-family:var(--ui);color:var(--ink);line-height:1.55}
+h1,h2,h3,p,ul,ol{margin:0}
+a{color:inherit}
+.note{font:600 13px var(--label);letter-spacing:.08em;text-transform:uppercase;color:#31485c;padding:28px 24px 10px;max-width:var(--wrap);margin:0 auto}
+.site{container-type:inline-size;background:var(--paper);margin:0 auto 40px;}
+.site.mobile{width:390px;border:10px solid #0D2233;border-radius:30px;overflow:hidden}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+
+/* header */
+.hdr{background:var(--surface);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 22px var(--serif);letter-spacing:-.01em}
+.logo svg{width:30px;height:30px}
+.logo i{font-style:normal;color:var(--coral-ink)}
+.nav{display:flex;gap:6px;margin-left:auto;list-style:none;padding:0}
+.nav a{display:block;padding:8px 12px;border-radius:8px;text-decoration:none;font:600 15px var(--ui)}
+.nav a:hover,.nav a.cur{background:var(--paper)}
+.btn-ic{width:42px;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--surface);display:grid;place-items:center}
+.btn-ic svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round}
+.burger{display:none}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--hero);color:#fff;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:44px 44px;padding:76px 0 112px}
+.hero .waves{position:absolute;right:-40px;bottom:0;width:58%;height:100%;opacity:.9;pointer-events:none}
+.hero .in{position:relative;max-width:780px}
+.hero h1{font-weight:400}
+.hero h1 b{display:block;font:700 14px var(--label);letter-spacing:.18em;text-transform:uppercase;color:#6FD0EA;margin-bottom:18px}
+.hero h1 span{display:block;font:700 58px/1.06 var(--serif);letter-spacing:-.015em}
+.hero .lead{margin-top:22px;font-size:20px;line-height:1.55;color:rgba(255,255,255,.8);max-width:58ch}
+.find{margin-top:32px;display:flex;max-width:560px;background:#fff;border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.find input{flex:1;min-width:0;border:0;background:none;padding:0 20px;font:17px var(--ui);color:var(--ink)}
+.find button{border:0;background:var(--coral);color:#fff;font:700 15px var(--ui);padding:13px 24px;border-radius:999px}
+
+/* key row */
+.keys{margin-top:-64px;position:relative}
+.keys-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.key{position:relative;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:14px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 24px rgba(13,34,51,.08);text-decoration:none}
+.key .top{display:flex;align-items:center;justify-content:space-between}
+.key .no{font:700 15px var(--label);letter-spacing:.1em;color:var(--ci)}
+.key .ic{width:40px;height:40px;border-radius:10px;background:var(--ct);display:grid;place-items:center}
+.key .ic svg{width:24px;height:24px;stroke:var(--ci);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.key h2{font:700 23px/1.2 var(--serif)}
+.key p{font-size:15px;color:var(--muted)}
+.key .last{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
+.key .last small{display:block;font:600 12px var(--label);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.key .last strong{font-weight:600}
+.s1{--c:var(--coral);--ci:var(--coral-ink);--ct:var(--coral-tint)}
+.s2{--c:var(--cyan);--ci:var(--cyan-ink);--ct:var(--cyan-tint)}
+.s3{--c:var(--green);--ci:var(--green-ink);--ct:var(--green-tint)}
+.s4{--c:var(--violet);--ci:var(--violet-ink);--ct:var(--violet-tint)}
+.pagelink{margin-top:18px;display:flex;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 22px;text-decoration:none}
+.pagelink b{font:700 18px var(--serif)}
+.pagelink span{color:var(--muted);font-size:15px}
+.pagelink i{margin-left:auto;font-style:normal;font-weight:700;color:var(--coral-ink)}
+
+/* feed */
+.feed{padding:64px 0 24px}
+.feed-head{display:flex;align-items:baseline;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:28px}
+.feed-head h2{font:700 34px/1.1 var(--serif)}
+.feed-head span{margin-left:auto;font:600 13px var(--label);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 26px}
+.card{display:flex;flex-direction:column;gap:12px;text-decoration:none}
+.card .pic{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--ct);border:1px solid var(--line);position:relative;display:grid;place-items:center}
+.card .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.card .pic svg{width:34%;height:auto;stroke:var(--c);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
+.tag{align-self:flex-start;font:700 12px var(--label);letter-spacing:.1em;text-transform:uppercase;color:var(--ci);background:var(--ct);padding:4px 10px;border-radius:999px}
+.card h3{font:700 22px/1.25 var(--serif)}
+.card:hover h3{text-decoration:underline;text-decoration-color:var(--c);text-underline-offset:4px}
+.card p{font-size:15px;color:var(--muted)}
+.meta{font:600 13px var(--label);letter-spacing:.03em;color:var(--muted);margin-top:auto}
+.meta i{font-style:normal;margin:0 6px;opacity:.5}
+.pager{display:flex;align-items:center;gap:10px;justify-content:center;margin:48px 0 0}
+.pager a,.pager span{min-width:44px;height:44px;padding:0 16px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-decoration:none;font:600 15px var(--ui)}
+.pager .cur{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pager .more{background:var(--coral);color:#fff;border-color:var(--coral)}
+
+/* article fragment */
+.art{background:var(--surface);border-top:1px solid var(--line);margin-top:56px;padding:56px 0 64px}
+.art .col{max-width:720px;margin:0 auto}
+.art .crumbs{font:600 13px var(--label);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.art h1{font:700 44px/1.12 var(--serif);letter-spacing:-.01em;margin:12px 0 18px}
+.art .by{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--muted);margin-bottom:26px}
+.av{width:42px;height:42px;border-radius:50%;background:var(--violet-tint);color:var(--violet-ink);display:grid;place-items:center;font:700 16px var(--label)}
+.art .hero-img{aspect-ratio:16/9;border-radius:14px;overflow:hidden;margin-bottom:30px;border:1px solid var(--line)}
+.art .hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+.art .lede{font:400 22px/1.55 var(--serif);color:var(--ink);margin-bottom:22px}
+.art h2{font:700 28px/1.2 var(--serif);margin:34px 0 12px}
+.art p.t{font:400 18px/1.7 var(--serif);margin-bottom:16px}
+blockquote{margin:26px 0;padding:6px 0 6px 22px;border-left:5px solid var(--coral);font:italic 400 22px/1.5 var(--serif);color:var(--ink)}
+.facts{margin:26px 0;background:var(--cyan-tint);border-radius:12px;padding:18px 22px;font-size:16px}
+.facts b{display:block;font:700 12px var(--label);letter-spacing:.12em;text-transform:uppercase;color:var(--cyan-ink);margin-bottom:6px}
+.about{margin-top:36px;display:flex;gap:16px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.about .av{width:56px;height:56px;flex:none}
+.about b{font:700 18px var(--serif)}
+.about p{font-size:15px;color:var(--muted)}
+
+/* footer */
+.ftr{background:var(--hero);color:#dbe6ee;padding:44px 0 36px;font-size:15px}
+.ftr .wrap{display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap}
+.ftr .logo{color:#fff}
+.ftr .logo i{color:#FF8D68}
+.ftr ul{list-style:none;padding:0;display:flex;gap:22px;margin-left:auto}
+.ftr a{text-decoration:none;color:#dbe6ee}
+.ftr small{display:block;width:100%;color:#8CA2B3;border-top:1px solid rgba(255,255,255,.12);padding-top:18px}
+
+/* responsive via container */
+@container (max-width:1000px){
+  .keys-grid{grid-template-columns:repeat(2,1fr)}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .nav a{padding:8px 9px;font-size:14px}
+  .hero h1 span{font-size:48px}
+}
+@container (max-width:720px){
+  .nav,.hdr .btn-ic.s{display:none}
+  .burger{display:grid;margin-left:auto}
+  .wrap{padding:0 18px}
+  .hdr .wrap{height:60px}
+  .hero{padding:44px 0 92px}
+  .hero h1 span{font-size:36px}
+  .hero .lead{font-size:17px}
+  .hero .waves{width:100%;opacity:.22}
+  .find{flex-direction:column;border-radius:20px;padding:8px;gap:8px}
+  .find input{padding:12px 14px}
+  .cards{grid-template-columns:1fr}
+  .keys-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .key{padding:16px 14px 14px;gap:8px}
+  .key h2{font-size:19px}
+  .key p,.key .last{display:none}
+  .key .ic{width:34px;height:34px}
+  .pagelink{flex-wrap:wrap;gap:4px 12px}
+  .feed-head h2{font-size:28px}
+  .art h1{font-size:32px}
+  .art .lede{font-size:19px}
+  .ftr ul{margin-left:0;flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 16a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 7.5a4 4 0 0 1 .5 7.97"/><path d="M13 12l-3 5h4l-3 5"/></symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-1z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/></symbol>
+  <symbol id="i-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M11 7l-5 9M13 7l5 9M7.2 18h9.6"/></symbol>
+  <symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#0D2233"/><ellipse cx="16" cy="16" rx="11" ry="4.2" fill="none" stroke="#6FD0EA" stroke-width="1.8"/><ellipse cx="16" cy="16" rx="11" ry="4.2" fill="none" stroke="#FF8D68" stroke-width="1.8" transform="rotate(60 16 16)"/><circle cx="16" cy="16" r="2.6" fill="#fff"/></symbol>
+</svg>
+
+<div class="note">Макет A · десктоп 1280 · гібрид: герой + ключові розділи + стрічка</div>
+
+<div class="site">
+  <header class="hdr">
+    <div class="wrap">
+      <a class="logo" href="#"><svg><use href="#i-mark"/></svg><span>science<i>.ua</i></span></a>
+      <ul class="nav">
+        <li><a href="#">Земля й небо</a></li>
+        <li><a href="#">Тіло й розум</a></li>
+        <li><a href="#">Технології й енергія</a></li>
+        <li><a href="#">Фізика буднів</a></li>
+        <li><a href="#">Про проєкт</a></li>
+      </ul>
+      <button class="btn-ic s" aria-label="Пошук"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+      <button class="btn-ic burger" aria-label="Меню"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <svg class="waves" viewBox="0 0 800 420" preserveAspectRatio="xMaxYMax slice" fill="none" stroke-linecap="round" aria-hidden="true">
+      <path d="M0 300 C 80 180 160 180 240 300 S 400 420 480 300 S 640 180 720 300 S 800 360 800 300" stroke="#E4572E" stroke-width="3" opacity=".75"/>
+      <path d="M0 250 C 60 170 120 170 180 250 S 300 330 360 250 S 480 170 540 250 S 660 330 720 250 S 800 200 800 250" stroke="#1496B8" stroke-width="3" opacity=".75"/>
+      <circle cx="560" cy="150" r="90" stroke="#6FD0EA" stroke-width="1.5" opacity=".35"/>
+      <ellipse cx="560" cy="150" rx="150" ry="52" stroke="#6FD0EA" stroke-width="1.5" opacity=".45" transform="rotate(-24 560 150)"/>
+      <ellipse cx="560" cy="150" rx="150" ry="52" stroke="#FF8D68" stroke-width="1.5" opacity=".45" transform="rotate(36 560 150)"/>
+      <circle cx="560" cy="150" r="9" fill="#fff"/>
+      <circle cx="684" cy="102" r="5" fill="#FF8D68"/>
+      <circle cx="452" cy="200" r="5" fill="#6FD0EA"/>
+    </svg>
+    <div class="wrap"><div class="in">
+      <h1><b>science.ua</b><span>Як усе влаштовано: наука простими словами</span></h1>
+      <p class="lead">Що відбувається під час грози, як працюють сон, пам'ять, інтернет і електрика, як тіло захищається від хвороб — спокійно, точно й без зайвих термінів.</p>
+      <form class="find" onsubmit="return false"><input type="search" placeholder="Запитайте, як це працює…" aria-label="Пошук"><button>Знайти</button></form>
+    </div></div>
+  </section>
+
+  <section class="keys"><div class="wrap">
+    <div class="keys-grid">
+      <a class="key s1" href="#"><div class="top"><span class="no">01</span><span class="ic"><svg viewBox="0 0 24 24"><use href="#i-cloud"/></svg></span></div>
+        <h2>Земля й небо</h2><p>Погода, гроза, барви неба й те, як працює наша планета.</p>
+        <div class="last"><small>3 матеріали · новіше</small><strong>Як виникає блискавка</strong></div></a>
+      <a class="key s2" href="#"><div class="top"><span class="no">02</span><span class="ic"><svg viewBox="0 0 24 24"><use href="#i-brain"/></svg></span></div>
+        <h2>Тіло й розум</h2><p>Сон, пам'ять, імунітет: що відбувається всередині нас щодня.</p>
+        <div class="last"><small>3 матеріали · новіше</small><strong>Що робить мозок, поки ви спите</strong></div></a>
+      <a class="key s3" href="#"><div class="top"><span class="no">03</span><span class="ic"><svg viewBox="0 0 24 24"><use href="#i-net"/></svg></span></div>
+        <h2>Технології й енергія</h2><p>Інтернет, електрика, навігація: невидима основа звичайного дня.</p>
+        <div class="last"><small>3 матеріали · новіше</small><strong>Шлях одного пакета в мережі</strong></div></a>
+      <a class="key s4" href="#"><div class="top"><span class="no">04</span><span class="ic"><svg viewBox="0 0 24 24"><use href="#i-atom"/></svg></span></div>
+        <h2>Фізика буднів</h2><p>Мікрохвильовка, лід, холодильник: закони за звичайними речами.</p>
+        <div class="last"><small>3 матеріали · новіше</small><strong>Чому мікрохвильовка гріє їжу</strong></div></a>
+    </div>
+    <a class="pagelink" href="#"><b>Про проєкт</b><span>Хто пише тексти й як вони готуються.</span><i>Читати →</i></a>
+  </div></section>
+
+  <section class="feed"><div class="wrap">
+    <div class="feed-head"><h2>Свіжі матеріали</h2><span>12 матеріалів на сайті</span></div>
+    <div class="cards">
+      <a class="card s1" href="#"><div class="pic"><img src="../images/yak-vynykaye-blyskavka.jpg" alt=""></div><span class="tag">Земля й небо</span><h3>Як виникає блискавка і чому гроза гримить</h3><p>Хмара заряджається так само, як ви на сухому светрі, тільки в мільярди разів сильніше.</p><div class="meta">Олена Мазур<i>·</i>15 груд. 2026<i>·</i>6 хв</div></a>
+      <a class="card s2" href="#"><div class="pic"><img src="../images/shcho-robyt-mozok-uvi-sni.jpg" alt=""></div><span class="tag">Тіло й розум</span><h3>Що робить мозок, поки ви спите</h3><p>Сон — не вимкнення, а нічна зміна: прибирання, сортування спогадів і ремонт.</p><div class="meta">Андрій Левчук<i>·</i>14 груд. 2026<i>·</i>7 хв</div></a>
+      <a class="card s3" href="#"><div class="pic"><svg viewBox="0 0 24 24"><use href="#i-net"/></svg></div><span class="tag">Технології й енергія</span><h3>Шлях одного пакета: як працює інтернет</h3><p>Від кнопки «відправити» до сервера на іншому континенті — за частки секунди.</p><div class="meta">Максим Гаврилюк<i>·</i>13 груд. 2026<i>·</i>6 хв</div></a>
+      <a class="card s4" href="#"><div class="pic"><svg viewBox="0 0 24 24"><use href="#i-atom"/></svg></div><span class="tag">Фізика буднів</span><h3>Чому мікрохвильовка гріє їжу, а тарілка лишається холодною</h3><p>Вона не «смажить зсередини»: усе вирішують молекули води.</p><div class="meta">Ірина Кравець<i>·</i>12 груд. 2026<i>·</i>5 хв</div></a>
+      <a class="card s1" href="#"><div class="pic"><svg viewBox="0 0 24 24"><use href="#i-cloud"/></svg></div><span class="tag">Земля й небо</span><h3>Чому небо блакитне, а захід — червоний</h3><p>Одне й те саме сонячне світло, різна товщина повітря на його шляху.</p><div class="meta">Тарас Бондар<i>·</i>11 груд. 2026<i>·</i>5 хв</div></a>
+      <a class="card s2" href="#"><div class="pic"><svg viewBox="0 0 24 24"><use href="#i-brain"/></svg></div><span class="tag">Тіло й розум</span><h3>Імунітет: як тіло розпізнає «чужих»</h3><p>Армія клітин, яка вчиться на ворогах і пам'ятає їх роками.</p><div class="meta">Соломія Ткачук<i>·</i>10 груд. 2026<i>·</i>7 хв</div></a>
+      <a class="card s3" href="#"><div class="pic"><svg viewBox="0 0 24 24"><use href="#i-net"/></svg></div><span class="tag">Технології й енергія</span><h3>Що насправді рухається в дроті, коли тече струм</h3><p>Швидкість електронів — міліметри за секунду, а лампа загоряється миттєво.</p><div class="meta">Максим Гаврилюк<i>·</i>9 груд. 2026<i>·</i>6 хв</div></a>
+      <a class="card s4" href="#"><div class="pic"><svg viewBox="0 0 24 24"><use href="#i-atom"/></svg></div><span class="tag">Фізика буднів</span><h3>Чому лід слизький</h3><p>Тонка плівка води з'являється на поверхні льоду — але не так, як зазвичай пояснюють.</p><div class="meta">Ірина Кравець<i>·</i>8 груд. 2026<i>·</i>5 хв</div></a>
+      <a class="card s1" href="#"><div class="pic"><svg viewBox="0 0 24 24"><use href="#i-cloud"/></svg></div><span class="tag">Земля й небо</span><h3>Чому прогноз погоди помиляється</h3><p>Атмосфера — хаотична система: крихітна неточність за кілька днів виростає в помилку.</p><div class="meta">Тарас Бондар<i>·</i>7 груд. 2026<i>·</i>6 хв</div></a>
+    </div>
+    <nav class="pager" aria-label="Сторінки"><span class="cur">1</span><a href="#">2</a><a class="more" href="#">Старші матеріали →</a></nav>
+  </div></section>
+
+  <section class="art"><div class="wrap"><div class="col">
+    <span class="tag s1" style="margin-bottom:6px">Земля й небо</span>
+    <h1>Як виникає блискавка і чому гроза гримить</h1>
+    <div class="by"><span class="av">ОМ</span><span><b style="color:var(--ink)">Олена Мазур</b> · 15 грудня 2026 · 6 хв читання</span></div>
+    <div class="hero-img"><img src="../images/yak-vynykaye-blyskavka.jpg" alt="Схема грозової хмари із зарядами й блискавкою"></div>
+    <p class="lede">Блискавка — це величезна іскра, яка перескакує там, де повітря більше не витримує різниці зарядів між хмарою і землею.</p>
+    <h2>Звідки в хмарі береться заряд</h2>
+    <p class="t">Усередині грозової хмари повітря рухається вгору й униз, а крижинки та краплі постійно стикаються. Від кожного зіткнення крихітні частинки обмінюються зарядом, і поступово легкі позитивні опиняються нагорі.</p>
+    <div class="facts"><b>Коротко</b>Нагорі хмари збирається позитивний заряд, унизу — негативний; земля під хмарою стає позитивною.</div>
+    <blockquote>Грім — це звук повітря, яке за мить розігрілося до температури, вищої, ніж на поверхні Сонця.</blockquote>
+    <div class="about"><span class="av">ОМ</span><div><b>Олена Мазур</b><p>Пише про погоду й атмосферу: як небо перетворюється на явища, які ми бачимо у вікні.</p></div></div>
+  </div></div></section>
+
+  <footer class="ftr"><div class="wrap">
+    <a class="logo" href="#"><svg><use href="#i-mark"/></svg><span>science<i>.ua</i></span></a>
+    <ul><li><a href="#">Про проєкт</a></li><li><a href="#">Контакти</a></li><li><a href="#">Політика конфіденційності</a></li></ul>
+    <small>© 2026 science.ua · Тексти готуються за участі ШІ-інструментів, докладніше — на сторінці «Про проєкт».</small>
+  </div></footer>
+</div>
+
+<div class="note">Мобільний вигляд · 390 px</div>
+<div class="site mobile">
+  <header class="hdr">
+    <div class="wrap">
+      <a class="logo" href="#"><svg><use href="#i-mark"/></svg><span>science<i>.ua</i></span></a>
+      <button class="btn-ic burger" aria-label="Меню"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </header>
+  <section class="hero">
+    <svg class="waves" viewBox="0 0 800 420" preserveAspectRatio="xMaxYMax slice" fill="none" aria-hidden="true">
+      <path d="M0 300 C 80 180 160 180 240 300 S 400 420 480 300 S 640 180 720 300 S 800 360 800 300" stroke="#E4572E" stroke-width="3"/>
+      <path d="M0 250 C 60 170 120 170 180 250 S 300 330 360 250 S 480 170 540 250 S 660 330 720 250 S 800 200 800 250" stroke="#1496B8" stroke-width="3"/>
+    </svg>
+    <div class="wrap"><div class="in">
+      <h1><b>science.ua</b><span>Як усе влаштовано: наука простими словами</span></h1>
+      <p class="lead">Що відбувається під час грози, як працюють сон, пам'ять, інтернет і електрика — спокійно й без зайвих термінів.</p>
+      <form class="find" onsubmit="return false"><input type="search" placeholder="Запитайте, як це працює…" aria-label="Пошук"><button>Знайти</button></form>
+    </div></div>
+  </section>
+  <section class="keys"><div class="wrap"><div class="keys-grid">
+    <a class="key s1" href="#"><div class="top"><span class="no">01</span><span class="ic"><svg viewBox="0 0 24 24"><use href="#i-cloud"/></svg></span></div><h2>Земля й небо</h2><p>Погода, гроза, барви неба й те, як працює наша планета.</p><div class="last"><small>3 матеріали · новіше</small><strong>Як виникає блискавка</strong></div></a>
+    <a class="key s2" href="#"><div class="top"><span class="no">02</span><span class="ic"><svg viewBox="0 0 24 24"><use href="#i-brain"/></svg></span></div><h2>Тіло й розум</h2><p>Сон, пам'ять, імунітет: що відбувається всередині нас щодня.</p><div class="last"><small>3 матеріали · новіше</small><strong>Що робить мозок, поки ви спите</strong></div></a>
+  </div></div></section>
+  <section class="feed"><div class="wrap">
+    <div class="feed-head"><h2>Свіжі матеріали</h2></div>
+    <div class="cards">
+      <a class="card s1" href="#"><div class="pic"><img src="../images/yak-vynykaye-blyskavka.jpg" alt=""></div><span class="tag">Земля й небо</span><h3>Як виникає блискавка і чому гроза гримить</h3><p>Хмара заряджається так само, як ви на сухому светрі, тільки в мільярди разів сильніше.</p><div class="meta">Олена Мазур<i>·</i>15 груд. 2026<i>·</i>6 хв</div></a>
+    </div>
+    <nav class="pager" aria-label="Сторінки"><a class="more" href="#">Старші матеріали →</a></nav>
+  </div></section>
+</div>
+</body>
+</html>

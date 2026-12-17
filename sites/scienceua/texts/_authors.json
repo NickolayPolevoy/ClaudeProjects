@@ -1,0 +1,66 @@
+[
+  {
+    "login": "olena-mazur",
+    "display_name": "Олена Мазур",
+    "first_name": "Олена",
+    "last_name": "Мазур",
+    "description": "Пише про погоду й атмосферу: як небо перетворюється на явища, які ми бачимо у вікні.",
+    "categories": ["zemlia-i-nebo"]
+  },
+  {
+    "login": "taras-bondar",
+    "display_name": "Тарас Бондар",
+    "first_name": "Тарас",
+    "last_name": "Бондар",
+    "description": "Розповідає про світло, повітря й прогнози: чому небо має свій колір і чому погоду так важко передбачити.",
+    "categories": ["zemlia-i-nebo"]
+  },
+  {
+    "login": "andrii-levchuk",
+    "display_name": "Андрій Левчук",
+    "first_name": "Андрій",
+    "last_name": "Левчук",
+    "description": "Пише про мозок і сон: що відбувається в голові, коли здається, що нічого не відбувається.",
+    "categories": ["tilo-i-rozum"]
+  },
+  {
+    "login": "solomiia-tkachuk",
+    "display_name": "Соломія Ткачук",
+    "first_name": "Соломія",
+    "last_name": "Ткачук",
+    "description": "Пояснює пам'ять та імунітет: як тіло вчиться, запам'ятовує й захищається.",
+    "categories": ["tilo-i-rozum"]
+  },
+  {
+    "login": "maksym-havryliuk",
+    "display_name": "Максим Гаврилюк",
+    "first_name": "Максим",
+    "last_name": "Гаврилюк",
+    "description": "Розбирає мережі й навігацію: що стоїть між кнопкою «надіслати» і відповіддю на іншому кінці світу.",
+    "categories": ["tekhnolohii"]
+  },
+  {
+    "login": "daryna-pylypenko",
+    "display_name": "Дарина Пилипенко",
+    "first_name": "Дарина",
+    "last_name": "Пилипенко",
+    "description": "Пише про електрику й енергію простою мовою: від розетки до лампи й назад.",
+    "categories": ["tekhnolohii"]
+  },
+  {
+    "login": "iryna-kravets",
+    "display_name": "Ірина Кравець",
+    "first_name": "Ірина",
+    "last_name": "Кравець",
+    "description": "Шукає фізику на кухні: що відбувається всередині приладів, якими ми користуємося щодня.",
+    "categories": ["fizyka-budennosti"]
+  },
+  {
+    "login": "ostap-riznyk",
+    "display_name": "Остап Різник",
+    "first_name": "Остап",
+    "last_name": "Різник",
+    "description": "Розбирає звичні речі, що мають неочевидне пояснення, від льоду під ногами до тепла в долонях.",
+    "categories": ["fizyka-budennosti"]
+  }
+]

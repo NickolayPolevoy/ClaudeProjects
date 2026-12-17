@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F3F6F7"/>
+      <stop offset="1" stop-color="#D5DFE4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <!-- night panel -->
+  <rect x="1000" y="70" width="520" height="430" rx="36" fill="#0D2233"/>
+  <path d="M1280 150A110 110 0 1 0 1390 330A86 86 0 0 1 1280 150Z" fill="#F5C76B"/>
+  <g fill="#F3F6F7">
+    <circle cx="1100" cy="150" r="7"/><circle cx="1180" cy="250" r="5"/><circle cx="1090" cy="360" r="6"/>
+    <circle cx="1450" cy="130" r="6"/><circle cx="1460" cy="420" r="5"/><circle cx="1230" cy="440" r="6"/>
+  </g>
+  <g stroke="#F3F6F7" stroke-width="4" stroke-linecap="round">
+    <path d="M1380 90V118M1366 104H1394"/><path d="M1130 300V324M1118 312H1142"/>
+  </g>
+  <!-- brain: outline pass -->
+  <g fill="#0D2233" stroke="#0D2233" stroke-width="12" stroke-linejoin="round">
+    <path d="M200 430C150 310 250 190 410 180C520 120 690 130 750 220C880 240 950 350 910 450C890 530 800 560 720 550C680 590 570 600 510 565C390 590 240 540 200 430Z"/>
+    <ellipse cx="800" cy="610" rx="120" ry="64"/>
+    <path d="M570 560C590 640 610 700 618 740Q640 760 662 740C664 690 664 620 662 566Z"/>
+  </g>
+  <!-- brain fill -->
+  <path d="M200 430C150 310 250 190 410 180C520 120 690 130 750 220C880 240 950 350 910 450C890 530 800 560 720 550C680 590 570 600 510 565C390 590 240 540 200 430Z" fill="#B9AAE6"/>
+  <ellipse cx="800" cy="610" rx="120" ry="64" fill="#8C79D1"/>
+  <path d="M570 560C590 640 610 700 618 740Q640 760 662 740C664 690 664 620 662 566Z" fill="#8C79D1"/>
+  <!-- folds -->
+  <g fill="none" stroke="#0D2233" stroke-width="6" stroke-linecap="round">
+    <path d="M290 330C330 280 400 300 410 350C420 400 480 380 500 330"/>
+    <path d="M420 230C450 260 520 250 540 210C570 180 640 200 640 250C640 300 700 300 720 270"/>
+    <path d="M330 470C380 440 440 470 470 440C520 410 560 460 610 430C650 410 700 440 730 410"/>
+    <path d="M610 330C650 350 700 340 730 360C780 390 830 370 850 340"/>
+    <path d="M560 500C600 520 660 500 700 520C740 530 790 510 820 480"/>
+  </g>
+  <g fill="none" stroke="#0D2233" stroke-width="4" stroke-linecap="round">
+    <path d="M720 600C760 620 820 560 880 620"/><path d="M700 640C760 660 840 610 900 650"/>
+  </g>
+  <!-- signal arcs between brain and night panel -->
+  <g fill="none" stroke="#6B4FBB" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 22">
+    <path d="M960 330C990 280 1000 240 1020 200"/>
+    <path d="M980 390C1020 330 1030 290 1050 250"/>
+  </g>
+  <!-- EEG waves -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="7">
+    <path d="M1000 560 q10 -50 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" stroke="#E4572E"/>
+    <path d="M1000 660 q20 -44 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke="#1496B8"/>
+    <path d="M1000 760 q40 -60 80 0 t80 0 t80 0 t80 0 t80 0 t80 0" stroke="#6B4FBB"/>
+    <path d="M1000 850 q65 -50 130 0 t130 0 t130 0 t130 0" stroke="#3E8E5A"/>
+  </g>
+  <g stroke="#0D2233" stroke-width="3" opacity=".4">
+    <path d="M980 560H1520M980 660H1520M980 760H1520M980 850H1520"/>
+  </g>
+  <!-- bed-time dots on left bottom: cycle ring -->
+  <g transform="translate(330 770)" fill="none" stroke-width="22">
+    <circle r="86" stroke="#D5DFE4"/>
+    <path d="M0 -86A86 86 0 0 1 82 -26" stroke="#E4572E"/>
+    <path d="M82 -26A86 86 0 0 1 50 70" stroke="#1496B8"/>
+    <path d="M50 70A86 86 0 0 1 -62 60" stroke="#6B4FBB"/>
+    <path d="M-62 60A86 86 0 0 1 0 -86" stroke="#3E8E5A"/>
+  </g>
+</svg>

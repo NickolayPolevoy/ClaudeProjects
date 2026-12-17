@@ -1,0 +1,98 @@
+{
+  "site": "scienceua",
+  "local_path": "E:\\LocalWP_SitesTemp\\scienceua",
+  "domain": "scienceua.local",
+  "theme": "scienceua",
+  "title": "science.ua",
+  "language": "uk",
+  "region": "UA",
+  "locale": "uk-UA",
+  "timezone": "Europe/Kyiv",
+  "admin_language": true,
+  "content": "starter",
+  "home": "feed",
+  "home_layout": "hybrid",
+  "comments": false,
+  "default_category": {
+    "slug": "inshe",
+    "name": "Інше"
+  },
+  "privacy_page": "polityka-konfidentsiinosti",
+  "design": {
+    "method": "scratch",
+    "site_type": "науково-популярне медіа: пояснення явищ і процесів; головна-гібрид — герой, ключові рубрики й сторінки зверху, стрічка свіжих матеріалів із пагінацією знизу",
+    "mockup": "a"
+  },
+  "tagline": "Як усе влаштовано: наука простими словами",
+  "home_description": "Що відбувається під час грози, як працюють сон, пам'ять, інтернет і електрика та як тіло захищається від хвороб: пояснюємо спокійно й точно.",
+  "rank_math": {
+    "titles": {
+      "title_separator": "—",
+      "404_title": "Сторінку не знайдено %sep% %sitename%",
+      "search_title": "Пошук: %search_query% %page% %sep% %sitename%",
+      "author_custom_robots": "off",
+      "author_archive_description": "%user_description%",
+      "pt_page_default_rich_snippet": "off"
+    },
+    "general": {
+      "breadcrumbs": "on",
+      "breadcrumbs_home_label": "Головна"
+    },
+    "sitemap": {
+      "exclude_roles": [
+        "contributor",
+        "subscriber",
+        "administrator"
+      ]
+    }
+  },
+  "palette": {
+    "paper": "#F3F6F7",
+    "surface": "#FFFFFF",
+    "ink": "#0D2233",
+    "muted": "#506478",
+    "line": "#D5DFE4",
+    "hero": "#0A1C2B",
+    "coral": "#E4572E",
+    "cyan": "#1496B8",
+    "green": "#3E8E5A",
+    "violet": "#6B4FBB"
+  },
+  "menus": {
+    "primary": {
+      "name": "Шапка",
+      "items": [
+        "cat:zemlia-i-nebo",
+        "cat:tilo-i-rozum",
+        "cat:tekhnolohii",
+        "cat:fizyka-budennosti",
+        "page:pro-proekt"
+      ]
+    },
+    "footer": {
+      "name": "Підвал",
+      "items": [
+        "page:pro-proekt",
+        "page:kontakty",
+        "page:polityka-konfidentsiinosti"
+      ]
+    },
+    "home_sections": {
+      "name": "Ключові розділи головної",
+      "items": [
+        "cat:zemlia-i-nebo",
+        "cat:tilo-i-rozum",
+        "cat:tekhnolohii",
+        "cat:fizyka-budennosti",
+        "page:pro-proekt"
+      ]
+    }
+  },
+  "images": {
+    "provider": "svg",
+    "style": "плоска науково-популярна схема-ілюстрація: одне явище або пристрій у розрізі чи в фазі, великий головний об'єкт, тонкий темний контур, кольорові стрілки й лінії поля без тексту, світла паперова основа",
+    "palette": ["#F3F6F7", "#D5DFE4", "#0D2233", "#E4572E", "#1496B8", "#3E8E5A", "#6B4FBB", "#F5C76B"],
+    "light": "світло зверху ліворуч, м'яка тінь праворуч унизу",
+    "avoid": "логотипи, реальні бренди, впізнавані люди, написи й цифри на малюнку"
+  }
+}

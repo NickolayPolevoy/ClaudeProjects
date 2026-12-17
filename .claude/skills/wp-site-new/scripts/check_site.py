@@ -1,6 +1,6 @@
 """Проверка SEO и гигиены собранного сайта: обход всех URL из карты сайта (brief.md → «Готово», пункт SEO).
 
-Запуск: python -X utf8 check_site.py <адрес сайта> [--admin <логин>] [--lang ru-RU]
+Запуск: python -X utf8 check_site.py <адрес сайта> [--admin <логин>] [--lang ru-RU] [--alt /ru/=ru-UA] [--home-paged]
 
 SEO на сайтах печатает Rank Math (стоит на каждом, brief.md → «SEO»): нет его метки в <head> главной или его карты
 /sitemap_index.xml — одно замечание и выход, остальное без него не проверяется.
@@ -10,6 +10,7 @@ SEO на сайтах печатает Rank Math (стоит на каждом, 
 администратора: это значит, что 404 решили поздно и Rank Math успел посчитать своё), архив года — 301 на главную,
 адрес записи заглавными — 301, /wp-json/wp/v2/users и /author/<админ>/ — 404, админа нет в карте,
 lang, og:locale и inLanguage в JSON-LD.
+Главная вида hybrid листается: --home-paged (/page/2/ — 200 с rel=prev, на главной rel=next; без флага /page/2/ — 404).
 Несколько языков: --alt /ru/=ru-UA (можно повторять) — lang/og:locale/inLanguage и hreflang главной этого языка,
 /ru/page/2/ — 404, карта сайта содержит страницы этого языка.
 Код выхода 1, если есть замечания. Запросы без редиректов, браузер не нужен (на «настоящем» домене через hosts
@@ -57,6 +58,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("base")
     ap.add_argument("--admin", help="логин администратора (регистр не важен): его архив гостю должен быть 404")
+    ap.add_argument("--home-paged", action="store_true",
+                    help="главная листается (home_layout: hybrid): /page/2/ — 200 с rel=prev, на главной rel=next на неё")
     ap.add_argument("--lang", help="ожидаемый lang (site.json → locale), например ru-RU")
     ap.add_argument("--alt", action="append", default=[], metavar="/ru/=ru-UA",
                     help="главная другого языка и её ожидаемый lang (для сайта с несколькими языками)")
@@ -134,7 +137,8 @@ def main():
 
     year = datetime.date.today().year
     first_post = next((u for u in urls if re.match(re.escape(base) + r"/[a-z0-9-]+/$", u) and "/category/" not in u), None)
-    checks = [("/page/2/", {404}), ("/?author=1", {404}), ("/wp-json/wp/v2/users", {404})]
+    # Главная-гибрид (home_layout: hybrid) листается: /page/2/ существует. У лент из секций и флагмана это 404.
+    checks = [("/page/2/", {200} if a.home_paged else {404}), ("/?author=1", {404}), ("/wp-json/wp/v2/users", {404})]
     if first_post:
         checks.append((first_post[len(base):].upper(), {301}))
     # В адресе автора WordPress берёт user_nicename — логин строчными (иначе тема отдаст 301 на строчный адрес).
@@ -177,7 +181,16 @@ def main():
         problems.append(f"lang/og:locale не {a.lang}")
     if a.lang and in_lang != [a.lang]:
         problems.append(f"inLanguage в JSON-LD {in_lang}, а не {a.lang} (фильтр rank_math/schema/language)")
-    if re.search(r'rel=["\']next["\'][^>]*/page/2/|/page/2/["\'][^>]*rel=["\']next', b):
+    has_next = re.search(r'rel=["\']next["\'][^>]*/page/2/|/page/2/["\'][^>]*rel=["\']next', b)
+    if a.home_paged:
+        if not has_next:
+            problems.append('на главной нет rel="next" на /page/2/ (его отдаёт Rank Math)')
+        p2 = get(base + "/page/2/")[1]
+        if not re.search(r'rel=["\']prev["\']', p2):
+            problems.append('на /page/2/ нет rel="prev"')
+        if re.search(r'class=["\']hero["\']', p2):
+            problems.append("на /page/2/ показан герой главной")
+    elif has_next:
         problems.append('на главной rel="next" на /page/2/ (это 404)')
 
     for spec in a.alt:

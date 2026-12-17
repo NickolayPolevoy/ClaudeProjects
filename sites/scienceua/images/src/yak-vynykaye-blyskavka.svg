@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F3F6F7"/>
+      <stop offset="1" stop-color="#D5DFE4"/>
+    </linearGradient>
+    <linearGradient id="low" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C3D2DB"/>
+      <stop offset="1" stop-color="#8EA6B6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <!-- ground -->
+  <rect y="770" width="1600" height="130" fill="#C8D6DC"/>
+  <path d="M0 770H1600" stroke="#0D2233" stroke-width="4"/>
+  <!-- cloud outline pass -->
+  <g fill="#0D2233" stroke="#0D2233" stroke-width="10">
+    <circle cx="520" cy="340" r="104"/><circle cx="640" cy="262" r="128"/><circle cx="800" cy="226" r="140"/>
+    <circle cx="960" cy="256" r="128"/><circle cx="1090" cy="316" r="106"/><circle cx="1230" cy="262" r="84"/>
+    <rect x="440" y="320" width="820" height="130" rx="64"/>
+  </g>
+  <!-- cloud fill pass -->
+  <g fill="#E8EEF2">
+    <circle cx="520" cy="340" r="104"/><circle cx="640" cy="262" r="128"/><circle cx="800" cy="226" r="140"/>
+    <circle cx="960" cy="256" r="128"/><circle cx="1090" cy="316" r="106"/><circle cx="1230" cy="262" r="84"/>
+    <rect x="440" y="320" width="820" height="130" rx="64"/>
+  </g>
+  <!-- darker base -->
+  <path d="M446 400H1254C1254 430 1226 450 1190 450H510C474 450 446 430 446 400Z" fill="url(#low)"/>
+  <!-- plus charges (top) -->
+  <g stroke="#E4572E" stroke-width="9" stroke-linecap="round">
+    <path d="M640 170V202M624 186H656"/><path d="M780 128V160M764 144H796"/><path d="M930 160V192M914 176H946"/>
+    <path d="M870 224V256M854 240H886"/><path d="M700 246V278M684 262H716"/><path d="M1020 232V264M1004 248H1036"/>
+  </g>
+  <!-- minus charges (base) -->
+  <g stroke="#1496B8" stroke-width="9" stroke-linecap="round">
+    <path d="M540 404H572"/><path d="M640 424H672"/><path d="M740 402H772"/><path d="M880 426H912"/>
+    <path d="M980 404H1012"/><path d="M1090 422H1122"/><path d="M820 392H852"/>
+  </g>
+  <!-- updraft arrows -->
+  <g fill="none" stroke="#3E8E5A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M300 740V470"/><path d="M270 508L300 470L330 508"/>
+    <path d="M1380 740V470"/><path d="M1350 508L1380 470L1410 508"/>
+  </g>
+  <!-- rain -->
+  <g stroke="#1496B8" stroke-width="6" stroke-linecap="round">
+    <path d="M520 480l-24 70M580 490l-24 70M640 480l-24 70M700 500l-24 70M900 500l-24 70M960 480l-24 70M1020 500l-24 70M1080 480l-24 70M1140 500l-24 70M1200 490l-24 70"/>
+    <path d="M560 600l-24 70M620 620l-24 70M1000 620l-24 70M1060 600l-24 70M1120 620l-24 70"/>
+  </g>
+  <!-- lightning -->
+  <path d="M820 440L760 574L816 574L736 770L900 560L840 560L896 440Z" fill="#F5C76B" stroke="#0D2233" stroke-width="7" stroke-linejoin="round"/>
+  <!-- positive charge on ground -->
+  <g stroke="#E4572E" stroke-width="9" stroke-linecap="round">
+    <path d="M640 808V838M625 823H655"/><path d="M960 808V838M945 823H975"/><path d="M1110 808V838M1095 823H1125"/>
+  </g>
+  <!-- small house and tree -->
+  <g stroke="#0D2233" stroke-width="5" stroke-linejoin="round">
+    <path d="M1130 770V690H1250V770Z" fill="#FFFFFF"/>
+    <path d="M1112 692L1190 628L1268 692Z" fill="#6B4FBB"/>
+    <rect x="1176" y="722" width="30" height="48" fill="#F5C76B"/>
+    <rect x="388" y="700" width="18" height="70" fill="#8EA6B6"/>
+    <circle cx="397" cy="672" r="48" fill="#3E8E5A"/>
+  </g>
+</svg>
