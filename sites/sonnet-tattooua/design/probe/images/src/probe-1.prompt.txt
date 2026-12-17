@@ -1,0 +1,8 @@
+Article: Как выбрать стиль первой татуировки
+Style: lively realistic editorial photograph from tattoo culture: natural skin texture with visible pores, crisp readable tattoo linework, real studio objects (stencil paper, pencil sketches, ink caps, machine, gloves), shallow depth of field, calm plain background with plenty of air
+Palette: #E9ECEA, #161320, #4B35B5, #D9381E, #0F7A6C
+Light: soft north window daylight from the upper left, gentle short shadows
+Scene: A pale grey-green studio table seen at a three-quarter angle from above. On it lies a large tattoo flash sheet with several small designs drawn in clearly different styles: a bold traditional swallow, a fine-line flower sprig, a solid black geometric shape, a Japanese-style wave. A person's tattooed forearm and hand enter from the right, one finger pointing at one of the designs. Around the sheet: a violet stencil transfer, a pencil, a few small ink caps.
+Composition: landscape 1536x1024. Keep the main subject in the central band: top and bottom ~8% will be cropped to 16:9.
+Do not draw: recognizable people or faces, logos, real brands and products, readable text or lettering, nudity, blood, fresh irritated skin, plastic CGI look; any text, letters, numbers, logos, watermarks, signatures, real people, brand products.
+Alt (ru): Рука с татуировкой показывает на лист эскизов в разных стилях

@@ -1,0 +1,62 @@
+{
+  "site": "sonnet-tattooua",
+  "local_path": "E:\\LocalWP_SitesTemp\\sonnet-tattooua",
+  "domain": "sonnet-tattooua.local",
+  "theme": "sonnet-tattooua",
+  "title": "Sonnet Tattoo",
+  "language": "ru",
+  "region": "UA",
+  "locale": "ru-RU",
+  "timezone": "Europe/Kyiv",
+  "admin_language": true,
+  "content": "starter",
+  "home": "feed",
+  "comments": false,
+  "default_category": {
+    "slug": "raznoe",
+    "name": "Разное"
+  },
+  "privacy_page": "politika-konfidentsialnosti",
+  "design": {
+    "method": "scratch",
+    "site_type": "медиа о культуре татуировки, лента из четырёх рубрик; визуал «флеш-лист и стенсил»",
+    "mockup": "a"
+  },
+  "tagline": "Стили, эскизы и история татуировки",
+  "home_description": "Медиа о культуре татуировки: стили и эскизы, тенденции и история, советы тем, кто выбирает первую татуировку и своего мастера.",
+  "rank_math": {
+    "titles": {
+      "404_title": "Страница не найдена %sep% %sitename%",
+      "search_title": "Поиск: %search_query% %page% %sep% %sitename%"
+    }
+  },
+  "palette": {
+    "paper": "#E9ECEA",
+    "sheet": "#FAFBFA",
+    "ink": "#161320",
+    "stencil": "#4B35B5",
+    "vermilion": "#D9381E",
+    "jade": "#0F7A6C"
+  },
+  "menus": {
+    "primary": {
+      "name": "Шапка",
+      "items": ["cat:stili", "cat:dizain", "cat:trendy", "cat:istoriya", "page:o-proekte"]
+    },
+    "footer": {
+      "name": "Подвал",
+      "items": ["page:o-proekte", "page:kontakty", "page:politika-konfidentsialnosti"]
+    },
+    "home_sections": {
+      "name": "Секции главной",
+      "items": ["cat:stili", "cat:dizain", "cat:trendy", "cat:istoriya", "page:o-proekte"]
+    }
+  },
+  "images": {
+    "provider": "cursor",
+    "style": "lively realistic editorial photograph from tattoo culture: natural skin texture with visible pores, crisp readable tattoo linework, real studio objects (stencil paper, pencil sketches, ink caps, machine, gloves), shallow depth of field, calm plain background with plenty of air",
+    "palette": ["#E9ECEA", "#161320", "#4B35B5", "#D9381E", "#0F7A6C"],
+    "light": "soft north window daylight from the upper left, gentle short shadows",
+    "avoid": "recognizable people or faces, logos, real brands and products, readable text or lettering, nudity, blood, fresh irritated skin, plastic CGI look"
+  }
+}

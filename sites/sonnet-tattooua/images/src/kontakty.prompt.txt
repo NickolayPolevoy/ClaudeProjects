@@ -1,0 +1,8 @@
+Article: Контакты
+Style: lively realistic editorial photograph from tattoo culture: natural skin texture with visible pores, crisp readable tattoo linework, real studio objects (stencil paper, pencil sketches, ink caps, machine, gloves), shallow depth of field, calm plain background with plenty of air
+Palette: #E9ECEA, #161320, #4B35B5, #D9381E, #0F7A6C
+Light: soft north window daylight from the upper left, gentle short shadows
+Scene: An envelope, two postcards with small hand-drawn tattoo motifs (a swallow and a rose) and a black fineliner pen on a pale grey-green table, seen from above, lots of free space.
+Composition: landscape 1536x1024. Keep the main subject in the central band: top and bottom ~8% will be cropped to 16:9.
+Do not draw: recognizable people or faces, logos, real brands and products, readable text or lettering, nudity, blood, fresh irritated skin, plastic CGI look; any text, letters, numbers, logos, watermarks, signatures, real people, brand products.
+Alt (ru): Конверт, открытки с эскизами и ручка на столе

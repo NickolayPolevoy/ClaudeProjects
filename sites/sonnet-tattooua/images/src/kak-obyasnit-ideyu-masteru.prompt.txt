@@ -1,0 +1,8 @@
+Article: Как объяснить идею мастеру: бриф и референсы
+Style: lively realistic editorial photograph from tattoo culture: natural skin texture with visible pores, crisp readable tattoo linework, real studio objects (stencil paper, pencil sketches, ink caps, machine, gloves), shallow depth of field, calm plain background with plenty of air
+Palette: #E9ECEA, #161320, #4B35B5, #D9381E, #0F7A6C
+Light: soft north window daylight from the upper left, gentle short shadows
+Scene: A desk seen from above: an open sketchbook with loose pencil thumbnails of a bird and a mountain, three printed reference photos of nature (a feather, a ridge at dawn, an old map), a pencil and a cup. Calm, uncluttered, plenty of bare table.
+Composition: landscape 1536x1024. Keep the main subject in the central band: top and bottom ~8% will be cropped to 16:9.
+Do not draw: recognizable people or faces, logos, real brands and products, readable text or lettering, nudity, blood, fresh irritated skin, plastic CGI look; any text, letters, numbers, logos, watermarks, signatures, real people, brand products.
+Alt (ru): Блокнот с набросками, три распечатанных референса и карандаш на столе

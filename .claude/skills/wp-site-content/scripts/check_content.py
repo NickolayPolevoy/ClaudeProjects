@@ -1,7 +1,8 @@
 """Проверка исходников контента сайта перед импортом.
 
 Запуск: python check_content.py <sites/<сайт>> [--min-words 200]
-Порог слов — нижняя граница против «одной фразы»; для новых статей цель 350–600 слов.
+Порог слов — нижняя граница против «одной фразы»; для новых статей цель 350–600 слов:
+запись короче TARGET_WORDS, но не ниже порога, даёт предупреждение.
 Выход с кодом 1, если есть ошибки. Предупреждения не блокируют.
 «Сейчас» для запланированных записей — время в site.json → timezone (если оно известно Python), иначе локальное.
 Несколько языков (site.json → languages): у каждого материала и рубрики есть перевод (lang:, translation_of:),
@@ -18,6 +19,7 @@ from PIL import Image
 REQUIRED = {"post": ["title", "slug", "category", "date", "excerpt", "alt"],
             "page": ["title", "slug", "excerpt", "alt"]}
 STOP = re.compile(r"lorem|ipsum|здесь будет текст|placeholder|TODO", re.I)
+TARGET_WORDS = 350  # цель для записи; ниже — предупреждение, ошибка только ниже --min-words
 
 
 def parse(path):
@@ -163,6 +165,8 @@ def main():
         min_words = a.min_words if kind == "post" else a.min_words // 2
         if words < min_words:
             errors.append(f"{f.name}: {words} слов, нужно от {min_words}")
+        elif kind == "post" and words < TARGET_WORDS:
+            warns.append(f"{f.name}: {words} слов, цель от {TARGET_WORDS}")
         if kind == "post" and "\n## " not in "\n" + body:
             errors.append(f"{f.name}: нет подзаголовка ##")
         if STOP.search(body + meta.get("excerpt", "")):

@@ -1,0 +1,8 @@
+Article: Эскиз под тело: почему рисунок с экрана не подходит
+Style: lively realistic editorial photograph from tattoo culture: natural skin texture with visible pores, crisp readable tattoo linework, real studio objects (stencil paper, pencil sketches, ink caps, machine, gloves), shallow depth of field, calm plain background with plenty of air
+Palette: #E9ECEA, #161320, #4B35B5, #D9381E, #0F7A6C
+Light: soft north window daylight from the upper left, gentle short shadows
+Scene: A tattoo artist's hands in black nitrile gloves peel a sheet of stencil paper from a client's forearm, leaving a violet transfer of a long leafy branch that follows the curve of the arm. Close three-quarter view, a studio table softly blurred behind.
+Composition: landscape 1536x1024. Keep the main subject in the central band: top and bottom ~8% will be cropped to 16:9.
+Do not draw: recognizable people or faces, logos, real brands and products, readable text or lettering, nudity, blood, fresh irritated skin, plastic CGI look; any text, letters, numbers, logos, watermarks, signatures, real people, brand products.
+Alt (ru): Мастер прикладывает фиолетовый трафарет ветки к предплечью

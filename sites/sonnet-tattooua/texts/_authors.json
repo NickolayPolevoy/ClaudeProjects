@@ -1,0 +1,42 @@
+[
+  {
+    "login": "marta-kovtun",
+    "display_name": "Марта Ковтун",
+    "first_name": "Марта",
+    "last_name": "Ковтун",
+    "description": "Пишет о стилях и о том, как договориться с мастером, чтобы результат не удивил.",
+    "categories": ["stili", "dizain"]
+  },
+  {
+    "login": "denis-yarema",
+    "display_name": "Денис Ярема",
+    "first_name": "Денис",
+    "last_name": "Ярема",
+    "description": "Разбирает традиционные стили и то, что происходит с рисунком на коже спустя годы.",
+    "categories": ["stili", "trendy"]
+  },
+  {
+    "login": "olesya-bilyk",
+    "display_name": "Олеся Билык",
+    "first_name": "Олеся",
+    "last_name": "Билык",
+    "description": "Пишет об эскизах, композиции и о том, как мода на рисунки меняется от сезона к сезону.",
+    "categories": ["dizain", "trendy"]
+  },
+  {
+    "login": "timur-lozinsky",
+    "display_name": "Тимур Лозинский",
+    "first_name": "Тимур",
+    "last_name": "Лозинский",
+    "description": "Интересуется историей татуировки и чёрной графикой, любит искать происхождение сюжетов.",
+    "categories": ["istoriya", "stili"]
+  },
+  {
+    "login": "vera-prokopenko",
+    "display_name": "Вера Прокопенко",
+    "first_name": "Вера",
+    "last_name": "Прокопенко",
+    "description": "Пишет о культуре разных стран и о том, как старые традиции попали в современные студии.",
+    "categories": ["istoriya", "dizain"]
+  }
+]
